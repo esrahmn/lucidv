@@ -319,7 +319,14 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 raise LucidVError(
                     f"Patch {patch['id']} menyentuh file di luar targets.json: {rel}"
                 )
+            excluded = edit.get("exclude") or []
+            if not isinstance(excluded, list):
+                raise LucidVError(
+                    f"Patch {patch['id']}: 'exclude' harus list path/glob: {edit}"
+                )
             for target_path in matched:
+                if any(fnmatch.fnmatchcase(target_path, pattern) for pattern in excluded):
+                    continue
                 by_file[target_path].append(edit)
 
     summary: dict[str, dict[str, Any]] = {}

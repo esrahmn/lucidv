@@ -34,6 +34,8 @@ Aturan edit:
 
 - `file` harus ada di `scripts/targets.json`, atau berupa glob seperti
   `common/data/timecycle/w_*.xml` yang cocok dengan target di manifest.
+- `exclude` opsional (list path/glob) untuk melewati file tertentu dari
+  hasil glob `file`, mis. edit massal dengan faktor khusus per cuaca.
 - **Timecycle XML** (`w_*.xml`):
   - `tag`: nama elemen tanpa kurung siku, mis. `postfx_exposure`.
   - `region`: `GLOBAL`, `URBAN`, atau `BOTH` (default `BOTH`).

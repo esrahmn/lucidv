@@ -1,0 +1,31 @@
+{
+  "id": "iter-003",
+  "description": "Tahap 1 (revisi): bersihkan kabut di semua weather lewat fog_density, paling kuat di w_foggy.xml dan w_smog.xml",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_foggy.xml",
+        "common/data/timecycle/w_smog.xml"
+      ],
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.6}
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.2}
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.35}
+    }
+  ]
+}
