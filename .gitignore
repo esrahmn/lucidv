@@ -1,0 +1,10 @@
+# File game milik Rockstar: jangan pernah di-commit
+vanilla/
+*.rpf
+*.rpf.enc
+
+# Cache / artefak lokal
+build/
+__pycache__/
+*.pyc
+.mangohud/
