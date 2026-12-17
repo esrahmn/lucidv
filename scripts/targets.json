@@ -1,0 +1,19 @@
+{
+  "targets": [
+    {
+      "path": "common/data/visualsettings.dat",
+      "archive": "update/update.rpf",
+      "kind": "visualsettings"
+    },
+    {
+      "path": "common/data/timecycle/w_extrasunny.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_clear.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    }
+  ]
+}
