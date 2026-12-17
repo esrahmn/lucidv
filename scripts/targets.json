@@ -6,12 +6,72 @@
       "kind": "visualsettings"
     },
     {
-      "path": "common/data/timecycle/w_extrasunny.xml",
+      "path": "common/data/timecycle/w_clearing.xml",
       "archive": "update/update.rpf",
       "kind": "timecycle"
     },
     {
       "path": "common/data/timecycle/w_clear.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_clouds.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_extrasunny.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_foggy.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_halloween.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_neutral.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_overcast.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_rainhalloween.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_rain.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_smog.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_snowhalloween.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_thunder.xml",
+      "archive": "update/update.rpf",
+      "kind": "timecycle"
+    },
+    {
+      "path": "common/data/timecycle/w_xmas.xml",
       "archive": "update/update.rpf",
       "kind": "timecycle"
     }

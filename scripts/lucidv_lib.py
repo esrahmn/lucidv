@@ -8,6 +8,7 @@ Semua perubahan nilai visual didefinisikan sebagai patch JSON di
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import os
@@ -166,6 +167,19 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
         if not 0 <= idx < 13:
             raise LucidVError(f"Indeks sampel di luar 0-12: {idx}")
 
+    op = edit.get("op", "set")
+    if op not in ("set", "scale"):
+        raise LucidVError(f"Operasi timecycle tidak dikenal: {op!r} (pakai 'set' atau 'scale')")
+    clamp_min = edit.get("min")
+    clamp_max = edit.get("max")
+
+    def finalize(number: float) -> str:
+        if clamp_min is not None:
+            number = max(float(clamp_min), number)
+        if clamp_max is not None:
+            number = min(float(clamp_max), number)
+        return f"{number:.4f}"
+
     tag_re = re.compile(rf"^(\s*<{re.escape(tag)}>)(\s*)(.*?)(</{re.escape(tag)}>\s*)$")
     region_re = re.compile(r'<region\s+name="([^"]+)"')
     counts = {name: 0 for name in region_names}
@@ -187,12 +201,28 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
             raise LucidVError(
                 f"Tag {tag} di region {current_region} punya {len(vals)} nilai, bukan 13"
             )
-        if "all" in sample_map:
-            vals = [value_to_str(sample_map["all"], timecycle=True)] * 13
-        for key, value in sample_map.items():
-            if key == "all":
-                continue
-            vals[int(key)] = value_to_str(value, timecycle=True)
+        if op == "scale":
+            factors = [1.0] * 13
+            if "all" in sample_map:
+                try:
+                    factors = [float(sample_map["all"])] * 13
+                except (TypeError, ValueError) as exc:
+                    raise LucidVError(f"Faktor scale tidak valid: {sample_map['all']!r}") from exc
+            for key, factor in sample_map.items():
+                if key == "all":
+                    continue
+                try:
+                    factors[int(key)] = float(factor)
+                except (TypeError, ValueError) as exc:
+                    raise LucidVError(f"Faktor scale tidak valid: {factor!r}") from exc
+            vals = [finalize(float(old) * factor) for old, factor in zip(vals, factors)]
+        else:
+            if "all" in sample_map:
+                vals = [value_to_str(sample_map["all"], timecycle=True)] * 13
+            for key, value in sample_map.items():
+                if key == "all":
+                    continue
+                vals[int(key)] = value_to_str(value, timecycle=True)
         lines[i] = f"{m.group(1)}{m.group(2)}{' '.join(vals)}{m.group(4)}{ending}"
         counts[current_region] += 1
 
@@ -277,11 +307,20 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
     for _, patch in patches:
         for edit in patch["edits"]:
             rel = edit.get("file")
-            if rel not in by_file:
+            if not rel:
+                raise LucidVError(f"Edit tanpa 'file' di patch {patch['id']}: {edit}")
+            if rel in by_file:
+                matched = [rel]
+            elif any(ch in rel for ch in "*?["):
+                matched = [p for p in by_file if fnmatch.fnmatchcase(p, rel)]
+            else:
+                matched = []
+            if not matched:
                 raise LucidVError(
                     f"Patch {patch['id']} menyentuh file di luar targets.json: {rel}"
                 )
-            by_file[rel].append(edit)
+            for target_path in matched:
+                by_file[target_path].append(edit)
 
     summary: dict[str, dict[str, Any]] = {}
     for target in targets:

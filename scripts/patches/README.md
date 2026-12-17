@@ -32,13 +32,19 @@ vanilla; `src/` dibangun ulang oleh `scripts/build_src.py`.
 
 Aturan edit:
 
-- `file` harus ada di `scripts/targets.json`.
+- `file` harus ada di `scripts/targets.json`, atau berupa glob seperti
+  `common/data/timecycle/w_*.xml` yang cocok dengan target di manifest.
 - **Timecycle XML** (`w_*.xml`):
   - `tag`: nama elemen tanpa kurung siku, mis. `postfx_exposure`.
   - `region`: `GLOBAL`, `URBAN`, atau `BOTH` (default `BOTH`).
-  - `samples`: `{"all": nilai}` untuk semua 13 sampel, dan/atau indeks
+  - `op`: `"set"` (default) menimpa nilai; `"scale"` mengalikan nilai lama
+    dengan faktor di `samples` (cocok untuk edit massal yang menjaga
+    perbedaan antar-cuaca).
+  - `samples`: `{"all": angka}` untuk semua 13 sampel, dan/atau indeks
     `0`–`12` sebagai key string (overrides diterapkan setelah `all`).
-  - Nilai angka ditulis dengan 4 desimal; string ditulis apa adanya.
+  - `min` / `max` opsional untuk clamp hasil (dipakai pada `op: scale`).
+  - Nilai angka (mode `set`) ditulis dengan 4 desimal; string ditulis apa
+    adanya. Mode `scale` selalu memformat 4 desimal.
 - **visualsettings.dat**:
   - `key` dan `value`. `value` string ditulis apa adanya; angka dikonversi
     via `str()`.

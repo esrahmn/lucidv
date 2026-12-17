@@ -1,0 +1,52 @@
+{
+  "id": "iter-001",
+  "description": "Tahap 1: kontras filmic + saturasi + white balance hangat di semua weather dan semua sampel",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_c",
+      "region": "BOTH",
+      "samples": {"all": 0.095}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_c_bright",
+      "region": "BOTH",
+      "samples": {"all": 0.095}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d",
+      "region": "BOTH",
+      "samples": {"all": 0.23}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d_bright",
+      "region": "BOTH",
+      "samples": {"all": 0.23}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 1.18},
+      "max": 1.35
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 1.02, "7": 1.065, "8": 1.085}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.975, "7": 0.94, "8": 0.92}
+    }
+  ]
+}

@@ -39,6 +39,13 @@ def main() -> int:
             src = lib.src_path(target)
             if not src.exists():
                 raise lib.LucidVError(f"File src belum ada: {src} (jalankan build_src.py)")
+            src_hash = lib.sha256_file(src)
+            src_is_vanilla = src_hash == lib.sha256_file(lib.vanilla_path(target))
+            if src_is_vanilla:
+                data, _label, _msg = lib.extract_effective(target)
+                if data is not None and lib.sha256_bytes(data) == src_hash:
+                    print(f"- skip (sudah vanilla): {lib.virtual_path(target)}")
+                    continue
             print(f"- {lib.virtual_path(target)}")
             out = lib.put_file(src, target)
             if out:
