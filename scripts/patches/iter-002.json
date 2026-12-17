@@ -1,0 +1,20 @@
+{
+  "id": "iter-002",
+  "description": "Tahap 1: koreksi white balance iter-001 yang terlalu hangat -> sedikit lebih sejuk/kebiruan (natural & sinematik), golden hour tetap hangat tipis",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.97, "7": 0.94, "8": 0.92}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 1.05, "7": 1.07, "8": 1.085}
+    }
+  ]
+}
