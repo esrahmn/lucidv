@@ -1,0 +1,47 @@
+{
+  "id": "iter-004",
+  "description": "Tahap 1: bersihkan kabut agresif di semua weather (fog_density, fog_haze_density, fogray_intensity)",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_foggy.xml",
+        "common/data/timecycle/w_smog.xml"
+      ],
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.15}
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.1}
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.12}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_density",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.2},
+      "max": 1.0
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fogray_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"all": 0.4},
+      "max": 0.5
+    }
+  ]
+}

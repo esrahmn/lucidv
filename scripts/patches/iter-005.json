@@ -1,0 +1,27 @@
+{
+  "id": "iter-005",
+  "description": "Tahap 1: perkuat warna & kontras pagi (sekitar 08:00) tanpa mengubah 13:00 yang sudah disetujui",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"2": 1.10, "3": 1.23, "4": 1.17}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"2": 1.04, "3": 1.17, "4": 1.13}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d_bright",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {"2": 1.04, "3": 1.17, "4": 1.13}
+    }
+  ]
+}
