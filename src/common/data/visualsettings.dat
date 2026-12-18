@@ -512,7 +512,7 @@ car.sirenlight.night.emissive.off	0.04
 car.emissiveMultiplier 2.00
 
 # Lod distances for vehicles
-car.lod.distance.high	40.00
+car.lod.distance.high	70.00
 car.lod.distance.low	180.00
 
 # search lights...

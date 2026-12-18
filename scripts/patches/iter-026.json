@@ -1,0 +1,20 @@
+{
+  "id": "iter-026",
+  "description": "Distant vehicle detail and reflections: raise car high-detail LOD distance (40->70) and extend weather reflection LOD range end (50->90) across all 13 timecycle samples in GLOBAL and URBAN for every weather",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.lod.distance.high",
+      "value": "70.00"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "reflection_lod_range_end",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 90
+      }
+    }
+  ]
+}

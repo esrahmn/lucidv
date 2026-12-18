@@ -4,7 +4,7 @@ LucidV is a lightweight visual mod for GTA V Legacy (build `1.0.3788.0`) focused
 on a clean, clear, natural, and punchy look without overloading integrated GPUs.
 
 The active state is defined by the patch series in `scripts/patches/` (currently
-through `iter-025`). Visual tuning is limited to existing game parameters in
+through `iter-026`). Visual tuning is limited to existing game parameters in
 timecycle weather files (`w_*.xml`), timecycle modifiers
 (`timecycle_mods_*.xml`), and `visualsettings.dat`.
 
