@@ -1,0 +1,1040 @@
+{
+  "id": "iter-025",
+  "description": "siang natural 10-16: ambient/directional/sun jadi daylight netral-cool (bukan amber), langit sky_hdr diturunkan anti-whiteout; foggy/smog tetap berkarakter kabut/asap tapi tidak amber; anomaly URBAN w_neutral dirapikan; jam 07 & sunset 17-20 tidak disentuh",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.72,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.83,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 0.95,
+        "6": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.88,
+        "6": 0.87
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.98,
+        "5": 0.96,
+        "6": 0.93
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.89,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 11.0,
+        "5": 9.5,
+        "6": 10.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.72,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.83,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 0.95,
+        "6": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.88,
+        "6": 0.87
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.98,
+        "5": 0.96,
+        "6": 0.93
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.89,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 10.5,
+        "5": 9.5,
+        "6": 10.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.72,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.83,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 0.95,
+        "6": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.88,
+        "6": 0.87
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.98,
+        "5": 0.96,
+        "6": 0.93
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.89,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 13.0,
+        "5": 12.0,
+        "6": 12.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.72,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.83,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 0.95,
+        "6": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.88,
+        "6": 0.87
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.98,
+        "5": 0.96,
+        "6": 0.93
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.89,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 13.0,
+        "5": 12.0,
+        "6": 12.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.9,
+        "5": 0.86,
+        "6": 0.86
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.96,
+        "5": 0.93,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.84,
+        "6": 0.86
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.88,
+        "6": 0.87
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.98,
+        "5": 0.94,
+        "6": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.89,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_disc_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 13.0,
+        "5": 13.5,
+        "6": 13.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.78,
+        "6": 0.82
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.89,
+        "5": 0.84,
+        "6": 0.85
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.95,
+        "5": 0.92,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.88,
+        "5": 0.82,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.9,
+        "5": 0.87,
+        "6": 0.86
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.95,
+        "5": 0.94,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.94,
+        "6": 0.89
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.85,
+        "6": 0.77
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_disc_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.95,
+        "6": 0.91
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.82,
+        "5": 0.88,
+        "6": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 13.5,
+        "5": 13.0,
+        "6": 13.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_r",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_g",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.002,
+        "5": 0.763,
+        "6": 1.002
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.002,
+        "5": 0.855,
+        "6": 1.002
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.002,
+        "5": 0.96,
+        "6": 1.002
+      }
+    }
+  ]
+}
