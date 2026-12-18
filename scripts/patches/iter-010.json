@@ -1,0 +1,42 @@
+{
+  "id": "iter-010",
+  "description": "Tahap 1: kunci highlight langit siang cerah via sky_hdr (extrasunny & clear, GLOBAL+URBAN) tanpa menyentuh postfx_exposure/tonemap/warna",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "2": 0.72,
+        "3": 0.72,
+        "4": 0.62,
+        "5": 0.62,
+        "6": 0.62,
+        "7": 0.62,
+        "8": 0.62,
+        "9": 0.72,
+        "10": 0.72
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "2": 0.78,
+        "3": 0.78,
+        "4": 0.68,
+        "5": 0.68,
+        "6": 0.68,
+        "7": 0.68,
+        "8": 0.68,
+        "9": 0.78,
+        "10": 0.78
+      }
+    }
+  ]
+}
