@@ -1,0 +1,19 @@
+{
+  "id": "iter-020",
+  "description": "malam: light_falloff_mult 1.35 di sampel malam (0,1,10,11,12) semua cuaca GLOBAL+URBAN; tanpa ubah warna/tonemap/fog",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_falloff_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 1.35,
+        "1": 1.35,
+        "10": 1.35,
+        "11": 1.35,
+        "12": 1.35
+      }
+    }
+  ]
+}
