@@ -12,8 +12,6 @@ Status: **Tahap 0 selesai**; Tahap 1 — setup tooling selesai, siap `iter-001`
 - `src/` — file hasil edit dengan struktur folder sama seperti di dalam RPF
   (dibangun ulang dari vanilla + patch di `scripts/patches/`).
 - `scripts/` — skrip Python idempotent (ekstrak, patch, install, verify, rollback).
-- `docs/` — catatan parameter, referensi teknis, dan ringkasan tiap tahap.
-- `screenshots/` — screenshot tes in-game lokal (di-ignore, tidak di-commit).
 
 ## Prasyarat
 

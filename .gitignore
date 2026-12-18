@@ -3,8 +3,10 @@
 *.rpf
 *.rpf.enc
 
-# Data pribadi / cache lokal
+# Data pribadi / catatan kerja lokal / cache
 /screenshots/
+/docs/
+/modding.md
 build/
 __pycache__/
 *.pyc
