@@ -1,6 +1,6 @@
 {
   "id": "iter-012",
-  "description": "Tahap 2: glow objek & player + plafon bloom - bloom threshold/intensity, rim lighting, reflection, light_ped_rim_mult",
+  "description": "Stage 2: object & player glow + bloom ceiling - bloom threshold/intensity, rim lighting, reflection, light_ped_rim_mult",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

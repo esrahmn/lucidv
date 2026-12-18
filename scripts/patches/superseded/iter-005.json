@@ -1,6 +1,6 @@
 {
   "id": "iter-005",
-  "description": "Tahap 1: perkuat warna & kontras pagi (sekitar 08:00) tanpa mengubah 13:00 yang sudah disetujui",
+  "description": "Stage 1: strengthen morning color and contrast (around 08:00) without changing the already-approved 13:00",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

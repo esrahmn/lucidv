@@ -1,6 +1,6 @@
 {
   "id": "iter-018",
-  "description": "timecycle_mods tahap 1: air bawah air & pesisir lebih jernih dan biru hidup (bloom, vignette, noise, blur, DOF, fog/haze diturunin; palet air digeser ke biru/cyan, bukan hangat/keruh), haze pantai di-nol-kan, ambient overwater lebih biru, Forest lebih netral, light pollution malam amber hangat.",
+  "description": "timecycle_mods stage 1: clearer and more vivid blue underwater & coastal water (bloom, vignette, noise, blur, DOF, fog/haze reduced; water palette shifted toward blue/cyan, not warm/murky), coastal haze zeroed, bluer overwater ambient, more neutral Forest, warm amber night light pollution",
   "edits": [
     {
       "file": "common/data/timecycle/timecycle_mods_1.xml",

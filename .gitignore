@@ -1,9 +1,9 @@
-# File game milik Rockstar: jangan pernah di-commit
+# Rockstar game files: never commit these
 /vanilla/
 *.rpf
 *.rpf.enc
 
-# Data pribadi / catatan kerja lokal / cache
+# Local notes, screenshots, working data, and caches
 /screenshots/
 /docs/
 /modding.md

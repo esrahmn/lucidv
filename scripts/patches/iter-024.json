@@ -1,6 +1,6 @@
 {
   "id": "iter-024",
-  "description": "senja natural 17-20: 18:00 dibersihkan dari sepia/whiteout - sky_hdr turun, light_dir_col lebih peach, ambient atas jadi mauve, sky west coral-pink, cloud mid rose-gold, exposure 0.18, fill bayangan naik tipis; WB transisi 17-20 dirapikan; 20:00 horizon jadi rose-dusk; halloween musiman tidak disentuh",
+  "description": "Natural twilight 17-20: clear 18:00 of sepia/whiteout - lower sky_hdr, peachier light_dir_col, mauve upper ambient, coral-pink western sky, rose-gold mid clouds, exposure 0.18, slightly raised shadow fill; clean up transitional WB 17-20; 20:00 horizon becomes rose-dusk; seasonal halloween untouched",
   "edits": [
     {
       "file": "common/data/timecycle/w_clear.xml",

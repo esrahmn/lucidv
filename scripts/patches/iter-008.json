@@ -1,6 +1,6 @@
 {
   "id": "iter-008",
-  "description": "Tahap 1: kedalaman warna & karakter cuaca - sky_hdr, warna fog/haze per jam, lighting malam/siang, temperature NEUTRAL & THUNDER dirapikan",
+  "description": "Stage 1: color depth & weather character - sky_hdr, per-hour fog/haze colors, night/day lighting, NEUTRAL & THUNDER temperature cleanup",
   "edits": [
     {
       "file": "common/data/timecycle/w_extrasunny.xml",

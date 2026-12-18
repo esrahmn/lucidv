@@ -1,6 +1,6 @@
 {
   "id": "iter-013",
-  "description": "Tahap 2: lampu malam - corona, brightlight fade, lampu kendaraan/neon, artificial light malam",
+  "description": "Stage 2: night lights - corona, brightlight fade, vehicle/neon lights, artificial night lighting",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

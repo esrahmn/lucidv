@@ -1,6 +1,6 @@
 {
   "id": "iter-007",
-  "description": "Tahap 1 (mulai ulang tonemap): fondasi tonemap filmic & exposure global baru + postfx grade (exposure, bloom, bright-pass, saturasi, white balance) di semua weather dan semua jam",
+  "description": "Stage 1 (tonemap restart): new global filmic tonemap & exposure baseline + postfx grade (exposure, bloom, bright-pass, saturation, white balance) across all weather and all hours",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

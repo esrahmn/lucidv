@@ -1,6 +1,6 @@
 {
   "id": "iter-016",
-  "description": "Punch global: tonemap filmic lebih kontras & exposure naik, exposure curve lebih tegas, adaptasi mata responsif, bloom lebih hidup, pelumas highlight siang/sore extrasunny+clear",
+  "description": "Global punch: higher-contrast filmic tonemap & exposure, firmer exposure curve, more responsive eye adaptation, livelier bloom, daytime/sunset highlight polish for extrasunny+clear",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

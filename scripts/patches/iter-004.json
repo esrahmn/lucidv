@@ -1,6 +1,6 @@
 {
   "id": "iter-004",
-  "description": "Tahap 1: bersihkan kabut agresif di semua weather (fog_density, fog_haze_density, fogray_intensity)",
+  "description": "Stage 1: aggressive fog cleanup across all weather (fog_density, fog_haze_density, fogray_intensity)",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

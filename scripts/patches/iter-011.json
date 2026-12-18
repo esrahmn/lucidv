@@ -1,6 +1,6 @@
 {
   "id": "iter-011",
-  "description": "Tahap 2: day punch - kontras kurva filmic global/timecycle, exposure curve, postfx_exposure siang per weather",
+  "description": "Stage 2: day punch - global/timecycle filmic curve contrast, exposure curve, daytime per-weather postfx_exposure",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

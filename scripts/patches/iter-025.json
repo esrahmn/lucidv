@@ -1,6 +1,6 @@
 {
   "id": "iter-025",
-  "description": "siang natural 10-16: ambient/directional/sun jadi daylight netral-cool (bukan amber), langit sky_hdr diturunkan anti-whiteout; foggy/smog tetap berkarakter kabut/asap tapi tidak amber; anomaly URBAN w_neutral dirapikan; jam 07 & sunset 17-20 tidak disentuh",
+  "description": "Natural daytime 10-16: ambient/directional/sun become neutral-cool daylight (not amber), lower sky_hdr to prevent whiteout; foggy/smog keep their fog/smog character but are no longer amber; fix URBAN w_neutral anomaly; 07:00 & sunset 17-20 untouched",
   "edits": [
     {
       "file": "common/data/timecycle/w_clear.xml",

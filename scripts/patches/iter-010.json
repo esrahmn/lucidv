@@ -1,6 +1,6 @@
 {
   "id": "iter-010",
-  "description": "Tahap 1: kunci highlight langit siang cerah via sky_hdr (extrasunny & clear, GLOBAL+URBAN) tanpa menyentuh postfx_exposure/tonemap/warna",
+  "description": "Stage 1: lock clear-day sky highlights via sky_hdr (extrasunny & clear, GLOBAL+URBAN) without touching postfx_exposure/tonemap/color",
   "edits": [
     {
       "file": "common/data/timecycle/w_extrasunny.xml",

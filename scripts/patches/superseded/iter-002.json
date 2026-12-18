@@ -1,6 +1,6 @@
 {
   "id": "iter-002",
-  "description": "Tahap 1: koreksi white balance iter-001 yang terlalu hangat -> sedikit lebih sejuk/kebiruan (natural & sinematik), golden hour tetap hangat tipis",
+  "description": "Stage 1: correct iter-001 white balance that was too warm -> slightly cooler/bluer (natural and cinematic), golden hour stays subtly warm",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

@@ -1,6 +1,6 @@
 {
   "id": "iter-014",
-  "description": "Tahap 2: hujan - fadeIn/ambient/diffuse/tint tanpa menambah jumlah partikel",
+  "description": "Stage 2: rain - fadeIn/ambient/diffuse/tint without adding particle count",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

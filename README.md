@@ -1,52 +1,87 @@
 # LucidV
 
-Mod grafis ringan untuk GTA V Legacy (build `1.0.3788.0`) yang berfokus pada
-tampilan bersih, jernih, natural, dan *punchy* tanpa membebani iGPU.
+LucidV is a lightweight visual mod for GTA V Legacy (build `1.0.3788.0`) focused
+on a clean, clear, natural, and punchy look without overloading integrated GPUs.
 
-Status: **Tahap 0 selesai**; Tahap 1 — setup tooling selesai, siap `iter-001`
-(fondasi tonemap & warna).
+The active state is defined by the patch series in `scripts/patches/` (currently
+through `iter-025`). Visual tuning is limited to existing game parameters in
+timecycle weather files (`w_*.xml`), timecycle modifiers
+(`timecycle_mods_*.xml`), and `visualsettings.dat`.
 
-## Struktur
+## Repository layout
 
-- `vanilla/` — ekstrak asli dari archive ROOT game (read-only, tidak di-commit).
-- `src/` — file hasil edit dengan struktur folder sama seperti di dalam RPF
-  (dibangun ulang dari vanilla + patch di `scripts/patches/`).
-- `scripts/` — skrip Python idempotent (ekstrak, patch, install, verify, rollback).
+- `vanilla/` — read-only extraction of original files from the game's root
+  archives (ignored by Git).
+- `src/` — generated files with the same folder structure as inside the RPF
+  archives. Rebuilt deterministically from `vanilla/` plus active patches.
+- `scripts/` — Python utilities for extraction, patching, building,
+  installation, verification, rollback, and screenshot analysis.
+- `scripts/patches/` — one JSON patch file per iteration. The format is
+  documented in `scripts/patches/README.md`. Superseded patches are kept under
+  `scripts/patches/superseded/`.
 
-## Prasyarat
+## Requirements
 
 - GTA V Legacy via Steam/Proton, build `1.0.3788.0`.
-- `rage`, `openrage-cli`, `python3`.
-- Environment variable `GTAV_PATH` (opsional; default Steam path). Di fish:
-  `set -gx GTAV_PATH /path/ke/Grand Theft Auto V`.
+- `rage` and `openrage-cli` available on `PATH`.
+- `python3`.
+- `numpy` and `Pillow` for `scripts/analyze_screenshots.py`.
+- `GTAV_PATH` environment variable (optional; defaults to the standard Steam
+  library path). In fish:
 
-## Ekstrak vanilla
+  ```fish
+  set -gx GTAV_PATH /path/to/Grand Theft Auto V
+  ```
+
+## Extract vanilla files
 
 ```fish
 python3 scripts/extract_vanilla.py
 ```
 
-Skrip membaca `$GTAV_PATH/update/update.rpf` dan `$GTAV_PATH/common.rpf`,
-bukan archive di `mods/`.
+The script reads `$GTAV_PATH/update/update.rpf` and `$GTAV_PATH/common.rpf`, not
+archives under `mods/`. It is idempotent: running it again refreshes `vanilla/`
+from the game's root archives.
 
-## Alur kerja edit & pasang
+## Patch workflow
 
-Perubahan nilai didefinisikan sebagai patch JSON per iterasi di
-`scripts/patches/` (format: `scripts/patches/README.md`). `src/` selalu
-dibangun ulang dari `vanilla/` + patch, jadi idempotent.
+All value changes are stored as JSON patches in `scripts/patches/`. `src/` is
+always rebuilt from `vanilla/` plus active patches, so the build is
+deterministic and idempotent.
 
 ```fish
-python3 scripts/build_src.py            # vanilla + patch -> src/
-python3 scripts/install.py              # checkpoint + put ke mods + verify
-python3 scripts/verify.py               # cek hash efektif + integritas archive
-python3 scripts/rollback.py             # balik ke vanilla (satu perintah)
-python3 scripts/install.py --through iter-001   # bandingkan dengan iterasi lama
-python3 scripts/install.py              # kembali ke state terbaru
+python3 scripts/build_src.py                      # vanilla + patches -> src/
+python3 scripts/install.py                        # checkpoint + put into mods + verify
+python3 scripts/install.py --only common/data/timecycle/w_clear.xml
+python3 scripts/verify.py                         # check effective hashes + archive integrity
+python3 scripts/rollback.py                       # restore all targets to vanilla
+python3 scripts/install.py --through iter-024     # test an earlier iteration state
+python3 scripts/install.py                        # return to the latest state
 ```
 
-`install.py` dan `rollback.py` otomatis membuat checkpoint di
-`~/gtav-checkpoints/`. Hanya target di `scripts/targets.json` yang disentuh;
-`mods/update/update.rpf` tidak pernah ditimpa utuh.
+`install.py` and `rollback.py` automatically create a checkpoint under
+`~/gtav-checkpoints/` before writing. Only targets listed in
+`scripts/targets.json` are modified. The existing overlay archive
+`mods/update/update.rpf` is updated in place through `openrage-cli put` and is
+never replaced wholesale.
 
-Catatan: `~/gtav-tools/rpftool` belum dipakai karena butuh runtime .NET 10;
-injeksi memakai `openrage-cli put`.
+## Screenshot analysis
+
+`scripts/analyze_screenshots.py` reports objective luminance, clipping,
+saturation, and warm/cool balance metrics for screenshots (defaults to all PNG
+files under `screenshots/`):
+
+```fish
+python3 scripts/analyze_screenshots.py
+python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
+```
+
+## Safety and scope
+
+- Changes are delivered as an overlay under `mods/`; gameplay meta files and
+  unrelated archives are left untouched.
+- The tooling works from existing XML/DAT parameters and does not introduce
+  shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render
+  passes.
+- Local working notes, screenshots, extraction data, and build output are
+  ignored by Git.

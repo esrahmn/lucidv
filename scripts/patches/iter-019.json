@@ -1,6 +1,6 @@
 {
   "id": "iter-019",
-  "description": "Siang hidup semua cuaca: bloom & bright-pass diseragamkan, pantulan matahari (directional/HDR/exterior amb) dinaikkan untuk 05:00-18:00; warna tidak disentuh",
+  "description": "Lively daytime across all weather: standardized bloom & bright-pass, increased sun reflections (directional/HDR/exterior amb) for 05:00-18:00; colors untouched",
   "edits": [
     {
       "file": "common/data/timecycle/w_clear.xml",

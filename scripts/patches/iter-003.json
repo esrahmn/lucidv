@@ -1,6 +1,6 @@
 {
   "id": "iter-003",
-  "description": "Tahap 1 (revisi): bersihkan kabut di semua weather lewat fog_density, paling kuat di w_foggy.xml dan w_smog.xml",
+  "description": "Stage 1 (revision): clear fog across all weather via fog_density, strongest in w_foggy.xml and w_smog.xml",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

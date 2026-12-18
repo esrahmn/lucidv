@@ -1,6 +1,6 @@
 {
   "id": "iter-009",
-  "description": "Tahap 1: bersihkan kabut total di semua weather - nol-kan densitas, alpha, HDR, ray, dan volume fog/haze (warna & tonemap iter-007/008 tidak diubah)",
+  "description": "Stage 1: total fog cleanup across all weather - zero out fog/haze density, alpha, HDR, ray, and volume (iter-007/008 color & tonemap unchanged)",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

@@ -1,6 +1,6 @@
 {
   "id": "iter-001",
-  "description": "Tahap 1: kontras filmic + saturasi + white balance hangat di semua weather dan semua sampel",
+  "description": "Stage 1: filmic contrast + saturation + warm white balance across all weather and all samples",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

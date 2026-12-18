@@ -1,6 +1,6 @@
 {
   "id": "iter-023",
-  "description": "kurangi awan prosedural sedang di semua cuaca & jam: threshold pembentukan awan naik 6% (cap 0.98) dan density_mult turun 10%; GLOBAL+URBAN semua sampel, tanpa ubah warna awan/cloud hats/weather.xml/clouds.xml",
+  "description": "Reduce moderate procedural clouds across all weather & hours: cloud formation threshold up 6% (cap 0.98) and density_mult down 10%; GLOBAL+URBAN all samples, no cloud color/cloud hats/weather.xml/clouds.xml changes",
   "edits": [
     {
       "file": "common/data/timecycle/w_*.xml",

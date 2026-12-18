@@ -1,6 +1,6 @@
 {
   "id": "iter-015",
-  "description": "Shade alive: white balance siang netral, rebalance ambient natural dingin -> directional hangat, kontras filmic naik tipis (tanpa naikin postfx_exposure)",
+  "description": "Shade alive: neutral daytime white balance, rebalance natural cool ambient -> warm directional, slightly higher filmic contrast (without raising postfx_exposure)",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

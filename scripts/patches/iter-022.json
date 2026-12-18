@@ -1,6 +1,6 @@
 {
   "id": "iter-022",
-  "description": "bawah air lebih terang/terbaca: kurangi fog/haze, angkat ambient & directional biru-cyan, turunkan vignette & noise; tanpa pass/efek baru, exposure/global color tidak disentuh",
+  "description": "Brighter, more readable underwater: reduce fog/haze, lift blue-cyan ambient & directional, lower vignette & noise; no new passes/effects, exposure/global color untouched",
   "edits": [
     {
       "file": "common/data/timecycle/timecycle_mods_1.xml",

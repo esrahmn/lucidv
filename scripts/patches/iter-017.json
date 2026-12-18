@@ -1,6 +1,6 @@
 {
   "id": "iter-017",
-  "description": "Siang bersih, senja nyala: CrossP Gamma 1.4/Desaturation 0.94, ambient siang extra sunny+clear dibersihkan, matahari lebih putih (oranye pindah ke 18:00), sky_hdr sunset naik, langit/awan senja magenta-oranye, color grade sunset hangat-magenta + saturasi naik",
+  "description": "Clean day, vivid sunset: CrossP Gamma 1.4/Desaturation 0.94, clear daytime extra sunny+clear ambient, whiter sun (orange moved to 18:00), higher sunset sky_hdr, magenta-orange sunset sky/clouds, warm-magenta sunset color grade + higher saturation",
   "edits": [
     {
       "file": "common/data/visualsettings.dat",

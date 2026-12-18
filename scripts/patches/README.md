@@ -1,13 +1,13 @@
-# Format patch iterasi
+# Iteration patch format
 
-Satu file JSON = satu iterasi. Nama file diurutkan alfabetis, mis.
-`iter-001.json`, `iter-002.json`, dst. Semua nilai diubah dari baseline
-vanilla; `src/` dibangun ulang oleh `scripts/build_src.py`.
+One JSON file represents one iteration. Files are loaded in alphabetical order,
+for example `iter-001.json`, `iter-002.json`, and so on. Every value is applied
+to the vanilla baseline; `src/` is rebuilt by `scripts/build_src.py`.
 
 ```json
 {
   "id": "iter-001",
-  "description": "Ringkasan singkat perubahan",
+  "description": "Short summary of the change",
   "edits": [
     {
       "file": "common/data/timecycle/w_extrasunny.xml",
@@ -30,36 +30,36 @@ vanilla; `src/` dibangun ulang oleh `scripts/build_src.py`.
 }
 ```
 
-Aturan edit:
+Edit rules:
 
-- `file` harus ada di `scripts/targets.json`, atau berupa glob seperti
-  `common/data/timecycle/w_*.xml` yang cocok dengan target di manifest.
-- `exclude` opsional (list path/glob) untuk melewati file tertentu dari
-  hasil glob `file`, mis. edit massal dengan faktor khusus per cuaca.
+- `file` must match an entry in `scripts/targets.json`, or be a glob such as
+  `common/data/timecycle/w_*.xml` that matches manifest targets.
+- Optional `exclude` is a list of paths/globs used to skip specific files from
+  a `file` glob, for example for mass edits with per-weather factors.
 - **Timecycle XML** (`w_*.xml`):
-  - `tag`: nama elemen tanpa kurung siku, mis. `postfx_exposure`.
-  - `region`: `GLOBAL`, `URBAN`, atau `BOTH` (default `BOTH`).
-  - `op`: `"set"` (default) menimpa nilai; `"scale"` mengalikan nilai lama
-    dengan faktor di `samples` (cocok untuk edit massal yang menjaga
-    perbedaan antar-cuaca).
-  - `samples`: `{"all": angka}` untuk semua 13 sampel, dan/atau indeks
-    `0`–`12` sebagai key string (overrides diterapkan setelah `all`).
-  - `min` / `max` opsional untuk clamp hasil (dipakai pada `op: scale`).
-  - Nilai angka (mode `set`) ditulis dengan 4 desimal; string ditulis apa
-    adanya. Mode `scale` selalu memformat 4 desimal.
+  - `tag`: element name without angle brackets, for example `postfx_exposure`.
+  - `region`: `GLOBAL`, `URBAN`, or `BOTH` (default: `BOTH`).
+  - `op`: `"set"` (default) overwrites values; `"scale"` multiplies old values
+    by the factors in `samples` (useful for mass edits that preserve
+    differences between weather types).
+  - `samples`: `{"all": number}` for all 13 samples and/or indices `0`–`12`
+    as string keys. Specific indices override `all`.
+  - Optional `min` / `max` clamp results (typically used with `op: scale`).
+  - Numeric values in `set` mode are written with 4 decimal places; strings are
+    written as-is. `scale` mode always formats with 4 decimal places.
 - **Timecycle modifiers** (`timecycle_mods_*.xml`):
-  - `modifier`: nama `<modifier name="...">`.
-  - `tag`: nama elemen di dalam modifier, mis. `fog_density`.
-  - `value`: angka pengganti nilai pertama (ditulis 3 desimal seperti file
-    aslinya). Nilai kedua (bobot) yang sudah ada di file dipertahankan apa
-    adanya.
+  - `modifier`: `<modifier name="...">` value.
+  - `tag`: element name inside the modifier, for example `fog_density`.
+  - `value`: replacement for the first numeric value (written with 3 decimal
+    places, matching the original file). The existing second value (weight) is
+    preserved as-is.
 - **visualsettings.dat**:
-  - `key` dan `value`. `value` string ditulis apa adanya; angka dikonversi
-    via `str()`.
-  - Kalau key muncul lebih dari sekali, wajib tambah `"occurrence": 1`
-    (atau `2`, dst., urut dari atas file).
-- Patch diterapkan berurutan; kalau dua iterasi menyentuh parameter sama,
-  iterasi belakangan menang.
-- Patch yang sudah tidak dipertahankan (superseded) dipindah ke
-  `scripts/patches/superseded/` dan tidak dimuat oleh `build_src.py` /
-  `install.py`. Riwayatnya tetap ada di folder itu dan di Git.
+  - `key` and `value`. String values are written as-is; numbers are converted
+    with `str()`.
+  - If a key appears more than once, add `"occurrence": 1` (or `2`, etc.,
+    counted from the top of the file).
+- Patches are applied in order; if two iterations touch the same parameter, the
+  later iteration wins.
+- Superseded patches are moved to `scripts/patches/superseded/` and are not
+  loaded by `build_src.py` or `install.py`. Their history remains in that folder
+  and in Git.
