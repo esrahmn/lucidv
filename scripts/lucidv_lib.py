@@ -18,6 +18,8 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+import cameras_pso
+
 REPO = Path(__file__).resolve().parent.parent
 VANILLA = REPO / "vanilla"
 SRC = REPO / "src"
@@ -29,7 +31,7 @@ CHECKPOINT_ROOT = Path.home() / "gtav-checkpoints"
 
 VISUAL_PATTERN = re.compile(
     r"timecycle|visualsettings|weather|clouds|skydome|cloudhats|lensflare|"
-    r"watertune|graphics\.ytd|update2|time\.xml"
+    r"watertune|graphics\.ytd|update2|time\.xml|cameras\.ymt"
 )
 
 
@@ -332,6 +334,20 @@ def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
         lines[i] = f"{m.group(1)}{new_value}{m.group(3)}{ending}"
 
 
+def build_cameras_meta(
+    target: dict[str, Any],
+    edits: list[dict[str, Any]],
+    vanilla: Path,
+    out: Path,
+) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        patched = cameras_pso.apply_edits(vanilla.read_bytes(), edits)
+    except cameras_pso.PsoPatchError as exc:
+        raise LucidVError(f"cameras.ymt: {exc}") from exc
+    out.write_bytes(patched)
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -398,6 +414,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
         if not edits:
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(vanilla, out)
+        elif target["kind"] == "cameras_meta":
+            build_cameras_meta(target, edits, vanilla, out)
         else:
             lines = read_lines(vanilla)
             for edit in edits:

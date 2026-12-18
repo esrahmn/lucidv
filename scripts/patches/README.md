@@ -58,6 +58,17 @@ Edit rules:
     with `str()`.
   - If a key appears more than once, add `"occurrence": 1` (or `2`, etc.,
     counted from the top of the file).
+- **Vehicle camera metadata** (`x64/data/metadata/cameras.ymt`):
+  - `item_type`: metadata item type, for example
+    `camCinematicMountedCameraMetadata`.
+  - `where`: object mapping direct child field names to the exact values they
+    must currently have, for example
+    `{"FirstPersonCamera": "true", "BaseFov": "50"}`.
+  - `field` and `value`: scalar field to replace and its new value.
+  - Optional `expected_count`: required number of matched items; the build
+    fails if the match count differs.
+  - The build patches the original PSO data in place, keeping the same file
+    size and all sections, and recomputes the `CHKS` checksum.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not
