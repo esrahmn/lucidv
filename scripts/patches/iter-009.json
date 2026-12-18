@@ -1,0 +1,69 @@
+{
+  "id": "iter-009",
+  "description": "Tahap 1: bersihkan kabut total di semua weather - nol-kan densitas, alpha, HDR, ray, dan volume fog/haze (warna & tonemap iter-007/008 tidak diubah)",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_density",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_alpha",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_alpha",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fogray_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_volume_light_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fogvolume_density_scalar",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {"all": 0.0}
+    }
+  ]
+}
