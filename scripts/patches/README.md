@@ -47,6 +47,12 @@ Aturan edit:
   - `min` / `max` opsional untuk clamp hasil (dipakai pada `op: scale`).
   - Nilai angka (mode `set`) ditulis dengan 4 desimal; string ditulis apa
     adanya. Mode `scale` selalu memformat 4 desimal.
+- **Timecycle modifiers** (`timecycle_mods_*.xml`):
+  - `modifier`: nama `<modifier name="...">`.
+  - `tag`: nama elemen di dalam modifier, mis. `fog_density`.
+  - `value`: angka pengganti nilai pertama (ditulis 3 desimal seperti file
+    aslinya). Nilai kedua (bobot) yang sudah ada di file dipertahankan apa
+    adanya.
 - **visualsettings.dat**:
   - `key` dan `value`. `value` string ditulis apa adanya; angka dikonversi
     via `str()`.

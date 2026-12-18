@@ -233,6 +233,64 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
             )
 
 
+def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Ubah satu baris tag di dalam <modifier name="..."> pada timecycle_mods_*.xml.
+
+    Format tiap baris: `<tag>nilai bobot</tag>`; hanya nilai pertama yang
+    diganti, bobot kedua dipertahankan apa adanya.
+    """
+    modifier = edit.get("modifier")
+    tag = edit.get("tag")
+    if not modifier or not tag:
+        raise LucidVError(f"Edit timecycle_mods butuh 'modifier' dan 'tag': {edit}")
+    if "value" not in edit:
+        raise LucidVError(f"Edit timecycle_mods tanpa 'value': {edit}")
+
+    start_tag = f'<modifier name="{modifier}"'
+    start_re = re.compile(r'^(\s*)' + re.escape(start_tag) + r'(?=[\s>])')
+    end_re = re.compile(r'^\s*</modifier>\s*$')
+    self_close_re = re.compile(r'^\s*<modifier\b[^>]*/>\s*$')
+    tag_re = re.compile(
+        r'^(\s*<' + re.escape(tag) + r'>)(\s*)(\S+)(\s+)(\S+)(</' + re.escape(tag) + r'>\s*)$'
+    )
+
+    in_mod = False
+    found_mod = False
+    matches: list[tuple[int, re.Match[str]]] = []
+    for i, line in enumerate(lines):
+        body, _ending = split_ending(line)
+        if not in_mod:
+            if start_re.match(body):
+                if found_mod:
+                    raise LucidVError(
+                        f"Modifier {modifier} muncul lebih dari sekali di file ini"
+                    )
+                found_mod = True
+                if not self_close_re.match(body):
+                    in_mod = True
+            continue
+        if end_re.match(body):
+            in_mod = False
+            continue
+        m = tag_re.match(body)
+        if m:
+            matches.append((i, m))
+
+    if not found_mod:
+        raise LucidVError(f"Modifier tidak ditemukan: {modifier}")
+    if len(matches) != 1:
+        raise LucidVError(
+            f"Tag {tag} di modifier {modifier}: ditemukan {len(matches)} baris, harus 1"
+        )
+    i, m = matches[0]
+    _body, ending = split_ending(lines[i])
+    value = edit["value"]
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise LucidVError(f"Nilai timecycle_mods harus angka: {value!r}")
+    new_value = f"{float(value):.3f}"
+    lines[i] = f"{m.group(1)}{m.group(2)}{new_value}{m.group(4)}{m.group(5)}{m.group(6)}{ending}"
+
+
 def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
     key = edit.get("key")
     if not key:
@@ -345,6 +403,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             for edit in edits:
                 if target["kind"] == "timecycle":
                     apply_timecycle_edit(lines, edit)
+                elif target["kind"] == "timecycle_mods":
+                    apply_tcmods_edit(lines, edit)
                 elif target["kind"] == "visualsettings":
                     apply_visualsettings_edit(lines, edit)
                 else:

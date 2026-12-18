@@ -1,0 +1,1218 @@
+{
+  "id": "iter-018",
+  "description": "timecycle_mods tahap 1: air bawah air & pesisir lebih jernih dan biru hidup (bloom, vignette, noise, blur, DOF, fog/haze diturunin; palet air digeser ke biru/cyan, bukan hangat/keruh), haze pantai di-nol-kan, ambient overwater lebih biru, Forest lebih netral, light pollution malam amber hangat.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "postfx_vignetting_intensity",
+      "value": 0.55
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "postfx_noise",
+      "value": 0.008
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "dof_far",
+      "value": 15.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "environmental_blur_out",
+      "value": 28.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_density",
+      "value": 80.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_haze_density",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_near_col_g",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_near_col_b",
+      "value": 0.36
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_col_g",
+      "value": 0.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_col_b",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "postfx_noise",
+      "value": 0.012
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "postfx_desaturation",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "postfx_shift_col_g",
+      "value": 0.44
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "postfx_shift_col_b",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "dof_far",
+      "value": 14.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "dof_blur_mid",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "dof_blur_far",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "environmental_blur_out",
+      "value": 55.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "fog_density",
+      "value": 115.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "fog_near_col_g",
+      "value": 0.015
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "fog_col_g",
+      "value": 0.04
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "fog_col_b",
+      "value": 0.28
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater_deep_clear",
+      "tag": "fog_density",
+      "value": 80.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "postfx_vignetting_intensity",
+      "value": 0.55
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "postfx_noise",
+      "value": 0.008
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "dof_far",
+      "value": 15.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "environmental_blur_out",
+      "value": 28.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_density",
+      "value": 220.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_haze_density",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_hdr",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_near_col_g",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_col_g",
+      "value": 0.025
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_cove",
+      "tag": "fog_col_b",
+      "value": 0.16
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "environmental_blur_out",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_density",
+      "value": 200.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_haze_density",
+      "value": 80.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "environmental_blur_out",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_density",
+      "value": 430.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "environmental_blur_out",
+      "value": 10.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_density",
+      "value": 80.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_haze_density",
+      "value": 2.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_hdr",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "postfx_exposure",
+      "value": -1.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "dof_far",
+      "value": 15.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_density",
+      "value": 800.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_haze_density",
+      "value": 40.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_hdr",
+      "value": 0.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "environmental_blur_out",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_density",
+      "value": 430.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_density",
+      "value": 400.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "environmental_blur_out",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "environmental_blur_size",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_density",
+      "value": 400.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_density",
+      "value": 850.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_density",
+      "value": 400.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton_bottom",
+      "tag": "postfx_vignetting_intensity",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_density",
+      "value": 500.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_density",
+      "value": 800.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "dof_far",
+      "value": 20.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "dof_blur_far",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_density",
+      "value": 430.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_haze_density",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "ssao_inten",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_shore",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_shore",
+      "tag": "fog_haze_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "overwater",
+      "tag": "light_directional_amb_col_r",
+      "value": 0.09
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "overwater",
+      "tag": "light_directional_amb_col_g",
+      "value": 0.61
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "overwater",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.29
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "overwater",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 0.44
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_directional_amb_col_r",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_directional_amb_col_g",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_directional_amb_col_b",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_natural_amb_up_col_r",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.03
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_ray_mult",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_density",
+      "value": 12.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_down_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_down_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_near_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_near_col_b",
+      "value": 0.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_col_g",
+      "value": 0.28
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_col_b",
+      "value": 0.08
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_down_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_down_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_near_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_near_col_b",
+      "value": 0.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_col_g",
+      "value": 0.28
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_col_b",
+      "value": 0.08
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_near_col_r",
+      "value": 0.005
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_near_col_g",
+      "value": 0.035
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_near_col_b",
+      "value": 0.075
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_col_r",
+      "value": 0.01
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_col_g",
+      "value": 0.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_salton",
+      "tag": "fog_col_b",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_near_col_g",
+      "value": 0.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_near_col_b",
+      "value": 0.09
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_col_g",
+      "value": 0.09
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_river",
+      "tag": "fog_col_b",
+      "value": 0.16
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_near_col_g",
+      "value": 0.015
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_near_col_b",
+      "value": 0.06
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_col_g",
+      "value": 0.04
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "SALTONSEA",
+      "tag": "fog_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_near_col_r",
+      "value": 0.01
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_near_col_g",
+      "value": 0.07
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_col_r",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_col_g",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_muddy",
+      "tag": "fog_col_b",
+      "value": 0.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_near_col_g",
+      "value": 0.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_near_col_b",
+      "value": 0.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_col_g",
+      "value": 0.08
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_lab",
+      "tag": "fog_col_b",
+      "value": 0.16
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_near_col_r",
+      "value": 0.16
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_near_col_g",
+      "value": 0.42
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_near_col_b",
+      "value": 0.58
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_col_r",
+      "value": 0.28
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_col_g",
+      "value": 0.68
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silty",
+      "tag": "fog_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_near_col_g",
+      "value": 0.06
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_col_g",
+      "value": 0.085
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_silverlake",
+      "tag": "fog_col_b",
+      "value": 0.18
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_near_col_g",
+      "value": 0.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_near_col_b",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_col_g",
+      "value": 0.09
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER _lab_cooling",
+      "tag": "fog_col_b",
+      "value": 0.18
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_near_col_g",
+      "value": 0.07
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_col_g",
+      "value": 0.13
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_resevoir",
+      "tag": "fog_col_b",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_near_col_g",
+      "value": 0.06
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_near_col_b",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_col_g",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_hills",
+      "tag": "fog_col_b",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_near_col_r",
+      "value": 0.01
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_near_col_g",
+      "value": 0.06
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_near_col_b",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_col_r",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_col_g",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_militaryPOOP",
+      "tag": "fog_col_b",
+      "value": 0.18
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_near_col_g",
+      "value": 0.06
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_near_col_b",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_col_g",
+      "value": 0.07
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "WATER_port",
+      "tag": "fog_col_b",
+      "value": 0.16
+    }
+  ]
+}
