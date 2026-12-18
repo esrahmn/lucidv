@@ -1,0 +1,17 @@
+{
+  "id": "iter-030",
+  "description": "Widen first-person vehicle interior camera FOV slightly: raise BaseFov from 50 to 58 on first-person mounted vehicle cameras; other camera settings and vehicles already wider than 50 untouched",
+  "edits": [
+    {
+      "file": "x64/data/metadata/cameras.ymt",
+      "item_type": "camCinematicMountedCameraMetadata",
+      "where": {
+        "FirstPersonCamera": "true",
+        "BaseFov": "50"
+      },
+      "field": "BaseFov",
+      "value": "58",
+      "expected_count": 125
+    }
+  ]
+}
