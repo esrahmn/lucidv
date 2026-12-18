@@ -1,0 +1,18 @@
+{
+  "id": "iter-033",
+  "description": "Lower the first-person vehicle interior camera eye point by 3 cm after iter-032 felt too high: subtract 0.03 m from RelativeAttachPosition.z on the same 125 first-person mounted vehicle cameras, leaving a net +0.03 m lift from vanilla; FOV, pitch, and already-wider special vehicles stay untouched",
+  "edits": [
+    {
+      "file": "x64/data/metadata/cameras.ymt",
+      "item_type": "camCinematicMountedCameraMetadata",
+      "where": {
+        "FirstPersonCamera": "true",
+        "BaseFov": "70"
+      },
+      "field": "RelativeAttachPosition.z",
+      "op": "add",
+      "value": "-0.03",
+      "expected_count": 125
+    }
+  ]
+}
