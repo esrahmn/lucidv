@@ -64,7 +64,12 @@ Edit rules:
   - `where`: object mapping direct child field names to the exact values they
     must currently have, for example
     `{"FirstPersonCamera": "true", "BaseFov": "50"}`.
-  - `field` and `value`: scalar field to replace and its new value.
+  - `field` and `value`: field to replace and its new value. A field may be a
+    scalar name or a vector component such as `RelativeAttachPosition.z`
+    (`x`/`y` for vector2, `x`/`y`/`z` for vector3).
+  - Optional `op`: `"set"` (default) replaces the value; `"add"` adds a
+    numeric delta to the current float value or vector component, which is
+    useful when the original values differ between matched items.
   - Optional `expected_count`: required number of matched items; the build
     fails if the match count differs.
   - The build patches the original PSO data in place, keeping the same file

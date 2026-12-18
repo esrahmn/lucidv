@@ -24,8 +24,19 @@ TYPE_USHORT = 0x04
 TYPE_SINT = 0x05
 TYPE_UINT = 0x06
 TYPE_FLOAT = 0x07
+TYPE_VECTOR2 = 0x08
+TYPE_VECTOR3 = 0x09
 TYPE_STRUCTURE = 0x0C
 TYPE_ARRAY = 0x0D
+
+VECTOR_COMPONENTS = {
+    TYPE_VECTOR2: (("x", 0), ("y", 4)),
+    TYPE_VECTOR3: (("x", 0), ("y", 4), ("z", 8)),
+}
+VECTOR_SIZES = {
+    TYPE_VECTOR2: 8,
+    TYPE_VECTOR3: 16,
+}
 
 
 class PsoPatchError(ValueError):
@@ -193,6 +204,21 @@ def _find_field(info: StructInfo, name: str) -> SchemaEntry | None:
     return None
 
 
+def _resolve_field(
+    info: StructInfo, field_name: str
+) -> tuple[SchemaEntry | None, int | None]:
+    base, sep, component = field_name.partition(".")
+    entry = _find_field(info, base)
+    if entry is None:
+        return None, None
+    if not sep:
+        return entry, None
+    offsets = dict(VECTOR_COMPONENTS.get(entry.kind, ()))
+    if component not in offsets:
+        raise PsoPatchError(f"field {base!r} has no component {component!r}")
+    return entry, offsets[component]
+
+
 def _is_scalar(kind: int) -> bool:
     return kind in (
         TYPE_BOOL,
@@ -206,15 +232,19 @@ def _is_scalar(kind: int) -> bool:
     )
 
 
+def _coerce_float(raw: Any, field_name: str) -> float:
+    try:
+        value = float(str(raw).strip())
+        packed = struct.pack(">f", value)
+    except (TypeError, ValueError, struct.error) as exc:
+        raise PsoPatchError(f"invalid float value {raw!r} for {field_name}") from exc
+    return struct.unpack(">f", packed)[0]
+
+
 def _coerce_value(entry: SchemaEntry, raw: Any, field_name: str) -> Any:
     kind = entry.kind
     if kind == TYPE_FLOAT:
-        try:
-            value = float(str(raw).strip())
-            packed = struct.pack(">f", value)
-        except (TypeError, ValueError, struct.error) as exc:
-            raise PsoPatchError(f"invalid float value {raw!r} for {field_name}") from exc
-        return struct.unpack(">f", packed)[0]
+        return _coerce_float(raw, field_name)
     if kind == TYPE_BOOL:
         text = str(raw).strip().lower()
         if text in ("true", "1"):
@@ -410,7 +440,7 @@ def apply_edits(vanilla_data: bytes, edits: list[dict[str, Any]]) -> bytes:
                     f"item at block {block_id} offset {item_offset:#x} exceeds its block"
                 )
             item_abs = psin.start + block.offset + item_offset
-            item_limit = psin.start + block.offset + block.length
+            item_limit = item_abs + info.length
 
             matches = True
             for where_name, where_value in where.items():
@@ -432,20 +462,66 @@ def apply_edits(vanilla_data: bytes, edits: list[dict[str, Any]]) -> bytes:
             if not matches:
                 continue
 
-            field_entry = _find_field(info, str(field))
-            if field_entry is None or not _is_scalar(field_entry.kind):
+            field_name = str(field)
+            field_entry, component_offset = _resolve_field(info, field_name)
+            if field_entry is None:
+                raise PsoPatchError(f"item matched but has no field {field_name!r}")
+            if component_offset is None and not _is_scalar(field_entry.kind):
                 raise PsoPatchError(
-                    f"item matched but has no scalar field {field!r}"
+                    f"item matched but field {field_name!r} is not a scalar or vector component"
                 )
-            new_value = _coerce_value(field_entry, edit["value"], str(field))
-            _write_scalar(
-                data,
-                item_abs + field_entry.offset,
-                item_limit,
-                field_entry,
-                str(field),
-                new_value,
+            if component_offset is not None:
+                vector_end = (
+                    item_abs
+                    + field_entry.offset
+                    + VECTOR_SIZES[field_entry.kind]
+                )
+                if vector_end > item_limit:
+                    raise PsoPatchError(
+                        f"vector field {field_name!r} exceeds its structure"
+                    )
+
+            op = str(edit.get("op", "set"))
+            if op not in ("set", "add"):
+                raise PsoPatchError(f"unsupported edit op {op!r} for {field_name}")
+            is_float_target = (
+                component_offset is not None or field_entry.kind == TYPE_FLOAT
             )
+            if op == "add" and not is_float_target:
+                raise PsoPatchError(f"'add' op requires a float field: {field_name}")
+
+            if is_float_target:
+                value = _coerce_float(edit["value"], field_name)
+            else:
+                value = _coerce_value(field_entry, edit["value"], field_name)
+
+            if component_offset is not None:
+                target_abs = item_abs + field_entry.offset + component_offset
+                if target_abs < 0 or target_abs + 4 > item_limit:
+                    raise PsoPatchError(f"field {field_name} lies outside its structure")
+                if op == "add":
+                    current = struct.unpack_from(">f", data, target_abs)[0]
+                    value = struct.unpack(">f", struct.pack(">f", current + value))[0]
+                struct.pack_into(">f", data, target_abs, value)
+            else:
+                target_abs = item_abs + field_entry.offset
+                if op == "add":
+                    current = _read_scalar(
+                        data,
+                        target_abs,
+                        item_limit,
+                        field_entry,
+                        field_name,
+                    )
+                    value = struct.unpack(">f", struct.pack(">f", current + value))[0]
+                _write_scalar(
+                    data,
+                    target_abs,
+                    item_limit,
+                    field_entry,
+                    field_name,
+                    value,
+                )
             matched += 1
 
         expected_count = edit.get("expected_count")
