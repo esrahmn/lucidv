@@ -920,11 +920,11 @@ misc.BloomIntensityClamp.HD	10
 misc.BloomIntensityClamp.SD	10.00
 misc.CrossPMultiplier.RimLight	1.00
 misc.CrossPMultiplier.GlobalEnvironmentReflection	1.60
-misc.CrossPMultiplier.Gamma	1.00
+misc.CrossPMultiplier.Gamma	1.40
 misc.CrossPMultiplier.MidBlur	1.00
 misc.CrossPMultiplier.Farblur	1.00
 misc.CrossPMultiplier.SkyMultiplier	1.00
-misc.CrossPMultiplier.Desaturation 	1.00
+misc.CrossPMultiplier.Desaturation 	0.94
 misc.HiDof.nearBlur	1
 misc.HiDof.midBlur	0.20
 misc.HiDof.farBlur	1.00
@@ -1017,33 +1017,33 @@ seeThrough.ColorVisibleHot.green	0.99
 seeThrough.ColorVisibleHot.blue	1
 
 # Tonemapping
-Tonemapping.bright.filmic.A			0.285
-Tonemapping.bright.filmic.B			0.255
+Tonemapping.bright.filmic.A			0.30
+Tonemapping.bright.filmic.B			0.24
 Tonemapping.bright.filmic.C			0.10
-Tonemapping.bright.filmic.D			0.20
-Tonemapping.bright.filmic.E			0.03
+Tonemapping.bright.filmic.D			0.19
+Tonemapping.bright.filmic.E			0.04
 Tonemapping.bright.filmic.F			0.3
-Tonemapping.bright.filmic.W			5.5
-Tonemapping.bright.filmic.exposure	0.56
+Tonemapping.bright.filmic.W			5.8
+Tonemapping.bright.filmic.exposure	0.64
 
-Tonemapping.dark.filmic.A			0.285
+Tonemapping.dark.filmic.A			0.31
 Tonemapping.dark.filmic.B			0.3
-Tonemapping.dark.filmic.C			0.096
+Tonemapping.dark.filmic.C			0.085
 Tonemapping.dark.filmic.D			0.2
 Tonemapping.dark.filmic.E			0.03
 Tonemapping.dark.filmic.F			0.3
-Tonemapping.dark.filmic.W			5.0
+Tonemapping.dark.filmic.W			5.2
 Tonemapping.dark.filmic.exposure	3.0
 
 # Exposure
 Exposure.curve.scale	-106.200
-Exposure.curve.power	0.0052
-Exposure.curve.offset	105.420
+Exposure.curve.power	0.0046
+Exposure.curve.offset	105.620
 
 # Adaptation
 Adaptation.min.step.size 	0.15
-Adaptation.max.step.size 	3.0
-Adaptation.step.size.mult 	1.5
+Adaptation.max.step.size 	1.0
+Adaptation.step.size.mult 	2.1
 Adaptation.threshold 		0.0
 Adaptation.sun.exposure.tweak	-2
 
@@ -1096,10 +1096,10 @@ lights.cutoff.nonGbuf.distance			75.0
 lights.cutoff.map.distance				1004.0
 
 // Bloom
-bloom.threshold.min			0.48
+bloom.threshold.min			0.43
 bloom.threshold.expsoure.diff.min	0.0
-bloom.threshold.expsoure.diff.max	0.05
-bloom.threshold.power			1.30
+bloom.threshold.expsoure.diff.max	0.07
+bloom.threshold.power			1.45
 
 bloom.blurblendmult.large		0.5
 bloom.blurblendmult.med			2.0

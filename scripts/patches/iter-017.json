@@ -1,0 +1,1183 @@
+{
+  "id": "iter-017",
+  "description": "Siang bersih, senja nyala: CrossP Gamma 1.4/Desaturation 0.94, ambient siang extra sunny+clear dibersihkan, matahari lebih putih (oranye pindah ke 18:00), sky_hdr sunset naik, langit/awan senja magenta-oranye, color grade sunset hangat-magenta + saturasi naik",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.CrossPMultiplier.Gamma",
+      "value": "1.40"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.CrossPMultiplier.Desaturation",
+      "value": "0.94"
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.6,
+        "5": 2.5,
+        "6": 1.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 2.35,
+        "5": 4.4,
+        "6": 1.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.95,
+        "5": 4.1,
+        "6": 1.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.5,
+        "5": 2.3,
+        "6": 2.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 2.75,
+        "5": 4.45,
+        "6": 4.45
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.5,
+        "5": 2.45,
+        "6": 2.45
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "5": 0.72,
+        "6": 0.55,
+        "7": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "5": 0.62,
+        "6": 0.55,
+        "7": 0.48
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.86,
+        "6": 0.86,
+        "7": 0.72,
+        "8": 0.46,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.52,
+        "5": 0.55,
+        "6": 0.62,
+        "7": 0.42,
+        "8": 0.18,
+        "9": 0.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.84,
+        "8": 0.58,
+        "9": 0.52
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.64,
+        "5": 0.68,
+        "6": 0.68,
+        "7": 0.58,
+        "8": 0.33,
+        "9": 0.26
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.85,
+        "5": 0.86,
+        "6": 0.86,
+        "7": 0.82,
+        "8": 0.52,
+        "9": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.5,
+        "5": 0.55,
+        "6": 0.58,
+        "7": 0.46,
+        "8": 0.22,
+        "9": 0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_disc_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.86,
+        "5": 0.86,
+        "6": 0.86,
+        "7": 0.86,
+        "8": 0.58,
+        "9": 0.52
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_disc_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.64,
+        "5": 0.64,
+        "6": 0.64,
+        "7": 0.64,
+        "8": 0.32,
+        "9": 0.22
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 15.0,
+        "9": 7.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 14.5,
+        "9": 6.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.06,
+        "8": 0.13,
+        "9": 0.11
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.34,
+        "8": 0.09,
+        "9": 0.07
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.92,
+        "8": 0.27,
+        "9": 0.23
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_west_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.0,
+        "8": 1.0,
+        "9": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_west_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.68,
+        "8": 0.48,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_west_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.38,
+        "8": 0.24,
+        "9": 0.42
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_east_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.35,
+        "8": 0.56,
+        "9": 0.44
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_east_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.48,
+        "8": 0.38,
+        "9": 0.32
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_east_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.72,
+        "8": 0.64,
+        "9": 0.55
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.62,
+        "8": 0.68,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.56,
+        "8": 0.44,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.6,
+        "8": 0.56,
+        "9": 0.58
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_mid_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.95,
+        "8": 0.78,
+        "9": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_mid_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.82,
+        "8": 0.44,
+        "9": 0.32
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_mid_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.8,
+        "8": 0.55,
+        "9": 0.48
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_base_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.28,
+        "8": 0.56,
+        "9": 0.36
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_base_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.34,
+        "8": 0.3,
+        "9": 0.16
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_base_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.6,
+        "8": 0.46,
+        "9": 0.34
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.07,
+        "8": 0.13,
+        "9": 0.11
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.14,
+        "8": 0.11,
+        "9": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.42,
+        "8": 0.31,
+        "9": 0.26
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.8,
+        "8": 0.98,
+        "9": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.6,
+        "8": 0.46,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.46,
+        "8": 0.24,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.44,
+        "8": 0.52,
+        "9": 0.42
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.54,
+        "8": 0.39,
+        "9": 0.32
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.68,
+        "8": 0.62,
+        "9": 0.54
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.62,
+        "8": 0.66,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.56,
+        "8": 0.44,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.62,
+        "8": 0.56,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_mid_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.88,
+        "8": 0.74,
+        "9": 0.58
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_mid_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.78,
+        "8": 0.43,
+        "9": 0.31
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_mid_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.78,
+        "8": 0.55,
+        "9": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_base_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.42,
+        "8": 0.54,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_base_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.28,
+        "8": 0.28,
+        "9": 0.16
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_cloud_base_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.44,
+        "8": 0.44,
+        "9": 0.36
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.12,
+        "9": 0.11
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.11,
+        "9": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.28,
+        "9": 0.25
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_west_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.98,
+        "9": 0.94
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_west_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.5,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_west_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.26,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_east_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.56,
+        "9": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_east_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.39,
+        "9": 0.33
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_east_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.62,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.68,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.46,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_azimuth_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.56,
+        "9": 0.58
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_mid_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.86,
+        "8": 0.78,
+        "9": 0.62
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_mid_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.8,
+        "8": 0.46,
+        "9": 0.34
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_mid_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.82,
+        "8": 0.55,
+        "9": 0.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_base_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.58,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_base_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.32,
+        "9": 0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_cloud_base_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.46,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.12,
+        "9": 0.11
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.1,
+        "9": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.26,
+        "9": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_west_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.98,
+        "9": 0.94
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_west_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.48,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_west_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.26,
+        "9": 0.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_east_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.56,
+        "9": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_east_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.39,
+        "9": 0.33
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_east_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.64,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.66,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.44,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_azimuth_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.58,
+        "9": 0.56
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_mid_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.8,
+        "9": 0.64
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_mid_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.46,
+        "9": 0.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_mid_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.56,
+        "9": 0.52
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_base_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.56,
+        "9": 0.38
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_base_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.3,
+        "9": 0.16
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_cloud_base_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "8": 0.44,
+        "9": 0.34
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.03,
+        "8": 1.07,
+        "9": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_correct_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.99,
+        "8": 0.975,
+        "9": 0.98
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.02,
+        "8": 1.04,
+        "9": 1.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.2,
+        "5": 1.2,
+        "6": 1.2,
+        "7": 1.25,
+        "8": 1.3,
+        "9": 1.27
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.03,
+        "8": 1.07,
+        "9": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_correct_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.99,
+        "8": 0.975,
+        "9": 0.98
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.02,
+        "8": 1.04,
+        "9": 1.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.2,
+        "5": 1.2,
+        "6": 1.2,
+        "7": 1.25,
+        "8": 1.3,
+        "9": 1.27
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.03,
+        "8": 1.07,
+        "9": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_correct_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.99,
+        "8": 0.975,
+        "9": 0.98
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.02,
+        "8": 1.04,
+        "9": 1.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.2,
+        "5": 1.2,
+        "6": 1.2,
+        "7": 1.25,
+        "8": 1.3,
+        "9": 1.27
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.03,
+        "8": 1.07,
+        "9": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_correct_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 0.99,
+        "8": 0.975,
+        "9": 0.98
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "7": 1.02,
+        "8": 1.04,
+        "9": 1.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.2,
+        "5": 1.2,
+        "6": 1.2,
+        "7": 1.25,
+        "8": 1.3,
+        "9": 1.27
+      }
+    }
+  ]
+}

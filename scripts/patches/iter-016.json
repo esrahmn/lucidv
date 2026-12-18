@@ -1,0 +1,180 @@
+{
+  "id": "iter-016",
+  "description": "Punch global: tonemap filmic lebih kontras & exposure naik, exposure curve lebih tegas, adaptasi mata responsif, bloom lebih hidup, pelumas highlight siang/sore extrasunny+clear",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.A",
+      "value": "0.30"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.B",
+      "value": "0.24"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.D",
+      "value": "0.19"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.E",
+      "value": "0.04"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.W",
+      "value": "5.8"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.exposure",
+      "value": "0.64"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.A",
+      "value": "0.31"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.C",
+      "value": "0.085"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.W",
+      "value": "5.2"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.offset",
+      "value": "105.620"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.power",
+      "value": "0.0046"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Adaptation.max.step.size",
+      "value": "1.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Adaptation.step.size.mult",
+      "value": "2.1"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.min",
+      "value": "0.43"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.power",
+      "value": "1.45"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.expsoure.diff.max",
+      "value": "0.07"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.31
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_c",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.085
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_w",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 5.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.3
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_b_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.19
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_e_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.04
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_w_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 5.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "5": 0.21,
+        "6": 0.2,
+        "7": 0.16
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "5": 0.21,
+        "6": 0.2,
+        "7": 0.16
+      }
+    }
+  ]
+}

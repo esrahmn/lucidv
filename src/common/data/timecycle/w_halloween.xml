@@ -96,22 +96,22 @@
       <postfx_noise_size> 0.1000 0.1000 0.1000 0.2000 1.0000 1.0000 1.0000 1.0000 1.0000 0.2000 0.1000 0.1000 0.1000</postfx_noise_size>
       <postfx_tonemap_filmic_override_dark> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_tonemap_filmic_override_dark>
       <postfx_tonemap_filmic_exposure_dark> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</postfx_tonemap_filmic_exposure_dark>
-      <postfx_tonemap_filmic_a> 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850</postfx_tonemap_filmic_a>
+      <postfx_tonemap_filmic_a> 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100</postfx_tonemap_filmic_a>
       <postfx_tonemap_filmic_b> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_b>
-      <postfx_tonemap_filmic_c> 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980</postfx_tonemap_filmic_c>
+      <postfx_tonemap_filmic_c> 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850</postfx_tonemap_filmic_c>
       <postfx_tonemap_filmic_d> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</postfx_tonemap_filmic_d>
       <postfx_tonemap_filmic_e> 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300</postfx_tonemap_filmic_e>
       <postfx_tonemap_filmic_f> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_f>
-      <postfx_tonemap_filmic_w> 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000</postfx_tonemap_filmic_w>
+      <postfx_tonemap_filmic_w> 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000</postfx_tonemap_filmic_w>
       <postfx_tonemap_filmic_override_bright> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_tonemap_filmic_override_bright>
       <postfx_tonemap_filmic_exposure_bright> -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000</postfx_tonemap_filmic_exposure_bright>
-      <postfx_tonemap_filmic_a_bright> 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850</postfx_tonemap_filmic_a_bright>
-      <postfx_tonemap_filmic_b_bright> 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550</postfx_tonemap_filmic_b_bright>
+      <postfx_tonemap_filmic_a_bright> 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000</postfx_tonemap_filmic_a_bright>
+      <postfx_tonemap_filmic_b_bright> 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400</postfx_tonemap_filmic_b_bright>
       <postfx_tonemap_filmic_c_bright> 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000</postfx_tonemap_filmic_c_bright>
-      <postfx_tonemap_filmic_d_bright> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</postfx_tonemap_filmic_d_bright>
-      <postfx_tonemap_filmic_e_bright> 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300</postfx_tonemap_filmic_e_bright>
+      <postfx_tonemap_filmic_d_bright> 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900</postfx_tonemap_filmic_d_bright>
+      <postfx_tonemap_filmic_e_bright> 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400</postfx_tonemap_filmic_e_bright>
       <postfx_tonemap_filmic_f_bright> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_f_bright>
-      <postfx_tonemap_filmic_w_bright> 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000</postfx_tonemap_filmic_w_bright>
+      <postfx_tonemap_filmic_w_bright> 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000</postfx_tonemap_filmic_w_bright>
       <postfx_vignetting_intensity> 0.0000 0.0000 0.0000 1.0000 0.5000 0.0000 0.0000 0.0000 0.5000 1.0000 0.0000 0.0000 0.0000</postfx_vignetting_intensity>
       <postfx_vignetting_radius> 10.0000 10.0000 10.0000 5.5000 10.0000 10.0000 10.0000 10.0000 10.0000 5.5000 10.0000 10.0000 10.0000</postfx_vignetting_radius>
       <postfx_vignetting_contrast> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_vignetting_contrast>
@@ -524,22 +524,22 @@
       <postfx_noise_size> 0.1000 0.1000 0.1000 0.2000 1.0000 1.0000 1.0000 1.0000 1.0000 0.2000 0.1000 0.1000 0.1000</postfx_noise_size>
       <postfx_tonemap_filmic_override_dark> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_tonemap_filmic_override_dark>
       <postfx_tonemap_filmic_exposure_dark> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</postfx_tonemap_filmic_exposure_dark>
-      <postfx_tonemap_filmic_a> 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850</postfx_tonemap_filmic_a>
+      <postfx_tonemap_filmic_a> 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100 0.3100</postfx_tonemap_filmic_a>
       <postfx_tonemap_filmic_b> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_b>
-      <postfx_tonemap_filmic_c> 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980 0.0980</postfx_tonemap_filmic_c>
+      <postfx_tonemap_filmic_c> 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850 0.0850</postfx_tonemap_filmic_c>
       <postfx_tonemap_filmic_d> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</postfx_tonemap_filmic_d>
       <postfx_tonemap_filmic_e> 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300</postfx_tonemap_filmic_e>
       <postfx_tonemap_filmic_f> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_f>
-      <postfx_tonemap_filmic_w> 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000</postfx_tonemap_filmic_w>
+      <postfx_tonemap_filmic_w> 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000 5.2000</postfx_tonemap_filmic_w>
       <postfx_tonemap_filmic_override_bright> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_tonemap_filmic_override_bright>
       <postfx_tonemap_filmic_exposure_bright> -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000 -2.0000</postfx_tonemap_filmic_exposure_bright>
-      <postfx_tonemap_filmic_a_bright> 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850 0.2850</postfx_tonemap_filmic_a_bright>
-      <postfx_tonemap_filmic_b_bright> 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550 0.2550</postfx_tonemap_filmic_b_bright>
+      <postfx_tonemap_filmic_a_bright> 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000 0.3000</postfx_tonemap_filmic_a_bright>
+      <postfx_tonemap_filmic_b_bright> 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400 0.2400</postfx_tonemap_filmic_b_bright>
       <postfx_tonemap_filmic_c_bright> 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000 0.1000</postfx_tonemap_filmic_c_bright>
-      <postfx_tonemap_filmic_d_bright> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</postfx_tonemap_filmic_d_bright>
-      <postfx_tonemap_filmic_e_bright> 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300 0.0300</postfx_tonemap_filmic_e_bright>
+      <postfx_tonemap_filmic_d_bright> 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900 0.1900</postfx_tonemap_filmic_d_bright>
+      <postfx_tonemap_filmic_e_bright> 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400 0.0400</postfx_tonemap_filmic_e_bright>
       <postfx_tonemap_filmic_f_bright> 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996 0.2996</postfx_tonemap_filmic_f_bright>
-      <postfx_tonemap_filmic_w_bright> 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000 5.5000</postfx_tonemap_filmic_w_bright>
+      <postfx_tonemap_filmic_w_bright> 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000 5.8000</postfx_tonemap_filmic_w_bright>
       <postfx_vignetting_intensity> 0.0000 0.0000 0.0000 1.0000 0.5000 0.0000 0.0000 0.0000 0.5000 1.0000 0.0000 0.0000 0.0000</postfx_vignetting_intensity>
       <postfx_vignetting_radius> 10.0000 10.0000 10.0000 5.5000 10.0000 10.0000 10.0000 10.0000 10.0000 5.5000 10.0000 10.0000 10.0000</postfx_vignetting_radius>
       <postfx_vignetting_contrast> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</postfx_vignetting_contrast>
