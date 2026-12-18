@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cek struktur timecycle vanilla + petakan indeks sampel ke jam dari time.xml."""
+"""Inspect vanilla timecycle structure and map sample indices to hours from time.xml."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def parse_cycle(path: Path):
 
 def main() -> int:
     samples = parse_samples()
-    print(f"time.xml: {len(samples)} sampel")
+    print(f"time.xml: {len(samples)} samples")
     print("index | name  | hour | duration")
     for i, (name, hour, duration) in enumerate(samples):
         print(f"{i:5} | {name:5} | {hour:4g} | {duration:g}")
@@ -48,8 +48,8 @@ def main() -> int:
         VANILLA / "common.rpf/data/timecycle/w_extrasunny.xml",
     ]:
         for cycle, region, count, lengths, differing in parse_cycle(src):
-            print(f"- {src.relative_to(REPO)} [{cycle}/{region}]: {count} parameter, panjang nilai={lengths}")
-            print(f"  nilai ke-13 == ke-1: {count - len(differing)}; berbeda: {len(differing)}")
+            print(f"- {src.relative_to(REPO)} [{cycle}/{region}]: {count} parameters, value lengths={lengths}")
+            print(f"  13th value == 1st value: {count - len(differing)}; different: {len(differing)}")
             for tag, first, last in differing[:10]:
                 print(f"    {tag}: first={first} last={last}")
     return 0

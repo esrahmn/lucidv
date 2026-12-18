@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Utilitas bersama untuk skrip LucidV.
+"""Shared utilities for LucidV scripts.
 
-Semua perubahan nilai visual didefinisikan sebagai patch JSON di
-`scripts/patches/`. `src/` selalu dibangun ulang dari file vanilla di
-`vanilla/` ditambah patch yang aktif, sehingga hasilnya idempotent.
+All visual value changes are defined as JSON patches in `scripts/patches/`.
+`src/` is always rebuilt from vanilla files in `vanilla/` plus active patches,
+so the result is idempotent.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ SRC = REPO / "src"
 SCRIPTS = REPO / "scripts"
 PATCH_DIR = SCRIPTS / "patches"
 TARGETS_FILE = SCRIPTS / "targets.json"
-DEFAULT_GAME = Path("/home/esra/.local/share/Steam/steamapps/common/Grand Theft Auto V")
+DEFAULT_GAME = Path.home() / ".local/share/Steam/steamapps/common/Grand Theft Auto V"
 CHECKPOINT_ROOT = Path.home() / "gtav-checkpoints"
 
 VISUAL_PATTERN = re.compile(
@@ -34,7 +34,7 @@ VISUAL_PATTERN = re.compile(
 
 
 class LucidVError(RuntimeError):
-    """Kesalahan yang bisa dijelaskan ke pengguna."""
+    """Error that can be explained to the user."""
 
 
 def game_dir() -> Path:
@@ -58,24 +58,24 @@ def run(cmd: list[str], check: bool = True, timeout: int | None = None) -> subpr
     proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if check and proc.returncode != 0:
         detail = (proc.stderr or proc.stdout or "").strip()
-        raise LucidVError(f"Perintah gagal ({proc.returncode}): {' '.join(cmd)}\n{detail}")
+        raise LucidVError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\n{detail}")
     return proc
 
 
 def load_targets() -> list[dict[str, Any]]:
     if not TARGETS_FILE.exists():
-        raise LucidVError(f"Manifest target tidak ditemukan: {TARGETS_FILE}")
+        raise LucidVError(f"Target manifest not found: {TARGETS_FILE}")
     data = json.loads(TARGETS_FILE.read_text(encoding="utf-8"))
     targets = data.get("targets", [])
     if not targets:
-        raise LucidVError("Manifest target kosong.")
+        raise LucidVError("Target manifest is empty.")
     seen: set[str] = set()
     for t in targets:
         for key in ("path", "archive", "kind"):
             if key not in t:
-                raise LucidVError(f"Target tidak lengkap (butuh {key}): {t}")
+                raise LucidVError(f"Incomplete target (missing {key}): {t}")
         if t["path"] in seen:
-            raise LucidVError(f"Target ganda di manifest: {t['path']}")
+            raise LucidVError(f"Duplicate target in manifest: {t['path']}")
         seen.add(t["path"])
     return targets
 
@@ -88,8 +88,8 @@ def select_targets(targets: list[dict[str, Any]], only: list[str] | None) -> lis
     for rel in only:
         if rel not in by_path:
             raise LucidVError(
-                f"Target tidak ada di scripts/targets.json: {rel}\n"
-                f"Pilihan: {', '.join(by_path)}"
+                f"Target not found in scripts/targets.json: {rel}\n"
+                f"Available: {', '.join(by_path)}"
             )
         selected.append(by_path[rel])
     return selected
@@ -132,44 +132,44 @@ def write_lines(path: Path, lines: list[str]) -> None:
 
 def value_to_str(value: Any, *, timecycle: bool) -> str:
     if isinstance(value, bool):
-        raise LucidVError(f"Nilai boolean tidak didukung: {value!r}")
+        raise LucidVError(f"Boolean values are not supported: {value!r}")
     if isinstance(value, str):
         return value
     if timecycle and isinstance(value, (int, float)):
         return f"{float(value):.4f}"
     if isinstance(value, (int, float)):
         return str(value)
-    raise LucidVError(f"Nilai tidak didukung: {value!r}")
+    raise LucidVError(f"Unsupported value: {value!r}")
 
 
 def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
     tag = edit.get("tag")
     if not tag:
-        raise LucidVError(f"Edit timecycle tanpa 'tag': {edit}")
+        raise LucidVError(f"Timecycle edit is missing 'tag': {edit}")
     region = edit.get("region", "BOTH")
     if region == "BOTH":
         region_names = ["GLOBAL", "URBAN"]
     elif region in ("GLOBAL", "URBAN"):
         region_names = [region]
     else:
-        raise LucidVError(f"Region tidak dikenal: {region!r} (pakai GLOBAL/URBAN/BOTH)")
+        raise LucidVError(f"Unknown region: {region!r} (use GLOBAL/URBAN/BOTH)")
 
     sample_map = edit.get("samples")
     if not isinstance(sample_map, dict) or not sample_map:
-        raise LucidVError(f"Edit timecycle butuh 'samples' berisi indeks 0-12 atau 'all': {edit}")
+        raise LucidVError(f"Timecycle edit requires 'samples' with indices 0-12 or 'all': {edit}")
     for key in sample_map:
         if key == "all":
             continue
         try:
             idx = int(key)
         except ValueError as exc:
-            raise LucidVError(f"Indeks sampel bukan angka: {key!r}") from exc
+            raise LucidVError(f"Sample index is not a number: {key!r}") from exc
         if not 0 <= idx < 13:
-            raise LucidVError(f"Indeks sampel di luar 0-12: {idx}")
+            raise LucidVError(f"Sample index outside 0-12: {idx}")
 
     op = edit.get("op", "set")
     if op not in ("set", "scale"):
-        raise LucidVError(f"Operasi timecycle tidak dikenal: {op!r} (pakai 'set' atau 'scale')")
+        raise LucidVError(f"Unknown timecycle operation: {op!r} (use 'set' or 'scale')")
     clamp_min = edit.get("min")
     clamp_max = edit.get("max")
 
@@ -199,7 +199,7 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
         vals = m.group(3).split()
         if len(vals) != 13:
             raise LucidVError(
-                f"Tag {tag} di region {current_region} punya {len(vals)} nilai, bukan 13"
+                f"Tag {tag} in region {current_region} has {len(vals)} values, expected 13"
             )
         if op == "scale":
             factors = [1.0] * 13
@@ -207,14 +207,14 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
                 try:
                     factors = [float(sample_map["all"])] * 13
                 except (TypeError, ValueError) as exc:
-                    raise LucidVError(f"Faktor scale tidak valid: {sample_map['all']!r}") from exc
+                    raise LucidVError(f"Invalid scale factor: {sample_map['all']!r}") from exc
             for key, factor in sample_map.items():
                 if key == "all":
                     continue
                 try:
                     factors[int(key)] = float(factor)
                 except (TypeError, ValueError) as exc:
-                    raise LucidVError(f"Faktor scale tidak valid: {factor!r}") from exc
+                    raise LucidVError(f"Invalid scale factor: {factor!r}") from exc
             vals = [finalize(float(old) * factor) for old, factor in zip(vals, factors)]
         else:
             if "all" in sample_map:
@@ -229,22 +229,22 @@ def apply_timecycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
     for name in region_names:
         if counts[name] != 1:
             raise LucidVError(
-                f"Tag {tag} di region {name}: ditemukan {counts[name]} baris, harus 1"
+                f"Tag {tag} in region {name}: found {counts[name]} lines, expected 1"
             )
 
 
 def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Ubah satu baris tag di dalam <modifier name="..."> pada timecycle_mods_*.xml.
+    """Change one tag line inside <modifier name="..."> in timecycle_mods_*.xml.
 
-    Format tiap baris: `<tag>nilai bobot</tag>`; hanya nilai pertama yang
-    diganti, bobot kedua dipertahankan apa adanya.
+    Each line has the form `<tag>value weight</tag>`; only the first value is
+    replaced, while the second weight is preserved as-is.
     """
     modifier = edit.get("modifier")
     tag = edit.get("tag")
     if not modifier or not tag:
-        raise LucidVError(f"Edit timecycle_mods butuh 'modifier' dan 'tag': {edit}")
+        raise LucidVError(f"timecycle_mods edit requires 'modifier' and 'tag': {edit}")
     if "value" not in edit:
-        raise LucidVError(f"Edit timecycle_mods tanpa 'value': {edit}")
+        raise LucidVError(f"timecycle_mods edit is missing 'value': {edit}")
 
     start_tag = f'<modifier name="{modifier}"'
     start_re = re.compile(r'^(\s*)' + re.escape(start_tag) + r'(?=[\s>])')
@@ -263,7 +263,7 @@ def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
             if start_re.match(body):
                 if found_mod:
                     raise LucidVError(
-                        f"Modifier {modifier} muncul lebih dari sekali di file ini"
+                        f"Modifier {modifier} appears more than once in this file"
                     )
                 found_mod = True
                 if not self_close_re.match(body):
@@ -277,16 +277,16 @@ def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
             matches.append((i, m))
 
     if not found_mod:
-        raise LucidVError(f"Modifier tidak ditemukan: {modifier}")
+        raise LucidVError(f"Modifier not found: {modifier}")
     if len(matches) != 1:
         raise LucidVError(
-            f"Tag {tag} di modifier {modifier}: ditemukan {len(matches)} baris, harus 1"
+            f"Tag {tag} in modifier {modifier}: found {len(matches)} lines, expected 1"
         )
     i, m = matches[0]
     _body, ending = split_ending(lines[i])
     value = edit["value"]
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise LucidVError(f"Nilai timecycle_mods harus angka: {value!r}")
+        raise LucidVError(f"timecycle_mods value must be numeric: {value!r}")
     new_value = f"{float(value):.3f}"
     lines[i] = f"{m.group(1)}{m.group(2)}{new_value}{m.group(4)}{m.group(5)}{m.group(6)}{ending}"
 
@@ -294,9 +294,9 @@ def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
 def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
     key = edit.get("key")
     if not key:
-        raise LucidVError(f"Edit visualsettings tanpa 'key': {edit}")
+        raise LucidVError(f"visualsettings edit is missing 'key': {edit}")
     if "value" not in edit:
-        raise LucidVError(f"Edit visualsettings tanpa 'value': {edit}")
+        raise LucidVError(f"visualsettings edit is missing 'value': {edit}")
     new_value = value_to_str(edit["value"], timecycle=False)
     occurrence = edit.get("occurrence")
 
@@ -311,24 +311,24 @@ def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
             matches.append((i, body, ending))
 
     if not matches:
-        raise LucidVError(f"Key visualsettings tidak ditemukan: {key}")
+        raise LucidVError(f"visualsettings key not found: {key}")
     if occurrence is None:
         if len(matches) > 1:
             raise LucidVError(
-                f"Key {key} muncul {len(matches)} kali; tambahkan 'occurrence' (1..{len(matches)})"
+                f"Key {key} appears {len(matches)} times; add 'occurrence' (1..{len(matches)})"
             )
         chosen = matches
     else:
         if not isinstance(occurrence, int) or not 1 <= occurrence <= len(matches):
             raise LucidVError(
-                f"Key {key}: occurrence={occurrence!r} tidak valid (ada {len(matches)} kemunculan)"
+                f"Key {key}: occurrence={occurrence!r} is invalid ({len(matches)} occurrences)"
             )
         chosen = [matches[occurrence - 1]]
 
     for i, body, ending in chosen:
         m = re.match(r"^(\s*\S+\s+)(.*?)(\s*)$", body)
         if not m:
-            raise LucidVError(f"Format baris tidak dikenali untuk key {key}: {body!r}")
+            raise LucidVError(f"Unrecognized line format for key {key}: {body!r}")
         lines[i] = f"{m.group(1)}{new_value}{m.group(3)}{ending}"
 
 
@@ -342,17 +342,17 @@ def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]
             data = json.loads(path.read_text(encoding="utf-8"))
             pid = data.get("id")
             if not pid:
-                raise LucidVError(f"Patch tanpa 'id': {path}")
+                raise LucidVError(f"Patch is missing 'id': {path}")
             if pid in seen_ids:
-                raise LucidVError(f"ID patch ganda: {pid}")
+                raise LucidVError(f"Duplicate patch ID: {pid}")
             seen_ids.add(pid)
             if not isinstance(data.get("edits"), list):
-                raise LucidVError(f"Patch {pid}: 'edits' harus list")
+                raise LucidVError(f"Patch {pid}: 'edits' must be a list")
             patches.append((path, data))
     if through is not None:
         ids = [data["id"] for _, data in patches]
         if through not in ids:
-            raise LucidVError(f"Iterasi tidak dikenal: {through}. Tersedia: {', '.join(ids) or '(belum ada)'}")
+            raise LucidVError(f"Unknown iteration: {through}. Available: {', '.join(ids) or '(none)'}")
         cutoff = ids.index(through)
         patches = patches[: cutoff + 1]
     return patches
@@ -366,7 +366,7 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
         for edit in patch["edits"]:
             rel = edit.get("file")
             if not rel:
-                raise LucidVError(f"Edit tanpa 'file' di patch {patch['id']}: {edit}")
+                raise LucidVError(f"Edit is missing 'file' in patch {patch['id']}: {edit}")
             if rel in by_file:
                 matched = [rel]
             elif any(ch in rel for ch in "*?["):
@@ -375,12 +375,12 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 matched = []
             if not matched:
                 raise LucidVError(
-                    f"Patch {patch['id']} menyentuh file di luar targets.json: {rel}"
+                    f"Patch {patch['id']} touches a file outside targets.json: {rel}"
                 )
             excluded = edit.get("exclude") or []
             if not isinstance(excluded, list):
                 raise LucidVError(
-                    f"Patch {patch['id']}: 'exclude' harus list path/glob: {edit}"
+                    f"Patch {patch['id']}: 'exclude' must be a list of paths/globs: {edit}"
                 )
             for target_path in matched:
                 if any(fnmatch.fnmatchcase(target_path, pattern) for pattern in excluded):
@@ -392,7 +392,7 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
         rel = target["path"]
         vanilla = vanilla_path(target)
         if not vanilla.exists():
-            raise LucidVError(f"File vanilla tidak ada: {vanilla}\nJalankan: python3 scripts/extract_vanilla.py")
+            raise LucidVError(f"Vanilla file not found: {vanilla}\nRun: python3 scripts/extract_vanilla.py")
         out = src_path(target)
         edits = by_file[rel]
         if not edits:
@@ -408,7 +408,7 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 elif target["kind"] == "visualsettings":
                     apply_visualsettings_edit(lines, edit)
                 else:
-                    raise LucidVError(f"Kind target tidak dikenal: {target['kind']}")
+                    raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)
         same = sha256_file(out) == sha256_file(vanilla)
         summary[rel] = {
@@ -417,7 +417,7 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             "modified": not same,
         }
         if not quiet:
-            label = "sama dengan vanilla" if same else "BERUBAH dari vanilla"
+            label = "same as vanilla" if same else "CHANGED from vanilla"
             print(f"src/{rel}: {summary[rel]['sha256'][:12]}… ({label})")
     return summary
 
@@ -426,7 +426,7 @@ def create_checkpoint(label: str) -> Path:
     game = game_dir()
     mods = game / "mods"
     if not mods.exists():
-        raise LucidVError(f"Folder mods tidak ditemukan: {mods}")
+        raise LucidVError(f"mods folder not found: {mods}")
     CHECKPOINT_ROOT.mkdir(parents=True, exist_ok=True)
     stamp = datetime_now()
     dest = CHECKPOINT_ROOT / f"pre-lucidv-{label}-{stamp}"
@@ -459,9 +459,9 @@ def put_file(local_file: Path, target: dict[str, Any]) -> str:
 
 
 def extract_effective(target: dict[str, Any]) -> tuple[bytes | None, str, str]:
-    """Ambil isi efektif dari mods (overlay) atau root. Return (data, sumber, pesan)."""
+    """Read effective content from mods (overlay) or root. Return (data, source, message)."""
     game = game_dir()
-    for prefix, label in (("mods/", "mods overlay"), ("", "root (tanpa overlay)")):
+    for prefix, label in (("mods/", "mods overlay"), ("", "root (no overlay)")):
         rel = f"{prefix}{virtual_path(target)}"
         with tempfile_tempdir() as td:
             out_dir = Path(td)
@@ -486,7 +486,7 @@ def extract_effective(target: dict[str, Any]) -> tuple[bytes | None, str, str]:
                 candidate = found[0] if found else None
             if candidate and candidate.is_file():
                 return candidate.read_bytes(), label, ""
-    return None, "tidak ditemukan", "gagal ekstrak dari mods maupun root"
+    return None, "not found", "failed to extract from mods or root"
 
 
 def tempfile_tempdir():

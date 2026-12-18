@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Ekstrak file vanilla target LucidV dari archive ROOT (bukan dari mods/).
+"""Extract LucidV vanilla target files from the ROOT game archives (not mods/).
 
-Idempotent: menjalankan ulang akan menimpa hasil ekstraksi di vanilla/ dengan
-salinan asli dari archive root game.
+Idempotent: running it again refreshes `vanilla/` with the original files from
+the game's root archives.
 """
 
 from __future__ import annotations
@@ -49,12 +49,12 @@ def main() -> int:
     common_rpf = gtav / "common.rpf"
     for p in (update_rpf, common_rpf):
         if not p.is_file():
-            print(f"ERROR: archive tidak ditemukan: {p}", file=sys.stderr)
+            print(f"ERROR: archive not found: {p}", file=sys.stderr)
             return 1
 
     extract(update_rpf, UPDATE_PATTERNS, REPO / "vanilla/update.rpf")
     extract(common_rpf, COMMON_PATTERNS, REPO / "vanilla/common.rpf")
-    print("Selesai. Sumber: archive ROOT game, bukan mods/.")
+    print("Done. Source: game root archives, not mods/.")
     return 0
 
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Bangun ulang `src/` dari vanilla + patch di `scripts/patches/`.
+"""Rebuild `src/` from vanilla files plus patches in `scripts/patches/`.
 
-Tanpa patch, `src/` berisi salinan identik file vanilla untuk target di
-`scripts/targets.json`. Hasil selalu deterministik/idempotent.
+Without any patches, `src/` contains identical copies of the vanilla targets
+listed in `scripts/targets.json`. Output is deterministic and idempotent.
 """
 
 from __future__ import annotations
@@ -20,15 +20,15 @@ def main() -> int:
     parser.add_argument(
         "--through",
         metavar="ITER",
-        help="Terapkan patch sampai iterasi ini saja (mis. iter-001)",
+        help="Apply patches only through this iteration (for example iter-001)",
     )
     args = parser.parse_args()
     try:
         patches = lib.load_patches(args.through)
         if patches:
-            print("Patch aktif: " + ", ".join(data["id"] for _, data in patches))
+            print("Active patches: " + ", ".join(data["id"] for _, data in patches))
         else:
-            print("Patch aktif: (belum ada) — src akan berisi salinan vanilla.")
+            print("Active patches: (none) — src will contain vanilla copies only.")
         lib.build_all(args.through)
     except lib.LucidVError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

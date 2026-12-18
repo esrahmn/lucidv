@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verifikasi hash file efektif di mods/root terhadap `src/` dan vanilla."""
+"""Verify effective file hashes in mods/root against `src/` and vanilla."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ import lucidv_lib as lib
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", action="append", metavar="REL", help="Hanya target rel tertentu (bisa berulang)")
-    parser.add_argument("--skip-archive-verify", action="store_true", help="Lewati openrage-cli verify archive")
-    parser.add_argument("--changes", action="store_true", default=True, help="Tampilkan perubahan visual dari mods --changes --deep")
+    parser.add_argument("--only", action="append", metavar="REL", help="Only verify this relative target (repeatable)")
+    parser.add_argument("--skip-archive-verify", action="store_true", help="Skip openrage-cli archive verification")
+    parser.add_argument("--changes", action="store_true", default=True, help="Show visual changes from mods --changes --deep")
     args = parser.parse_args()
 
     try:
@@ -25,13 +25,13 @@ def main() -> int:
         return 1
 
     failures = 0
-    print(f"{'target':58} {'src':14} {'terpasang':14} {'status'}")
+    print(f"{'target':58} {'src':14} {'installed':14} {'status'}")
     print("-" * 110)
     for target in targets:
         src = lib.src_path(target)
         vanilla = lib.vanilla_path(target)
         if not src.exists():
-            print(f"{target['path']:58} {'(belum ada)':14} {'-':14} ERROR src belum dibuild")
+            print(f"{target['path']:58} {'(missing)':14} {'-':14} ERROR src not built")
             failures += 1
             continue
         src_hash = lib.sha256_file(src)
@@ -44,9 +44,9 @@ def main() -> int:
             continue
         installed_hash = lib.sha256_bytes(data)
         if installed_hash == src_hash:
-            status = "OK (sesuai src)"
+            status = "OK (matches src)"
         elif installed_hash == vanilla_hash:
-            status = "VANILLA (src belum terpasang)"
+            status = "VANILLA (src not installed)"
         else:
             status = "MISMATCH"
             failures += 1
@@ -66,26 +66,26 @@ def main() -> int:
             tail = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()]
             if proc.returncode != 0:
                 failures += 1
-                print("Archive verify GAGAL:")
+                print("Archive verification FAILED:")
                 print("\n".join(tail[-5:]))
                 print((proc.stderr or "").strip())
             else:
-                print("Archive verify: " + (tail[-1] if tail else "OK"))
+                print("Archive verification: " + (tail[-1] if tail else "OK"))
         else:
-            print(f"Archive verify dilewati: {rpf} tidak ada")
+            print(f"Archive verification skipped: {rpf} not found")
 
     changes = lib.list_deep_changes()
-    print("Perubahan konten visual di mods (--changes --deep):")
+    print("Visual content changes in mods (--changes --deep):")
     if changes:
         for line in changes:
             print("  " + line)
     else:
-        print("  (tidak ada yang cocok dengan filter visual)")
+        print("  (no lines matched the visual filter)")
 
     if failures:
-        print(f"HASIL: {failures} masalah ditemukan")
+        print(f"RESULT: {failures} issue(s) found")
         return 1
-    print("HASIL: OK")
+    print("RESULT: OK")
     return 0
 
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Buat file uji sementara w_extrasunny.xml untuk verifikasi pemetaan indeks->jam.
+"""Create a temporary w_extrasunny.xml test file to verify index-to-hour mapping.
 
-Uji: tiga indeks yang jamnya berbeda antara vanilla time.xml dan catatan lama
-VisualV diberi warna ekstrem pada postfx_correct_col_* (GLOBAL & URBAN):
-  indeks 4 -> merah  (vanilla: 10:00, catatan lama: 08:00)
-  indeks 5 -> hijau  (vanilla: 12:00, catatan lama: 09:00)
-  indeks 6 -> biru   (vanilla: 16:00, catatan lama: 13:00)
+Test: three indices whose hours differ between vanilla time.xml and old VisualV
+notes are given extreme colors in postfx_correct_col_* (GLOBAL & URBAN):
+  index 4 -> red    (vanilla: 10:00, old notes: 08:00)
+  index 5 -> green  (vanilla: 12:00, old notes: 09:00)
+  index 6 -> blue   (vanilla: 16:00, old notes: 13:00)
 """
 
 from __future__ import annotations
@@ -42,20 +42,20 @@ def main() -> int:
             continue
         vals = m.group(4).split()
         if len(vals) != 13:
-            raise SystemExit(f"{tag}: jumlah nilai {len(vals)}, bukan 13")
+            raise SystemExit(f"{tag}: expected 13 values, got {len(vals)}")
         for idx, val in EDITS[tag].items():
             vals[idx] = f"{val:.4f}"
         lines[i] = f"{m.group(1)}{m.group(3)}{' '.join(vals)}{m.group(5)}{ending}"
         counts[tag] += 1
 
     if any(c != 2 for c in counts.values()):
-        raise SystemExit(f"Expected 2 region untuk tiap tag, dapat: {counts}")
+        raise SystemExit(f"Expected 2 regions per tag, got: {counts}")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="") as f:
         f.writelines(lines)
-    print(f"Ditulis: {OUT}")
-    print("Uji warna: indeks4=merah(10:00), indeks5=hijau(12:00), indeks6=biru(16:00)")
+    print(f"Wrote: {OUT}")
+    print("Color test: index4=red(10:00), index5=green(12:00), index6=blue(16:00)")
     return 0
 
 

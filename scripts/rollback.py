@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Balik cepat: kembalikan semua target (atau --only) ke file vanilla di mods/.
+"""Quick rollback: restore all targets (or --only) to vanilla files in mods/.
 
-Untuk membandingkan antar iterasi tanpa balik ke vanilla:
-- pasang state iterasi lama: python3 scripts/install.py --through iter-001
-- kembali ke state terbaru:  python3 scripts/install.py
+To compare iterations without rolling back to vanilla:
+- install an earlier iteration state: python3 scripts/install.py --through iter-001
+- return to the latest state:       python3 scripts/install.py
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ import lucidv_lib as lib
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", action="append", metavar="REL", help="Hanya target rel tertentu (bisa berulang)")
-    parser.add_argument("--no-checkpoint", action="store_true", help="Lewati checkpoint otomatis")
+    parser.add_argument("--only", action="append", metavar="REL", help="Only roll back this relative target (repeatable)")
+    parser.add_argument("--no-checkpoint", action="store_true", help="Skip the automatic checkpoint")
     args = parser.parse_args()
 
     try:
@@ -28,11 +28,11 @@ def main() -> int:
         if not args.no_checkpoint:
             dest = lib.create_checkpoint("rollback")
             print(f"Checkpoint: {dest}")
-        print("== Rollback ke vanilla ==")
+        print("== Roll back to vanilla ==")
         for target in targets:
             vanilla = lib.vanilla_path(target)
             if not vanilla.exists():
-                raise lib.LucidVError(f"File vanilla tidak ada: {vanilla}")
+                raise lib.LucidVError(f"Vanilla file not found: {vanilla}")
             print(f"- {lib.virtual_path(target)}")
             out = lib.put_file(vanilla, target)
             if out:
@@ -41,7 +41,7 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
-    print("== Verifikasi ==")
+    print("== Verification ==")
     cmd = [sys.executable, str(lib.SCRIPTS / "verify.py")]
     for rel in args.only or []:
         cmd += ["--only", rel]

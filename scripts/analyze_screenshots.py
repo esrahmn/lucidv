@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Analisis objektif screenshot LucidV (penanda masalah, bukan penilaian rasa).
+"""Objective screenshot analysis for LucidV (issue indicators, not taste).
 
-Metrik:
-- luminansi Rec.709 pada nilai 8-bit (0-255)
-- persentase piksel hampir putih (indikator whiteout) dan channel ter-clip
-- persentase piksel hampir hitam (crushed shadow)
-- rata-rata RGB dan saturasi HSV
-- rata-rata luminansi sepertiga atas (langit) vs dua pertiga bawah
+Metrics:
+- Rec.709 luminance on 8-bit values (0-255)
+- percentage of near-white pixels (whiteout indicator) and clipped channels
+- percentage of near-black pixels (crushed shadows)
+- mean RGB and HSV saturation
+- mean luminance of the top third (sky) vs the bottom two thirds
 """
 
 from __future__ import annotations
@@ -60,14 +60,14 @@ def analyze(path: Path) -> dict[str, float | int | str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("files", nargs="*", help="File PNG; default: semua PNG di screenshots/")
+    parser.add_argument("files", nargs="*", help="PNG files; default: all PNG files under screenshots/")
     args = parser.parse_args()
     if args.files:
         paths = [Path(f).resolve() for f in args.files]
     else:
         paths = sorted((REPO / "screenshots").rglob("*.png"))
     if not paths:
-        print("Tidak ada screenshot.")
+        print("No screenshots found.")
         return 1
 
     rows = []
@@ -75,9 +75,9 @@ def main() -> int:
         try:
             rows.append(analyze(path))
         except Exception as exc:  # noqa: BLE001
-            print(f"Gagal membaca {path}: {exc}", file=sys.stderr)
+            print(f"Failed to read {path}: {exc}", file=sys.stderr)
 
-    print("== Luminansi & highlight (nilai 8-bit 0-255) ==")
+    print("== Luminance and highlights (8-bit values 0-255) ==")
     print(
         f"{'file':58} {'mean':>6} {'std':>5} {'p1':>5} {'p5':>5} {'p95':>5} {'p99':>5} "
         f"{'>240%':>6} {'>250%':>6} {'clip%':>6} {'<5%':>5}"
@@ -90,10 +90,10 @@ def main() -> int:
             f"{m['whiteout_250']:6.2f} {m['clip_any']:6.2f} {m['crushed_5']:5.2f}"
         )
 
-    print("\n== Warna & pencahayaan ==")
+    print("\n== Color and lighting ==")
     print(
         f"{'file':58} {'R':>6} {'G':>6} {'B':>6} {'R/B':>5} {'sat%':>5} "
-        f"{'sat95':>5} {'langit':>6} {'bawah':>6}"
+        f"{'sat95':>5} {'sky':>6} {'ground':>6}"
     )
     print("-" * 110)
     for m in rows:
