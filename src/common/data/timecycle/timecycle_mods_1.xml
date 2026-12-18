@@ -2,21 +2,21 @@
 
 <timecycle_modifier_data version="1.000000">
   <modifier name="underwater" numMods="115" userFlags="1">
-    <light_dir_col_r>0.004 0.900</light_dir_col_r>
-    <light_dir_col_g>0.078 0.900</light_dir_col_g>
-    <light_dir_col_b>0.176 0.900</light_dir_col_b>
+    <light_dir_col_r>0.010 0.900</light_dir_col_r>
+    <light_dir_col_g>0.110 0.900</light_dir_col_g>
+    <light_dir_col_b>0.240 0.900</light_dir_col_b>
     <light_dir_mult>1.000 0.500</light_dir_mult>
-    <light_directional_amb_col_r>0.000 0.900</light_directional_amb_col_r>
-    <light_directional_amb_col_g>0.306 0.900</light_directional_amb_col_g>
+    <light_directional_amb_col_r>0.040 0.900</light_directional_amb_col_r>
+    <light_directional_amb_col_g>0.400 0.900</light_directional_amb_col_g>
     <light_directional_amb_col_b>1.000 0.900</light_directional_amb_col_b>
     <light_directional_amb_bounce_enabled>0.000 0.000</light_directional_amb_bounce_enabled>
     <light_amb_down_wrap>0.200 0.000</light_amb_down_wrap>
-    <light_natural_amb_down_col_r>0.000 0.950</light_natural_amb_down_col_r>
-    <light_natural_amb_down_col_g>0.075 0.950</light_natural_amb_down_col_g>
-    <light_natural_amb_down_col_b>0.157 0.950</light_natural_amb_down_col_b>
-    <light_natural_amb_up_col_r>0.000 0.900</light_natural_amb_up_col_r>
-    <light_natural_amb_up_col_g>0.082 0.900</light_natural_amb_up_col_g>
-    <light_natural_amb_up_col_b>0.224 0.900</light_natural_amb_up_col_b>
+    <light_natural_amb_down_col_r>0.020 0.950</light_natural_amb_down_col_r>
+    <light_natural_amb_down_col_g>0.110 0.950</light_natural_amb_down_col_g>
+    <light_natural_amb_down_col_b>0.220 0.950</light_natural_amb_down_col_b>
+    <light_natural_amb_up_col_r>0.020 0.900</light_natural_amb_up_col_r>
+    <light_natural_amb_up_col_g>0.120 0.900</light_natural_amb_up_col_g>
+    <light_natural_amb_up_col_b>0.300 0.900</light_natural_amb_up_col_b>
     <light_artificial_ext_down_intensity>0.000 0.000</light_artificial_ext_down_intensity>
     <light_artificial_ext_up_intensity>0.000 0.000</light_artificial_ext_up_intensity>
     <ped_light_col_r>0.027 1.000</ped_light_col_r>
@@ -32,8 +32,8 @@
     <light_ray_length>5.000 0.000</light_ray_length>
     <postfx_bright_pass_thresh>0.500 0.000</postfx_bright_pass_thresh>
     <postfx_intensity_bloom>0.600 0.000</postfx_intensity_bloom>
-    <postfx_noise>0.008 0.000</postfx_noise>
-    <postfx_vignetting_intensity>0.550 0.000</postfx_vignetting_intensity>
+    <postfx_noise>0.004 0.000</postfx_noise>
+    <postfx_vignetting_intensity>0.320 0.000</postfx_vignetting_intensity>
     <postfx_vignetting_radius>10.000 0.000</postfx_vignetting_radius>
     <postfx_vignetting_contrast>0.000 0.000</postfx_vignetting_contrast>
     <postfx_vignetting_col_r>0.000 0.000</postfx_vignetting_col_r>
@@ -80,13 +80,13 @@
     <water_reflection_lod_range_slod4_start>-1.000 0.000</water_reflection_lod_range_slod4_start>
     <water_reflection_lod_range_slod4_end>-1.000 0.000</water_reflection_lod_range_slod4_end>
     <fog_start>0.000 0.000</fog_start>
-    <fog_near_col_r>0.000 0.990</fog_near_col_r>
-    <fog_near_col_g>0.140 0.990</fog_near_col_g>
-    <fog_near_col_b>0.360 0.990</fog_near_col_b>
+    <fog_near_col_r>0.015 0.990</fog_near_col_r>
+    <fog_near_col_g>0.220 0.990</fog_near_col_g>
+    <fog_near_col_b>0.480 0.990</fog_near_col_b>
     <fog_near_col_a>1.000 0.990</fog_near_col_a>
-    <fog_col_r>0.000 0.700</fog_col_r>
-    <fog_col_g>0.100 0.700</fog_col_g>
-    <fog_col_b>0.300 0.700</fog_col_b>
+    <fog_col_r>0.012 0.700</fog_col_r>
+    <fog_col_g>0.160 0.700</fog_col_g>
+    <fog_col_b>0.400 0.700</fog_col_b>
     <fog_col_a>1.000 0.700</fog_col_a>
     <fog_moon_col_r>0.000 1.000</fog_moon_col_r>
     <fog_moon_col_g>0.043 1.000</fog_moon_col_g>
@@ -96,7 +96,7 @@
     <fog_east_col_g>0.008 0.900</fog_east_col_g>
     <fog_east_col_b>0.008 0.900</fog_east_col_b>
     <fog_east_col_a>1.000 0.900</fog_east_col_a>
-    <fog_density>80.000 100.000</fog_density>
+    <fog_density>55.000 100.000</fog_density>
     <fog_falloff>20.000 20.000</fog_falloff>
     <fog_base_height>1.000 1.000</fog_base_height>
     <fog_alpha>1.000 1.000</fog_alpha>
@@ -105,7 +105,7 @@
     <fog_haze_col_r>0.000 1.000</fog_haze_col_r>
     <fog_haze_col_g>0.000 1.000</fog_haze_col_g>
     <fog_haze_col_b>0.000 1.000</fog_haze_col_b>
-    <fog_haze_density>4.000 10.000</fog_haze_density>
+    <fog_haze_density>2.000 10.000</fog_haze_density>
     <fog_shadow_amount>0.800 0.000</fog_shadow_amount>
     <fog_shadow_falloff>10.000 0.000</fog_shadow_falloff>
     <fog_shadow_base_height>-10.000 0.000</fog_shadow_base_height>

@@ -1,0 +1,138 @@
+{
+  "id": "iter-022",
+  "description": "bawah air lebih terang/terbaca: kurangi fog/haze, angkat ambient & directional biru-cyan, turunkan vignette & noise; tanpa pass/efek baru, exposure/global color tidak disentuh",
+  "edits": [
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_density",
+      "value": 55.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_haze_density",
+      "value": 2.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_near_col_r",
+      "value": 0.015
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_near_col_g",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_near_col_b",
+      "value": 0.48
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_col_r",
+      "value": 0.012
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_col_g",
+      "value": 0.16
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "fog_col_b",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_down_col_r",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_down_col_g",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_down_col_b",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_up_col_r",
+      "value": 0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.12
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_directional_amb_col_r",
+      "value": 0.04
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_directional_amb_col_g",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_directional_amb_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_dir_col_r",
+      "value": 0.01
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_dir_col_g",
+      "value": 0.11
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "light_dir_col_b",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "postfx_vignetting_intensity",
+      "value": 0.32
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "underwater",
+      "tag": "postfx_noise",
+      "value": 0.004
+    }
+  ]
+}
