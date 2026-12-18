@@ -1,0 +1,25 @@
+{
+  "id": "iter-023",
+  "description": "kurangi awan prosedural sedang di semua cuaca & jam: threshold pembentukan awan naik 6% (cap 0.98) dan density_mult turun 10%; GLOBAL+URBAN semua sampel, tanpa ubah warna awan/cloud hats/weather.xml/clouds.xml",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.06
+      },
+      "max": 0.98
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.9
+      }
+    }
+  ]
+}
