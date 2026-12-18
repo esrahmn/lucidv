@@ -1,0 +1,36 @@
+{
+  "id": "iter-014",
+  "description": "Tahap 2: hujan - fadeIn/ambient/diffuse/tint tanpa menambah jumlah partikel",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.fadeInScale",
+      "value": "1.40"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.ambient",
+      "value": "1.60"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.diffuse",
+      "value": "0.75"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.defaultlight.alpha",
+      "value": "15.00"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.defaultlight.red",
+      "value": "0.97"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rain.defaultlight.green",
+      "value": "0.98"
+    }
+  ]
+}

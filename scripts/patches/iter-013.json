@@ -1,0 +1,798 @@
+{
+  "id": "iter-013",
+  "description": "Tahap 2: lampu malam - corona, brightlight fade, lampu kendaraan/neon, artificial light malam",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.coronas.sizeScaleGlobal",
+      "value": "0.55"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.coronas.intensityScaleGlobal",
+      "value": "0.42"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lodlight.corona.size",
+      "value": "1.5"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.brightlight.distculled.FadeStart",
+      "value": "90.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.brightlight.distculled.FadeEnd",
+      "value": "120.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.brightlight.notdistculled.FadeStart",
+      "value": "150.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.brightlight.notdistculled.FadeEnd",
+      "value": "170.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "vehicle.lights.fadeDistance.main",
+      "value": "160.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "vehicle.lights.fadeDistance.secondary",
+      "value": "70.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "vehicle.lights.fadeDistance.neon",
+      "value": "140.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "vehicle.lights.fadeDistance.sirens",
+      "value": "190.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "vehicle.lights.fadeLength",
+      "value": "16.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "distantlights.streetlight.color.blue",
+      "value": "0.14"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "distantlights.streetlight.color.green",
+      "value": "0.49"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.headlight.night.emissive.on",
+      "value": "28.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.taillight.night.emissive.on",
+      "value": "28.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.neon.intensity",
+      "value": "48.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.neon.radius",
+      "value": "1.7"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "car.neon.falloffexponent",
+      "value": "256.0"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_artificial_ext_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_artificial_ext_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_artificial_ext_down_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_artificial_ext_up_col_b",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.05,
+        "10": 0.05,
+        "11": 0.05
+      }
+    }
+  ]
+}

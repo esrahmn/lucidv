@@ -1,0 +1,93 @@
+{
+  "id": "iter-012",
+  "description": "Tahap 2: glow objek & player + plafon bloom - bloom threshold/intensity, rim lighting, reflection, light_ped_rim_mult",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.min",
+      "value": "0.48"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.power",
+      "value": "1.30"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.threshold.expsoure.diff.max",
+      "value": "0.05"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rim.lighting.main.colour.intensity",
+      "value": "1.2"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rim.lighting.offangle.colour.intensity",
+      "value": "0.38"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "rim.lighting.width.end",
+      "value": "1.05"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.CrossPMultiplier.GlobalEnvironmentReflection",
+      "value": "1.60"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "reflection.tweaks.emissive.boost",
+      "value": "6.0"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "2": 1.0909090909090908,
+        "3": 1.0909090909090908,
+        "9": 1.0909090909090908,
+        "10": 1.0909090909090908,
+        "4": 1.2222222222222223,
+        "5": 1.2222222222222223,
+        "6": 1.2222222222222223,
+        "7": 1.2222222222222223,
+        "8": 1.2222222222222223
+      },
+      "max": 0.8
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.9545454545454545
+      },
+      "max": 2.2
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_ped_rim_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "2": 1.12,
+        "10": 1.12,
+        "3": 1.25,
+        "4": 1.25,
+        "5": 1.25,
+        "6": 1.25,
+        "7": 1.25,
+        "8": 1.25,
+        "9": 1.25
+      }
+    }
+  ]
+}

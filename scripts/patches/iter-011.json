@@ -1,0 +1,357 @@
+{
+  "id": "iter-011",
+  "description": "Tahap 2: day punch - kontras kurva filmic global/timecycle, exposure curve, postfx_exposure siang per weather",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.A",
+      "value": "0.275"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.B",
+      "value": "0.26"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.E",
+      "value": "0.03"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.W",
+      "value": "5.5"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.exposure",
+      "value": "0.52"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.A",
+      "value": "0.275"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.E",
+      "value": "0.03"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.W",
+      "value": "5.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.offset",
+      "value": "105.350"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.power",
+      "value": "0.0054"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.275
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.275
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_b_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.26
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_e",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_e_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.03
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_w",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 5.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_w_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 5.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.19,
+        "3": 0.21,
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.2,
+        "8": 0.2,
+        "9": 0.19,
+        "10": 0.19
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.18,
+        "3": 0.19,
+        "4": 0.21,
+        "5": 0.21,
+        "6": 0.21,
+        "7": 0.19,
+        "8": 0.19,
+        "9": 0.18,
+        "10": 0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.18,
+        "3": 0.19,
+        "4": 0.21,
+        "5": 0.21,
+        "6": 0.21,
+        "7": 0.19,
+        "8": 0.19,
+        "9": 0.18,
+        "10": 0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.19,
+        "3": 0.21,
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.2,
+        "8": 0.2,
+        "9": 0.19,
+        "10": 0.19
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.08,
+        "3": 0.09,
+        "4": 0.1,
+        "5": 0.1,
+        "6": 0.1,
+        "7": 0.09,
+        "8": 0.09,
+        "9": 0.08,
+        "10": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.13,
+        "3": 0.14,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.16,
+        "7": 0.14,
+        "8": 0.14,
+        "9": 0.13,
+        "10": 0.13
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.13,
+        "3": 0.14,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.16,
+        "7": 0.14,
+        "8": 0.14,
+        "9": 0.13,
+        "10": 0.13
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.14,
+        "3": 0.15,
+        "4": 0.17,
+        "5": 0.17,
+        "6": 0.17,
+        "7": 0.15,
+        "8": 0.15,
+        "9": 0.14,
+        "10": 0.13
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.11,
+        "3": 0.12,
+        "4": 0.13,
+        "5": 0.13,
+        "6": 0.13,
+        "7": 0.12,
+        "8": 0.12,
+        "9": 0.11,
+        "10": 0.11
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.13,
+        "3": 0.14,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.16,
+        "7": 0.14,
+        "8": 0.14,
+        "9": 0.13,
+        "10": 0.13
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.08,
+        "3": 0.09,
+        "4": 0.1,
+        "5": 0.1,
+        "6": 0.1,
+        "7": 0.09,
+        "8": 0.09,
+        "9": 0.08,
+        "10": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.13,
+        "3": 0.14,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.16,
+        "7": 0.14,
+        "8": 0.14,
+        "9": 0.13,
+        "10": 0.13
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.08,
+        "3": 0.09,
+        "4": 0.1,
+        "5": 0.1,
+        "6": 0.1,
+        "7": 0.09,
+        "8": 0.09,
+        "9": 0.08,
+        "10": 0.08
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "2": 0.13,
+        "3": 0.14,
+        "4": 0.16,
+        "5": 0.16,
+        "6": 0.16,
+        "7": 0.14,
+        "8": 0.14,
+        "9": 0.13,
+        "10": 0.13
+      }
+    }
+  ]
+}
