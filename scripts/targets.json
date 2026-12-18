@@ -94,11 +94,6 @@
       "path": "common/data/timecycle/timecycle_mods_4.xml",
       "archive": "update/update.rpf",
       "kind": "timecycle_mods"
-    },
-    {
-      "path": "x64/data/metadata/cameras.ymt",
-      "archive": "update/update.rpf",
-      "kind": "cameras_meta"
     }
   ]
 }

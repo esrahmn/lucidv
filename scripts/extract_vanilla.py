@@ -21,7 +21,6 @@ UPDATE_PATTERNS = [
     "common/data/timecycle/timecycle_mods_*.xml",
     "common/data/levels/gta5/weather.xml",
     "x64/textures/graphics.ytd",
-    "x64/data/metadata/cameras.ymt",
 ]
 
 COMMON_PATTERNS = [

@@ -15,8 +15,6 @@ import os
 import re
 import shutil
 import subprocess
-import tempfile
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -31,7 +29,7 @@ CHECKPOINT_ROOT = Path.home() / "gtav-checkpoints"
 
 VISUAL_PATTERN = re.compile(
     r"timecycle|visualsettings|weather|clouds|skydome|cloudhats|lensflare|"
-    r"watertune|graphics\.ytd|update2|time\.xml|cameras\.ymt"
+    r"watertune|graphics\.ytd|update2|time\.xml"
 )
 
 
@@ -334,97 +332,6 @@ def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
         lines[i] = f"{m.group(1)}{new_value}{m.group(3)}{ending}"
 
 
-def _element_value(element: ET.Element) -> str:
-    if "value" in element.attrib:
-        return element.attrib["value"]
-    return (element.text or "").strip()
-
-
-def apply_cameras_meta_edit(root: ET.Element, edit: dict[str, Any]) -> int:
-    item_type = edit.get("item_type")
-    where = edit.get("where")
-    field = edit.get("field")
-    if not item_type or not field or not isinstance(where, dict) or not where:
-        raise LucidVError(
-            f"cameras.ymt edit requires 'item_type', non-empty 'where', and 'field': {edit}"
-        )
-    if "value" not in edit:
-        raise LucidVError(f"cameras.ymt edit is missing 'value': {edit}")
-    new_value = str(edit["value"])
-    metadata_list = root.find("MetadataList")
-    if metadata_list is None:
-        raise LucidVError("cameras.ymt XML is missing MetadataList")
-
-    count = 0
-    for item in metadata_list.findall("Item"):
-        if item.attrib.get("type") != item_type:
-            continue
-        matched = True
-        for key, expected in where.items():
-            child = item.find(key)
-            if child is None or _element_value(child) != str(expected):
-                matched = False
-                break
-        if not matched:
-            continue
-        target = item.find(field)
-        if target is None:
-            raise LucidVError(
-                f"cameras.ymt item {item.findtext('Name')!r} matched where but has no {field!r}"
-            )
-        if "value" in target.attrib:
-            target.set("value", new_value)
-        else:
-            target.text = new_value
-        count += 1
-
-    expected_count = edit.get("expected_count")
-    if expected_count is not None and count != int(expected_count):
-        raise LucidVError(
-            f"cameras.ymt edit matched {count} items, expected {expected_count}: {edit}"
-        )
-    if count == 0:
-        raise LucidVError(f"cameras.ymt edit matched no items: {edit}")
-    return count
-
-
-def build_cameras_meta(
-    target: dict[str, Any],
-    edits: list[dict[str, Any]],
-    vanilla: Path,
-    out: Path,
-) -> None:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="lucidv-cameras-") as td:
-        xml_path = Path(td) / "cameras.xml"
-        run(
-            ["rage", "resource", "dump", str(vanilla), "-o", str(xml_path)],
-            timeout=180,
-        )
-        tree = ET.parse(xml_path)
-        root = tree.getroot()
-        for edit in edits:
-            apply_cameras_meta_edit(root, edit)
-        tree.write(xml_path, encoding="UTF-8", xml_declaration=True)
-        run(
-            [
-                "rage",
-                "resource",
-                "build",
-                str(xml_path),
-                "--format",
-                "pso",
-                "--schema",
-                str(vanilla),
-                "--output",
-                str(out),
-            ],
-            timeout=180,
-        )
-    if not out.exists():
-        raise LucidVError(f"cameras.ymt build did not create output: {out}")
-
-
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -491,8 +398,6 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
         if not edits:
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(vanilla, out)
-        elif target["kind"] == "cameras_meta":
-            build_cameras_meta(target, edits, vanilla, out)
         else:
             lines = read_lines(vanilla)
             for edit in edits:
