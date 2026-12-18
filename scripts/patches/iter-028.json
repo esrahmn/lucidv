@@ -1,0 +1,110 @@
+{
+  "id": "iter-028",
+  "description": "Slightly lower iter-027 world object and ped LOD increase for lighter iGPU load: object LOD multipliers 1.15->1.10, ped LOD distances 30/60/95, LOD fade distances 27/32; shadows and all other parameters untouched",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "ped.lod.distance.high",
+      "value": "30.00"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "ped.lod.distance.medium",
+      "value": "60.00"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "ped.lod.distance.low",
+      "value": "95.00"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.orphanhd",
+      "value": "27.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.hd",
+      "value": "27.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.lod",
+      "value": "27.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.slod1",
+      "value": "27.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.slod2",
+      "value": "32.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.slod3",
+      "value": "32.0"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "lod.fadedist.slod4",
+      "value": "32.0"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult_hd",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult_lod",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult_orphanhd",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult_slod1",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lod_mult_slod2",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 1.1
+      }
+    }
+  ]
+}

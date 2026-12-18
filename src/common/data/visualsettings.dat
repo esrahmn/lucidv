@@ -726,9 +726,9 @@ pedFootLight.specularFade 	10.000
 
 
 # Lod distances for peds
-ped.lod.distance.high	35.00
-ped.lod.distance.medium	70.00
-ped.lod.distance.low	110.00
+ped.lod.distance.high	30.00
+ped.lod.distance.medium	60.00
+ped.lod.distance.low	95.00
 pedincar.lod.distance.high	7.00
 pedincar.lod.distance.high.x64	15.00
 
@@ -1061,13 +1061,13 @@ cloud.speed.edge	1.0
 cloud.speed.hats	1.0
 
 # lod fade distances
-lod.fadedist.orphanhd	30.0
-lod.fadedist.hd			30.0
-lod.fadedist.lod		30.0
-lod.fadedist.slod1		30.0
-lod.fadedist.slod2		35.0
-lod.fadedist.slod3		35.0
-lod.fadedist.slod4		35.0
+lod.fadedist.orphanhd	27.0
+lod.fadedist.hd			27.0
+lod.fadedist.lod		27.0
+lod.fadedist.slod1		27.0
+lod.fadedist.slod2		32.0
+lod.fadedist.slod3		32.0
+lod.fadedist.slod4		32.0
 
 # sky plane
 skyplane.offset		512.0
