@@ -54,3 +54,6 @@ Aturan edit:
     (atau `2`, dst., urut dari atas file).
 - Patch diterapkan berurutan; kalau dua iterasi menyentuh parameter sama,
   iterasi belakangan menang.
+- Patch yang sudah tidak dipertahankan (superseded) dipindah ke
+  `scripts/patches/superseded/` dan tidak dimuat oleh `build_src.py` /
+  `install.py`. Riwayatnya tetap ada di folder itu dan di Git.

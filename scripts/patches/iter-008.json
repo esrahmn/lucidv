@@ -1,0 +1,397 @@
+{
+  "id": "iter-008",
+  "description": "Tahap 1: kedalaman warna & karakter cuaca - sky_hdr, warna fog/haze per jam, lighting malam/siang, temperature NEUTRAL & THUNDER dirapikan",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.8,
+        "2": 0.86,
+        "3": 0.86,
+        "9": 0.86,
+        "10": 0.86,
+        "0": 0.9,
+        "1": 0.9,
+        "11": 0.9,
+        "12": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.74,
+        "2": 0.82,
+        "3": 0.82,
+        "9": 0.82,
+        "10": 0.82,
+        "0": 0.88,
+        "1": 0.88,
+        "11": 0.88,
+        "12": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.7
+      },
+      "max": 8.0
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.55
+      },
+      "max": 18.0
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.84,
+        "0": 0.92,
+        "1": 0.92,
+        "11": 0.92,
+        "12": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_col_r",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.9,
+        "1": 0.9,
+        "2": 0.97,
+        "3": 0.98,
+        "7": 1.06,
+        "8": 1.1,
+        "9": 1.05,
+        "10": 0.98,
+        "11": 0.9,
+        "12": 0.9
+      },
+      "max": 1.0
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_col_b",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 1.1,
+        "1": 1.1,
+        "2": 1.04,
+        "3": 1.02,
+        "7": 0.94,
+        "8": 0.9,
+        "9": 0.95,
+        "10": 1.02,
+        "11": 1.1,
+        "12": 1.1
+      },
+      "max": 1.0
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_col_r",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.9,
+        "1": 0.9,
+        "2": 0.97,
+        "3": 0.98,
+        "7": 1.06,
+        "8": 1.1,
+        "9": 1.05,
+        "10": 0.98,
+        "11": 0.9,
+        "12": 0.9
+      },
+      "max": 1.0
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "fog_haze_col_b",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 1.1,
+        "1": 1.1,
+        "2": 1.04,
+        "3": 1.02,
+        "7": 0.94,
+        "8": 0.9,
+        "9": 0.95,
+        "10": 1.02,
+        "11": 1.1,
+        "12": 1.1
+      },
+      "max": 1.0
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.85,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05,
+        "8": 1.05,
+        "10": 0.85,
+        "11": 0.25,
+        "12": 0.25
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.65,
+        "1": 0.65,
+        "2": 0.85,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05,
+        "8": 1.05,
+        "10": 0.85,
+        "11": 0.65,
+        "12": 0.65
+      },
+      "min": 0.001
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.65,
+        "1": 0.65,
+        "2": 0.85,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05,
+        "8": 1.05,
+        "10": 0.85,
+        "11": 0.65,
+        "12": 0.65
+      },
+      "min": 0.001
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "0": 0.65,
+        "1": 0.65,
+        "2": 0.85,
+        "4": 1.04,
+        "5": 1.04,
+        "6": 1.04,
+        "7": 1.04,
+        "8": 1.04,
+        "10": 0.85,
+        "11": 0.65,
+        "12": 0.65
+      },
+      "min": 0.001
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "light_ray_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.55
+      },
+      "max": 6.0
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "temperature",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 12,
+        "1": 12,
+        "2": 12,
+        "3": 14,
+        "4": 18,
+        "5": 24,
+        "6": 27,
+        "7": 27,
+        "8": 22,
+        "9": 18,
+        "10": 14,
+        "11": 13,
+        "12": 12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "temperature",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 12,
+        "1": 12,
+        "2": 12,
+        "3": 13,
+        "4": 16,
+        "5": 21,
+        "6": 24,
+        "7": 22,
+        "8": 19,
+        "9": 15,
+        "10": 13,
+        "11": 13,
+        "12": 12
+      }
+    }
+  ]
+}

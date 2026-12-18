@@ -1017,28 +1017,28 @@ seeThrough.ColorVisibleHot.green	0.99
 seeThrough.ColorVisibleHot.blue	1
 
 # Tonemapping
-Tonemapping.bright.filmic.A			0.22
-Tonemapping.bright.filmic.B			0.3
+Tonemapping.bright.filmic.A			0.26
+Tonemapping.bright.filmic.B			0.27
 Tonemapping.bright.filmic.C			0.10
-Tonemapping.bright.filmic.D			0.2
-Tonemapping.bright.filmic.E			0.01
+Tonemapping.bright.filmic.D			0.205
+Tonemapping.bright.filmic.E			0.025
 Tonemapping.bright.filmic.F			0.3
-Tonemapping.bright.filmic.W			4.0
-Tonemapping.bright.filmic.exposure	-0.5
+Tonemapping.bright.filmic.W			5.2
+Tonemapping.bright.filmic.exposure	0.40
 
-Tonemapping.dark.filmic.A			0.22
+Tonemapping.dark.filmic.A			0.26
 Tonemapping.dark.filmic.B			0.3
-Tonemapping.dark.filmic.C			0.10
+Tonemapping.dark.filmic.C			0.098
 Tonemapping.dark.filmic.D			0.2
-Tonemapping.dark.filmic.E			0.0
+Tonemapping.dark.filmic.E			0.025
 Tonemapping.dark.filmic.F			0.3
-Tonemapping.dark.filmic.W			4.0
+Tonemapping.dark.filmic.W			4.8
 Tonemapping.dark.filmic.exposure	3.0
 
 # Exposure
 Exposure.curve.scale	-106.200
-Exposure.curve.power	0.007
-Exposure.curve.offset	104.700
+Exposure.curve.power	0.0058
+Exposure.curve.offset	105.200
 
 # Adaptation
 Adaptation.min.step.size 	0.15
@@ -1096,10 +1096,10 @@ lights.cutoff.nonGbuf.distance			75.0
 lights.cutoff.map.distance				1004.0
 
 // Bloom
-bloom.threshold.min			0.4
+bloom.threshold.min			0.46
 bloom.threshold.expsoure.diff.min	0.0
-bloom.threshold.expsoure.diff.max	0.0
-bloom.threshold.power			1.0
+bloom.threshold.expsoure.diff.max	0.04
+bloom.threshold.power			1.25
 
 bloom.blurblendmult.large		0.5
 bloom.blurblendmult.med			2.0
