@@ -200,7 +200,7 @@
       <lens_dist_cube_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</lens_dist_cube_coeff>
       <chrom_aberration_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff>
       <chrom_aberration_coeff2> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff2>
-      <lens_artefacts_intensity> 0.1000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.1000</lens_artefacts_intensity>
+      <lens_artefacts_intensity> 0.0650 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.0650</lens_artefacts_intensity>
       <lens_artefacts_min_exp_intensity> 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000</lens_artefacts_min_exp_intensity>
       <lens_artefacts_max_exp_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_max_exp_intensity>
       <blur_vignetting_radius> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</blur_vignetting_radius>
@@ -625,7 +625,7 @@
       <lens_dist_cube_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</lens_dist_cube_coeff>
       <chrom_aberration_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff>
       <chrom_aberration_coeff2> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff2>
-      <lens_artefacts_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_intensity>
+      <lens_artefacts_intensity> 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300</lens_artefacts_intensity>
       <lens_artefacts_min_exp_intensity> 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000</lens_artefacts_min_exp_intensity>
       <lens_artefacts_max_exp_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_max_exp_intensity>
       <blur_vignetting_radius> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</blur_vignetting_radius>

@@ -1,0 +1,24 @@
+{
+  "id": "iter-029",
+  "description": "Soften daytime sun glare flicker: scale lens artefact intensity to 0.65 and lens flare visibility to 0.85 across all weather profiles; sun, bloom, exposure, tonemap, and shadows untouched",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "lens_artefacts_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.65
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "Lensflare_visibility",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.85
+      }
+    }
+  ]
+}

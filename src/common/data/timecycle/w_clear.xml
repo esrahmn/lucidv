@@ -200,7 +200,7 @@
       <lens_dist_cube_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</lens_dist_cube_coeff>
       <chrom_aberration_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff>
       <chrom_aberration_coeff2> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff2>
-      <lens_artefacts_intensity> 0.2000 0.2000 0.2000 0.1000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_intensity>
+      <lens_artefacts_intensity> 0.1300 0.1300 0.1300 0.0650 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300</lens_artefacts_intensity>
       <lens_artefacts_min_exp_intensity> 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000 5.0000</lens_artefacts_min_exp_intensity>
       <lens_artefacts_max_exp_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_max_exp_intensity>
       <blur_vignetting_radius> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</blur_vignetting_radius>
@@ -299,7 +299,7 @@
       <sprite_brightness> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_brightness>
       <sprite_size> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_size>
       <sprite_corona_screenspace_expansion> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</sprite_corona_screenspace_expansion>
-      <Lensflare_visibility> 0.0000 0.0000 0.0000 0.2996 1.0000 1.0000 1.0000 1.0000 0.5000 0.2000 0.0000 0.0000 0.0000</Lensflare_visibility>
+      <Lensflare_visibility> 0.0000 0.0000 0.0000 0.2547 0.8500 0.8500 0.8500 0.8500 0.4250 0.1700 0.0000 0.0000 0.0000</Lensflare_visibility>
       <sprite_distant_light_twinkle> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_distant_light_twinkle>
       <water_reflection> 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.5000 0.5000 0.2500 0.2500 0.2500 0.2500 0.2500</water_reflection>
       <water_reflection_far_clip> 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000</water_reflection_far_clip>
@@ -625,7 +625,7 @@
       <lens_dist_cube_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</lens_dist_cube_coeff>
       <chrom_aberration_coeff> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff>
       <chrom_aberration_coeff2> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</chrom_aberration_coeff2>
-      <lens_artefacts_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_intensity>
+      <lens_artefacts_intensity> 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300 0.1300</lens_artefacts_intensity>
       <lens_artefacts_min_exp_intensity> 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000 3.0000</lens_artefacts_min_exp_intensity>
       <lens_artefacts_max_exp_intensity> 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000 0.2000</lens_artefacts_max_exp_intensity>
       <blur_vignetting_radius> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</blur_vignetting_radius>
@@ -724,7 +724,7 @@
       <sprite_brightness> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_brightness>
       <sprite_size> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_size>
       <sprite_corona_screenspace_expansion> 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000</sprite_corona_screenspace_expansion>
-      <Lensflare_visibility> 0.0000 0.0000 0.0000 0.2000 1.0000 1.0000 1.0000 1.0000 1.0000 0.5000 0.0000 0.0000 0.0000</Lensflare_visibility>
+      <Lensflare_visibility> 0.0000 0.0000 0.0000 0.1700 0.8500 0.8500 0.8500 0.8500 0.8500 0.4250 0.0000 0.0000 0.0000</Lensflare_visibility>
       <sprite_distant_light_twinkle> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</sprite_distant_light_twinkle>
       <water_reflection> 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500 0.2500</water_reflection>
       <water_reflection_far_clip> 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000 7000.0000</water_reflection_far_clip>
