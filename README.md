@@ -85,3 +85,12 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
   passes.
 - Local working notes, screenshots, extraction data, and build output are
   ignored by Git.
+
+## License
+
+LucidV's original source code, documentation, and patch definitions are
+licensed under the [MIT License](LICENSE).
+
+This license does not cover GTA V game files, modified game data, or related
+assets, which remain the property of Rockstar Games and Take-Two Interactive.
+LucidV is not affiliated with or endorsed by them.
