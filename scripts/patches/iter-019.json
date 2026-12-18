@@ -1,0 +1,1803 @@
+{
+  "id": "iter-019",
+  "description": "Siang hidup semua cuaca: bloom & bright-pass diseragamkan, pantulan matahari (directional/HDR/exterior amb) dinaikkan untuk 05:00-18:00; warna tidak disentuh",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.1318,
+        "6": 0.1318,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.1318,
+        "8": 0.176
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "5": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.176,
+        "6": 0.176,
+        "7": 0.22,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35,
+        "7": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.1318,
+        "6": 0.1318,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.1318,
+        "5": 0.176,
+        "6": 0.176,
+        "7": 0.176,
+        "8": 0.176
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.12,
+        "6": 0.176,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.176
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.176,
+        "6": 0.176,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "5": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.176,
+        "6": 0.176,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.22,
+        "5": 0.1318,
+        "6": 0.1318,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 1.35,
+        "6": 1.35,
+        "7": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.0,
+        "6": 1.15,
+        "7": 1.0,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.176,
+        "5": 0.176,
+        "6": 0.176,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.1318,
+        "6": 0.12,
+        "7": 0.176,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35,
+        "7": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 1.35,
+        "6": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "2": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "8": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.12,
+        "5": 0.12,
+        "6": 0.12,
+        "7": 0.12,
+        "8": 0.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.0,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.24,
+        "8": 0.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 0.6,
+        "2": 0.6,
+        "3": 0.6,
+        "4": 0.6,
+        "5": 0.6,
+        "6": 0.6,
+        "7": 0.6,
+        "8": 0.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 1.15,
+        "2": 1.15,
+        "3": 1.15,
+        "4": 1.15,
+        "5": 1.15,
+        "6": 1.15,
+        "7": 1.15,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "reflection_tweak_exterior_amb",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "1": 2.4,
+        "2": 2.4,
+        "3": 2.4,
+        "4": 2.4,
+        "5": 2.4,
+        "6": 2.4,
+        "7": 2.4,
+        "8": 2.4
+      }
+    }
+  ]
+}
