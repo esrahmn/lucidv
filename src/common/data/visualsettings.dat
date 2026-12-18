@@ -1017,18 +1017,18 @@ seeThrough.ColorVisibleHot.green	0.99
 seeThrough.ColorVisibleHot.blue	1
 
 # Tonemapping
-Tonemapping.bright.filmic.A			0.275
-Tonemapping.bright.filmic.B			0.26
+Tonemapping.bright.filmic.A			0.285
+Tonemapping.bright.filmic.B			0.255
 Tonemapping.bright.filmic.C			0.10
-Tonemapping.bright.filmic.D			0.205
+Tonemapping.bright.filmic.D			0.20
 Tonemapping.bright.filmic.E			0.03
 Tonemapping.bright.filmic.F			0.3
 Tonemapping.bright.filmic.W			5.5
-Tonemapping.bright.filmic.exposure	0.52
+Tonemapping.bright.filmic.exposure	0.56
 
-Tonemapping.dark.filmic.A			0.275
+Tonemapping.dark.filmic.A			0.285
 Tonemapping.dark.filmic.B			0.3
-Tonemapping.dark.filmic.C			0.098
+Tonemapping.dark.filmic.C			0.096
 Tonemapping.dark.filmic.D			0.2
 Tonemapping.dark.filmic.E			0.03
 Tonemapping.dark.filmic.F			0.3
@@ -1037,8 +1037,8 @@ Tonemapping.dark.filmic.exposure	3.0
 
 # Exposure
 Exposure.curve.scale	-106.200
-Exposure.curve.power	0.0054
-Exposure.curve.offset	105.350
+Exposure.curve.power	0.0052
+Exposure.curve.offset	105.420
 
 # Adaptation
 Adaptation.min.step.size 	0.15

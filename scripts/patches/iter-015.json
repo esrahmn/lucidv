@@ -1,0 +1,736 @@
+{
+  "id": "iter-015",
+  "description": "Shade alive: white balance siang netral, rebalance ambient natural dingin -> directional hangat, kontras filmic naik tipis (tanpa naikin postfx_exposure)",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.A",
+      "value": "0.285"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.B",
+      "value": "0.255"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.D",
+      "value": "0.20"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.bright.filmic.exposure",
+      "value": "0.56"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.A",
+      "value": "0.285"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Tonemapping.dark.filmic.C",
+      "value": "0.096"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.offset",
+      "value": "105.420"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "Exposure.curve.power",
+      "value": "0.0052"
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.285
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_a_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.285
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_b_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.255
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "tag": "postfx_tonemap_filmic_d_bright",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "all": 0.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_smog.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "postfx_correct_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "postfx_correct_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.84,
+        "5": 0.8,
+        "6": 0.85,
+        "7": 0.89,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.87,
+        "5": 0.84,
+        "6": 0.87,
+        "7": 0.9,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.28,
+        "5": 1.62,
+        "6": 1.22,
+        "7": 1.22
+      },
+      "max": 4.5
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.83,
+        "5": 0.8,
+        "6": 0.8,
+        "7": 0.8,
+        "8": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.89,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.15,
+        "5": 0.96,
+        "6": 1.25,
+        "7": 1.01
+      },
+      "max": 4.5
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.88,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.88,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.18,
+        "5": 1.18,
+        "6": 1.18,
+        "7": 1.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.88,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.88,
+        "5": 0.88,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.92
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clearing.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.18,
+        "5": 1.18,
+        "6": 1.18,
+        "7": 1.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_halloween.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rainhalloween.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_snowhalloween.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 0.91,
+        "5": 0.91,
+        "6": 0.91,
+        "7": 0.91,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_xmas.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 1.0,
+        "4": 1.05,
+        "5": 1.05,
+        "6": 1.05,
+        "7": 1.05
+      }
+    }
+  ]
+}
