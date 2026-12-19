@@ -4,11 +4,12 @@ LucidV is a lightweight visual mod for GTA V Legacy (build `1.0.3788.0`) focused
 on a clean, clear, natural, and punchy look without overloading integrated GPUs.
 
 The active state is defined by the patch series in `scripts/patches/` (currently
-through `iter-037`). Changes are limited to existing game parameters in
+through `iter-038`). Changes are limited to existing game parameters in
 timecycle weather files (`w_*.xml`), timecycle modifiers
 (`timecycle_mods_*.xml`), `visualsettings.dat`, first-person vehicle camera
-metadata (`cameras.ymt`), and civilian/gang bravery behavior in
-`pedpersonality.ymt` (`iter-037`).
+metadata (`cameras.ymt`), civilian/gang bravery behavior in
+`pedpersonality.ymt` (`iter-037`), and citizen combat behaviour in
+`combatbehaviour.meta` (`iter-038`).
 
 ## Repository layout
 
@@ -85,9 +86,10 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
 ## Safety and scope
 
 - Changes are delivered as an overlay under `mods/`; unrelated gameplay meta
-  files and unrelated archives are left untouched. The only gameplay file in
-  the pipeline is `pedpersonality.ymt` (`iter-037`), built on a snapshot of the
-  pre-existing overlay file so other gameplay mods are preserved.
+  files and unrelated archives are left untouched. The gameplay files in the
+  pipeline are `pedpersonality.ymt` (`iter-037`) and
+  `combatbehaviour.meta` (`iter-038`), both built on snapshots of the
+  pre-existing overlay files so other gameplay mods are preserved.
 - The tooling works from existing XML/DAT parameters and does not introduce
   shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render
   passes.

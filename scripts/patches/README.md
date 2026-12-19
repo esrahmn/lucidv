@@ -92,6 +92,17 @@ Edit rules:
     flag names in `value`. Only flags with unambiguous verified bit positions
     are accepted (see `scripts/pedpersonality_pso.py`).
   - Optional `expected_count`: required number of matched items.
+- **Citizen/gang combat behaviour metadata**
+  (`common/data/ai/combatbehaviour.meta`, `base: overlay`):
+  - The build starts from the saved overlay snapshot in `baseline/` so
+    pre-existing owner edits (for example `GANG` behaviour flags) are
+    preserved.
+  - `combat_info`: `CCombatInfo` `<Name>` to match, for example `DEFAULT`.
+  - `add_flags`: list of behaviour flags to append to that item's
+    `<BehaviourFlags>` line without duplicates; the rest of the XML,
+    formatting, and line endings are untouched.
+  - Optional `expected_count` (default `1`): required number of matching
+    `<BehaviourFlags>` lines.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not

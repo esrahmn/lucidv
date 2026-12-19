@@ -105,6 +105,12 @@
       "archive": "update/update.rpf",
       "kind": "pedpersonality_meta",
       "base": "overlay"
+    },
+    {
+      "path": "common/data/ai/combatbehaviour.meta",
+      "archive": "update/update.rpf",
+      "kind": "combatbehaviour_meta",
+      "base": "overlay"
     }
   ]
 }

@@ -23,6 +23,7 @@ UPDATE_PATTERNS = [
     "x64/textures/graphics.ytd",
     "x64/data/metadata/cameras.ymt",
     "x64/data/metadata/pedpersonality.ymt",
+    "common/data/ai/combatbehaviour.meta",
 ]
 
 COMMON_PATTERNS = [

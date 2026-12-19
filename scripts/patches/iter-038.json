@@ -1,0 +1,16 @@
+{
+  "id": "iter-038",
+  "description": "Make male civilians stand and fight like gangs by adding BF_AlwaysFight, BF_Aggressive and BF_CanFightArmedPedsWhenNotArmed to the DEFAULT combat behaviour entry; preserves the owner overlay's existing GANG edits and all other files",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "DEFAULT",
+      "add_flags": [
+        "BF_AlwaysFight",
+        "BF_Aggressive",
+        "BF_CanFightArmedPedsWhenNotArmed"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

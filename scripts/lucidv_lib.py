@@ -378,6 +378,61 @@ def build_pedpersonality_meta(
     out.write_bytes(patched)
 
 
+def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Add behaviour flags to one CCombatInfo item in combatbehaviour.meta.
+
+    Edits only the ``<BehaviourFlags>`` line of the matched ``<Name>`` item,
+    preserving the rest of the owner overlay XML, formatting, and line endings.
+    """
+    info_name = edit.get("combat_info")
+    add_flags = edit.get("add_flags")
+    if not info_name or not isinstance(add_flags, list) or not add_flags:
+        raise LucidVError(
+            "combatbehaviour edit requires 'combat_info' and non-empty 'add_flags': "
+            f"{edit}"
+        )
+    expected = edit.get("expected_count", 1)
+    if not isinstance(expected, int) or expected < 1:
+        raise LucidVError(f"combatbehaviour expected_count must be positive: {edit}")
+    flags_to_add: list[str] = []
+    for raw in add_flags:
+        flag = str(raw).strip()
+        if not flag or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", flag):
+            raise LucidVError(f"Invalid combat behaviour flag: {raw!r}")
+        if flag in flags_to_add:
+            raise LucidVError(f"Duplicate combat behaviour flag in edit: {flag!r}")
+        flags_to_add.append(flag)
+
+    name_re = re.compile(r"^\s*<Name>([^<]*)</Name>\s*$")
+    flags_re = re.compile(r"^(\s*<BehaviourFlags>)(.*?)(</BehaviourFlags>\s*)$")
+    current_name: str | None = None
+    matches: list[tuple[int, re.Match[str]]] = []
+    for i, line in enumerate(lines):
+        body, _ending = split_ending(line)
+        nm = name_re.match(body)
+        if nm:
+            current_name = nm.group(1).strip()
+            continue
+        if current_name != info_name:
+            continue
+        fm = flags_re.match(body)
+        if fm:
+            matches.append((i, fm))
+
+    if len(matches) != expected:
+        raise LucidVError(
+            f"CombatInfo {info_name!r}: found {len(matches)} BehaviourFlags lines, "
+            f"expected {expected}"
+        )
+    for i, fm in matches:
+        _body, ending = split_ending(lines[i])
+        tokens = fm.group(2).split()
+        for flag in flags_to_add:
+            if flag not in tokens:
+                tokens.append(flag)
+        lines[i] = f"{fm.group(1)}{' '.join(tokens)}{fm.group(3)}{ending}"
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -453,6 +508,11 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             build_cameras_meta(target, edits, base, out)
         elif target["kind"] == "pedpersonality_meta":
             build_pedpersonality_meta(target, edits, base, out)
+        elif target["kind"] == "combatbehaviour_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_combatbehaviour_edit(lines, edit)
+            write_lines(out, lines)
         else:
             lines = read_lines(base)
             for edit in edits:
