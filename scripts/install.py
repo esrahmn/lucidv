@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Install files from `src/` into `mods/update/update.rpf` via openrage-cli put.
+"""Install `src/` files into the declared `mods/` archive targets.
 
 - Rebuilds `src/` first (unless --skip-build).
 - Automatically creates a checkpoint at `~/gtav-checkpoints/pre-lucidv-install-<time>` before writing.
-- Touches only targets in `scripts/targets.json`; never replaces the archive wholesale.
+- Touches only targets in `scripts/targets.json`; never replaces an archive wholesale.
 """
 
 from __future__ import annotations

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Quick rollback: restore all targets (or --only) to vanilla files in mods/.
+"""Quick rollback: restore all targets (or --only) to their declared bases in mods/.
 
-To compare iterations without rolling back to vanilla:
+Targets use root-archive vanilla by default, or a saved overlay baseline when
+the manifest marks them with ``base: "overlay"``. To compare iterations:
 - install an earlier iteration state: python3 scripts/install.py --through iter-001
 - return to the latest state:       python3 scripts/install.py
 """

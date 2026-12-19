@@ -1,8 +1,10 @@
 # Iteration patch format
 
 One JSON file represents one iteration. Files are loaded in alphabetical order,
-for example `iter-001.json`, `iter-002.json`, and so on. Every value is applied
-to the vanilla baseline; `src/` is rebuilt by `scripts/build_src.py`.
+for example `iter-001.json`, `iter-002.json`, and so on. Edits are applied in
+order to the base declared for each target: root-archive vanilla by default, or
+a saved `baseline/` overlay snapshot when `scripts/targets.json` sets
+`base: "overlay"`. `src/` is rebuilt by `scripts/build_src.py`.
 
 ```json
 {

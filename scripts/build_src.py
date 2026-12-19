@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Rebuild `src/` from vanilla files plus patches in `scripts/patches/`.
+"""Rebuild `src/` from each target's declared base plus active patches.
 
-Without any patches, `src/` contains identical copies of the vanilla targets
-listed in `scripts/targets.json`. Output is deterministic and idempotent.
+Targets normally use root-archive vanilla files. Targets marked
+``base: "overlay"`` use a saved local overlay baseline instead. Output is
+deterministic and idempotent.
 """
 
 from __future__ import annotations
@@ -28,7 +29,7 @@ def main() -> int:
         if patches:
             print("Active patches: " + ", ".join(data["id"] for _, data in patches))
         else:
-            print("Active patches: (none) — src will contain vanilla copies only.")
+            print("Active patches: (none) — src will contain copies of each target's declared base.")
         lib.build_all(args.through)
     except lib.LucidVError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
