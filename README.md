@@ -22,11 +22,9 @@ For files that overlap with an existing gameplay mod, I preserve the current ove
 
 ## Repository layout
 
-- `vanilla/` — local, read-only extractions from the game's root archives; ignored by Git.
-- `baseline/` — local snapshots of existing overlay files for targets marked `base: "overlay"`; ignored by Git.
-- `src/` — generated files rebuilt from each target's base and the active patches.
-- `scripts/` — extraction, build, install, verification, rollback, and local analysis tools.
-- `scripts/patches/` — JSON patches, with superseded iterations kept under `scripts/patches/superseded/`.
+The public repository contains `scripts/`, `src/`, `.gitignore`, `LICENSE`, and this `README.md`. The patch files are under `scripts/patches/`.
+
+Running `scripts/extract_vanilla.py` creates two local working directories that are not part of a clean checkout: `vanilla/` holds read-only extractions from the game archives, and `baseline/` holds snapshots of existing overlay files for targets marked `base: "overlay"`. Both are ignored by Git.
 
 ## Requirements
 
