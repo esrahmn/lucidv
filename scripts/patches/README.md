@@ -103,6 +103,22 @@ Edit rules:
     formatting, and line endings are untouched.
   - Optional `expected_count` (default `1`): required number of matching
     `<BehaviourFlags>` lines.
+- **Citizen/gang weapon loadouts** (`common/data/ai/loadouts.meta`):
+  - The build starts from the vanilla root update file; loadout overlays from
+    other mods must be removed/reverted first.
+  - `loadout`: `LOADOUT_*` entry to replace. Add `"create_after": "LOADOUT_..."`
+    to insert a new entry after an existing one instead.
+  - `items`: ordered list of entries:
+    - direct weapon: `{"weapon": "WEAPON_PISTOL", "ammo": 100, "flags": "InfiniteAmmo"}`
+      (`ammo` defaults to `0`, `flags` defaults to empty; only empty or
+      `InfiniteAmmo` is accepted).
+    - random group: `{"random": [{"weapon": "WEAPON_MICROSMG", "ammo": 100,
+      "flags": "InfiniteAmmo", "chance": 0.25}, ...]}`.
+  - Patches must not contain `WEAPON_UNARMED`, must include
+    `WEAPON_KNIFE` or `WEAPON_BAT`, and must not repeat a weapon name in one
+    loadout. Only the matched loadout block is rewritten; other blocks, the
+    UTF-8 BOM, CRLF line endings, and XML formatting are preserved. The build
+    validates the resulting XML.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not

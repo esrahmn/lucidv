@@ -111,6 +111,11 @@
       "archive": "update/update.rpf",
       "kind": "combatbehaviour_meta",
       "base": "overlay"
+    },
+    {
+      "path": "common/data/ai/loadouts.meta",
+      "archive": "update/update.rpf",
+      "kind": "loadouts_meta"
     }
   ]
 }

@@ -15,6 +15,7 @@ import os
 import re
 import shutil
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -433,6 +434,195 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
         lines[i] = f"{fm.group(1)}{' '.join(tokens)}{fm.group(3)}{ending}"
 
 
+def _normalize_loadout_weapon(spec: dict[str, Any], where: str) -> dict[str, Any]:
+    weapon = spec.get("weapon")
+    if not isinstance(weapon, str) or not re.fullmatch(r"WEAPON_[A-Z0-9_]+", weapon):
+        raise LucidVError(f"Invalid loadout weapon name at {where}: {weapon!r}")
+    ammo = spec.get("ammo", 0)
+    if isinstance(ammo, bool) or not isinstance(ammo, int) or ammo < 0:
+        raise LucidVError(f"Loadout ammo must be a non-negative integer at {where}: {ammo!r}")
+    flags = spec.get("flags", "")
+    if flags is None:
+        flags = ""
+    if not isinstance(flags, str):
+        raise LucidVError(f"Loadout flags must be a string at {where}: {flags!r}")
+    flags = flags.strip()
+    if flags not in ("", "InfiniteAmmo"):
+        raise LucidVError(f"Unsupported loadout flags at {where}: {flags!r}")
+    return {"weapon": weapon, "ammo": ammo, "flags": flags}
+
+
+def _normalize_loadout_items(items: Any) -> list[tuple[str, Any]]:
+    if not isinstance(items, list) or not items:
+        raise LucidVError("loadouts edit requires a non-empty 'items' list")
+    normalized: list[tuple[str, Any]] = []
+    weapons: list[str] = []
+    for index, spec in enumerate(items):
+        if not isinstance(spec, dict):
+            raise LucidVError(f"loadout item {index} must be an object")
+        has_weapon = "weapon" in spec
+        has_random = "random" in spec
+        if has_weapon == has_random:
+            raise LucidVError(
+                f"loadout item {index} must have exactly one of 'weapon' or 'random'"
+            )
+        if has_weapon:
+            weapon = _normalize_loadout_weapon(spec, f"item {index}")
+            normalized.append(("weapon", weapon))
+            weapons.append(weapon["weapon"])
+        else:
+            random_items = spec["random"]
+            if not isinstance(random_items, list) or not random_items:
+                raise LucidVError(f"loadout item {index} 'random' must be a non-empty list")
+            group: list[dict[str, Any]] = []
+            for choice_index, choice in enumerate(random_items):
+                if not isinstance(choice, dict):
+                    raise LucidVError(
+                        f"loadout random choice {choice_index} in item {index} must be an object"
+                    )
+                weapon = _normalize_loadout_weapon(
+                    choice, f"item {index} random[{choice_index}]"
+                )
+                try:
+                    chance = float(choice["chance"])
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise LucidVError(
+                        f"loadout random choice {choice_index} in item {index} needs numeric 'chance'"
+                    ) from exc
+                if chance <= 0:
+                    raise LucidVError(
+                        f"loadout random chance must be positive at item {index} choice {choice_index}"
+                    )
+                weapon["chance"] = chance
+                group.append(weapon)
+                weapons.append(weapon["weapon"])
+            normalized.append(("random", group))
+    if "WEAPON_UNARMED" in weapons:
+        raise LucidVError("loadout edits must not include WEAPON_UNARMED")
+    if not any(weapon in ("WEAPON_KNIFE", "WEAPON_BAT") for weapon in weapons):
+        raise LucidVError("loadout edits must include WEAPON_KNIFE or WEAPON_BAT")
+    if len(weapons) != len(set(weapons)):
+        raise LucidVError(f"loadout edits contain duplicate weapons: {weapons}")
+    return normalized
+
+
+def _render_loadout_weapon_lines(
+    indent: str, weapon: dict[str, Any], ending: str
+) -> list[str]:
+    flags = weapon["flags"]
+    flags_line = f"<Flags>{flags}</Flags>" if flags else "<Flags />"
+    return [
+        f'{indent}<Item type="CLoadOutWeapon">{ending}',
+        f'{indent}  <WeaponName>{weapon["weapon"]}</WeaponName>{ending}',
+        f'{indent}  <Ammo value="{weapon["ammo"]}" />{ending}',
+        f"{indent}  {flags_line}{ending}",
+        f"{indent}  <ComponentNames />{ending}",
+        f"{indent}</Item>{ending}",
+    ]
+
+
+def _render_loadout_items_lines(
+    normalized: list[tuple[str, Any]], indent: str, ending: str
+) -> list[str]:
+    lines = [f"{indent}<Items>{ending}"]
+    item_indent = indent + "  "
+    for kind, value in normalized:
+        if kind == "weapon":
+            lines.extend(_render_loadout_weapon_lines(item_indent, value, ending))
+        else:
+            lines.append(f'{item_indent}<Item type="CLoadOutRandom">{ending}')
+            lines.append(f"{item_indent}  <Items>{ending}")
+            choice_indent = item_indent + "    "
+            for weapon in value:
+                lines.append(f"{choice_indent}<Item>{ending}")
+                lines.extend(
+                    _render_loadout_weapon_lines(choice_indent + "  ", weapon, ending)
+                )
+                lines.append(
+                    f'{choice_indent}  <Chance value="{weapon["chance"]:.6f}" />{ending}'
+                )
+                lines.append(f"{choice_indent}</Item>{ending}")
+            lines.append(f"{item_indent}  </Items>{ending}")
+            lines.append(f"{item_indent}</Item>{ending}")
+    lines.append(f"{indent}</Items>{ending}")
+    return lines
+
+
+def _render_loadout_block(
+    name: str, normalized: list[tuple[str, Any]], indent: str, ending: str
+) -> list[str]:
+    lines = [f"{indent}<Item>{ending}", f"{indent}  <Name>{name}</Name>{ending}"]
+    lines.extend(_render_loadout_items_lines(normalized, indent + "  ", ending))
+    lines.append(f"{indent}</Item>{ending}")
+    return lines
+
+
+def _loadout_span(lines: list[str], name: str) -> tuple[int, int, str] | None:
+    name_line = f"<Name>{name}</Name>"
+    matches = []
+    for i, line in enumerate(lines):
+        body, _ending = split_ending(line)
+        if body.strip() == name_line:
+            matches.append(i)
+    if not matches:
+        return None
+    if len(matches) > 1:
+        raise LucidVError(f"loadout {name!r} appears {len(matches)} times")
+    name_i = matches[0]
+    start = name_i
+    while start >= 0:
+        body, _ending = split_ending(lines[start])
+        if body.strip() == "<Item>":
+            break
+        start -= 1
+    if start < 0:
+        raise LucidVError(f"loadout {name!r} has no enclosing <Item>")
+    start_body, _ending = split_ending(lines[start])
+    indent = start_body[: len(start_body) - len(start_body.lstrip())]
+    close = indent + "</Item>"
+    for j in range(name_i + 1, len(lines)):
+        body, _ending = split_ending(lines[j])
+        if body == close:
+            return start, j, indent
+    raise LucidVError(f"loadout {name!r} has no closing </Item>")
+
+
+def apply_loadouts_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Replace or add one loadout entry in ``loadouts.meta``.
+
+    Only the matched top-level loadout block is rewritten; every other line,
+    the UTF-8 BOM, and CRLF line endings are preserved.
+    """
+    name = edit.get("loadout")
+    if not isinstance(name, str) or not re.fullmatch(r"LOADOUT_[A-Z0-9_]+", name):
+        raise LucidVError(f"loadouts edit requires a valid 'loadout': {edit}")
+    normalized = _normalize_loadout_items(edit.get("items"))
+    ending = split_ending(lines[0])[1] or "\n"
+    create_after = edit.get("create_after")
+    if create_after is not None and (
+        not isinstance(create_after, str) or not re.fullmatch(r"LOADOUT_[A-Z0-9_]+", create_after)
+    ):
+        raise LucidVError(f"Invalid create_after loadout: {create_after!r}")
+
+    span = _loadout_span(lines, name)
+    if span is not None:
+        if create_after is not None:
+            raise LucidVError(f"loadout {name!r} already exists; remove 'create_after'")
+        start, end, indent = span
+        replacement = _render_loadout_block(name, normalized, indent, ending)
+        lines[start : end + 1] = replacement
+        return
+
+    if create_after is None:
+        raise LucidVError(f"loadout {name!r} not found (add 'create_after' to create it)")
+    after_span = _loadout_span(lines, create_after)
+    if after_span is None:
+        raise LucidVError(f"create_after loadout not found: {create_after!r}")
+    _start, after_end, indent = after_span
+    block = _render_loadout_block(name, normalized, indent, ending)
+    lines[after_end + 1 : after_end + 1] = block
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -512,6 +702,16 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             lines = read_lines(base)
             for edit in edits:
                 apply_combatbehaviour_edit(lines, edit)
+            write_lines(out, lines)
+        elif target["kind"] == "loadouts_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_loadouts_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(f"loadouts.meta: invalid XML after edits: {exc}") from exc
             write_lines(out, lines)
         else:
             lines = read_lines(base)

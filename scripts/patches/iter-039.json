@@ -1,0 +1,1141 @@
+{
+  "id": "iter-039",
+  "description": "Replace removed third-party gang loadout mod with custom rich loadouts for gangs and civilians: no WEAPON_UNARMED, guaranteed knife/baseball bat melee, pistol/sidearm and randomized primary firearms with InfiniteAmmo; assign a new LOADOUT_CIVILIAN to ordinary civilian personalities while keeping main characters/mission fallbacks unchanged",
+  "edits": [
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CIVILIAN",
+      "create_after": "LOADOUT_DEFAULT",
+      "items": [
+        {
+          "weapon": "WEAPON_BAT",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_COMBATPISTOL",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_FAMILY",
+      "items": [
+        {
+          "weapon": "WEAPON_BAT",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.3
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_ASIAN",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_HILLBILLY",
+      "items": [
+        {
+          "weapon": "WEAPON_BAT",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CULT",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.35
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.3
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.3
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_MICROSMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.35
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.25
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_KNIFE",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_COMBATPISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.3
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.3
+            },
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "streamed_male"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_045ACA65"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "streamed_female"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "prisoner"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_D3CFC33A"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_43644118"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_EE4F1991"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_668159BC"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_5528B6C2"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_EACAF858"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_76452951"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "fitnessmale"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "fitnessfemale"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_A1F7EAF5"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_2BFDC84F"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_68B87532"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_4303AB20"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_EDAAF7D3"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_F4A6C526"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_8C7D9FC1"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_FBDB5790"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_1B3208BE"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_B898AD79"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_8D99144E"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_AAC8EE47"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_C568CEE4"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_4B196C56"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "youngaverageweakwoman"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "youngaverageweakman"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "youngrichwoman"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "youngrichman"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_F978A2B1"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_5085E921"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_F01729DF"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_18C10B29"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_40C629AE"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_7935A305"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_A7FD7D95"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_6E1E8B23"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_50EC284A"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_2AF28E9D"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_360CE57B"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_D24E558F"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_B2BDDCFC"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_civilian",
+      "expected_count": 1
+    }
+  ]
+}
