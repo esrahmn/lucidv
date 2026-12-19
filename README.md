@@ -76,6 +76,7 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
 - Changes are delivered as an overlay under `mods/`. Only targets listed in `scripts/targets.json` are modified.
 - Existing overlay files are used as the base for selected gameplay targets so compatible pre-existing changes can be preserved. The `loadouts.meta` patch is built from the vanilla root update file; conflicting third-party loadout edits may need to be removed or reapplied.
 - The current tooling edits existing game data. It does not add shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render passes.
+- Ambient gang reaction to dead peds is bounded by the game's AI trigger behavior. `BF_WillScanForDeadPeds` (`iter-043`) and wider human perception (`iter-046`) make gang peds scan and notice dead peds more readily, but in testing they still require a trigger (such as being shot at or drawn into combat) before reacting to nearby bodies; this was not solved with metadata alone. `iter-046` remains installed.
 - Results and compatibility can vary. The project is a work in progress, and changes may have bugs or unintended effects. Back up the game files and review the patch notes before installing.
 
 ## License
