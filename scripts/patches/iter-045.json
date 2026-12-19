@@ -1,0 +1,28 @@
+{
+  "id": "iter-045",
+  "description": "Trim extrasunny noon bloom ~4% (postfx_intensity_bloom samples 4-6, 10:00-16:00) to reduce asphalt sparkle; sky/reflections untouched",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": {
+        "4": 0.169,
+        "5": 0.1152,
+        "6": 0.169
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "4": 0.1152,
+        "5": 0.1152,
+        "6": 0.1152
+      }
+    }
+  ]
+}
