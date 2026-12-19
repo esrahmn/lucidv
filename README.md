@@ -7,11 +7,11 @@ The visual direction balances natural-looking visuals with cinematic elements. C
 ## Current work
 
 - **Visuals:** timecycle weather files (`w_*.xml`), timecycle modifiers (`timecycle_mods_*.xml`), `visualsettings.dat`, and a trimmed EXTRASUNNY midday bloom in `w_extrasunny.xml` (`iter-045`).
-- **AI and NPC behavior:** civilian and gang bravery in `pedpersonality.ymt` (`iter-037`, `iter-044`), combat behavior in `combatbehaviour.meta` (`iter-038`, `iter-041`–`iter-043`), and weapon loadouts in `loadouts.meta` (`iter-039`). `iter-043` also makes gangs scan for and react to dead peds.
+- **AI and NPC behavior:** civilian and gang bravery in `pedpersonality.ymt` (`iter-037`, `iter-044`), combat behavior in `combatbehaviour.meta` (`iter-038`, `iter-041`–`iter-043`), weapon loadouts in `loadouts.meta` (`iter-039`), and human perception ranges in `pedperception.meta` (`iter-046`). `iter-043` makes gangs scan for and react to dead peds; `iter-046` widens the default human vision arc and ranges.
 - **World activity:** 24-hour Davis Ballas scenario points in `davis.ymt` (`iter-040`).
 - **Camera:** first-person vehicle camera metadata in `cameras.ymt`.
 
-The active patch series is currently through `iter-045`. This describes the changes present in the repository; it does not imply that every planned overhaul feature is implemented.
+The active patch series is currently through `iter-046`. This describes the changes present in the repository; it does not imply that every planned overhaul feature is implemented.
 
 ## Planned direction
 

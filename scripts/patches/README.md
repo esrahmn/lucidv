@@ -106,6 +106,17 @@ Edit rules:
     fails. An edit needs a non-empty `add_flags` and/or `remove_flags`.
   - Optional `expected_count` (default `1`): required number of matching
     `<BehaviourFlags>` lines.
+- **Ped perception metadata** (`common/data/pedperception.meta`,
+  `base: overlay`):
+  - The build starts from the saved overlay snapshot in `baseline/` so
+    pre-existing owner perception edits are preserved.
+  - `perception`: `CPedPerceptionInfoData` `<Name>` to match, for example
+    `DEFAULT_PERCEPTION`.
+  - `fields`: object mapping field names to numeric values, for example
+    `{"SeeingRange": 120.0}`. Values are written with one decimal place and an
+    `f` suffix, matching the original XML.
+  - Optional `expected_count` (default `1`): required number of matching field
+    lines per field.
 - **Scenario region metadata** (`x64/levels/gta5/scenario/davis.ymt` and
   `levels/gta5/scenario/davis.ymt`, `base: overlay`):
   - The build starts from the saved overlay snapshots in `baseline/` so

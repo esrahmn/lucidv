@@ -38,6 +38,7 @@ COMMON_PATTERNS = [
     "data/levels/gta5/time.xml",
     "data/timecycle/w_*.xml",
     "data/timecycle/timecycle_mods_*.xml",
+    "data/pedperception.meta",
 ]
 
 

@@ -471,6 +471,59 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
         lines[i] = f"{fm.group(1)}{' '.join(tokens)}{fm.group(3)}{ending}"
 
 
+def apply_pedperception_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Set numeric fields on one CPedPerceptionInfo item.
+
+    Edits only the matched ``<Name>`` item, preserving the rest of the owner
+    overlay XML, formatting, and line endings.
+    """
+    perception = edit.get("perception")
+    fields = edit.get("fields")
+    if not isinstance(perception, str) or not perception:
+        raise LucidVError(f"pedperception edit requires 'perception': {edit}")
+    if not isinstance(fields, dict) or not fields:
+        raise LucidVError(f"pedperception edit requires non-empty 'fields': {edit}")
+    expected = edit.get("expected_count", 1)
+    if not isinstance(expected, int) or expected < 1:
+        raise LucidVError(f"pedperception expected_count must be positive: {edit}")
+
+    normalized: dict[str, str] = {}
+    for tag, value in fields.items():
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(tag)):
+            raise LucidVError(f"Invalid pedperception field name: {tag!r}")
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise LucidVError(f"pedperception field {tag!r} needs a number: {value!r}")
+        normalized[str(tag)] = f"{float(value):.1f}f"
+
+    name_re = re.compile(r"^\s*<Name>([^<]*)</Name>\s*$")
+    field_res = {
+        tag: re.compile(rf"^(\s*<{tag} value=\")([^\"]*)(\"\s*/>\s*)$")
+        for tag in normalized
+    }
+    counts = {tag: 0 for tag in normalized}
+    current_name: str | None = None
+    for i, line in enumerate(lines):
+        body, ending = split_ending(line)
+        nm = name_re.match(body)
+        if nm:
+            current_name = nm.group(1).strip()
+            continue
+        if current_name != perception:
+            continue
+        for tag, field_re in field_res.items():
+            fm = field_re.match(body)
+            if fm:
+                lines[i] = f"{fm.group(1)}{normalized[tag]}{fm.group(3)}{ending}"
+                counts[tag] += 1
+                break
+
+    for tag, count in counts.items():
+        if count != expected:
+            raise LucidVError(
+                f"Perception {perception!r}: found {count} {tag} lines, expected {expected}"
+            )
+
+
 def _normalize_loadout_weapon(spec: dict[str, Any], where: str) -> dict[str, Any]:
     weapon = spec.get("weapon")
     if not isinstance(weapon, str) or not re.fullmatch(r"WEAPON_[A-Z0-9_]+", weapon):
@@ -741,6 +794,11 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             lines = read_lines(base)
             for edit in edits:
                 apply_combatbehaviour_edit(lines, edit)
+            write_lines(out, lines)
+        elif target["kind"] == "pedperception_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_pedperception_edit(lines, edit)
             write_lines(out, lines)
         elif target["kind"] == "loadouts_meta":
             lines = read_lines(base)

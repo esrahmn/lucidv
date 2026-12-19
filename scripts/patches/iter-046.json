@@ -1,0 +1,17 @@
+{
+  "id": "iter-046",
+  "description": "Widen DEFAULT_PERCEPTION vision arc, seeing range, and hearing range so gang peds are more likely to notice dead bodies while staying in the area",
+  "edits": [
+    {
+      "file": "common/data/pedperception.meta",
+      "perception": "DEFAULT_PERCEPTION",
+      "fields": {
+        "SeeingRange": 120.0,
+        "HearingRange": 70.0,
+        "VisualFieldMinAzimuthAngle": -135.0,
+        "VisualFieldMaxAzimuthAngle": 135.0
+      },
+      "expected_count": 1
+    }
+  ]
+}

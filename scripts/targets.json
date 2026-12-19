@@ -113,6 +113,13 @@
       "base": "overlay"
     },
     {
+      "path": "common/data/pedperception.meta",
+      "archive": "update/update.rpf",
+      "kind": "pedperception_meta",
+      "base": "overlay",
+      "vanilla_from": "common.rpf/data/pedperception.meta"
+    },
+    {
       "path": "common/data/ai/loadouts.meta",
       "archive": "update/update.rpf",
       "kind": "loadouts_meta"
