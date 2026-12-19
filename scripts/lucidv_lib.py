@@ -21,6 +21,7 @@ from typing import Any
 
 import cameras_pso
 import pedpersonality_pso
+import scenario_ymt
 
 REPO = Path(__file__).resolve().parent.parent
 VANILLA = REPO / "vanilla"
@@ -102,6 +103,8 @@ def select_targets(targets: list[dict[str, Any]], only: list[str] | None) -> lis
 
 def vanilla_path(target: dict[str, Any]) -> Path:
     # update/update.rpf -> vanilla/update.rpf; common.rpf -> vanilla/common.rpf
+    if target.get("vanilla_from"):
+        return VANILLA / target["vanilla_from"]
     archive_dir = Path(target["archive"]).name
     return VANILLA / archive_dir / target["path"]
 
@@ -379,30 +382,58 @@ def build_pedpersonality_meta(
     out.write_bytes(patched)
 
 
+def build_scenario_ymt(base: Path, edits: list[dict[str, Any]], out: Path) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        patched = scenario_ymt.apply_edits(base.read_bytes(), edits)
+    except scenario_ymt.ScenarioPatchError as exc:
+        raise LucidVError(f"scenario ymt: {exc}") from exc
+    out.write_bytes(patched)
+
+
 def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Add behaviour flags to one CCombatInfo item in combatbehaviour.meta.
+    """Add and/or remove behaviour flags on one CCombatInfo item.
 
     Edits only the ``<BehaviourFlags>`` line of the matched ``<Name>`` item,
     preserving the rest of the owner overlay XML, formatting, and line endings.
     """
     info_name = edit.get("combat_info")
-    add_flags = edit.get("add_flags")
-    if not info_name or not isinstance(add_flags, list) or not add_flags:
+    add_flags = edit.get("add_flags", [])
+    remove_flags = edit.get("remove_flags", [])
+    if (
+        not info_name
+        or not isinstance(add_flags, list)
+        or not isinstance(remove_flags, list)
+        or (not add_flags and not remove_flags)
+    ):
         raise LucidVError(
-            "combatbehaviour edit requires 'combat_info' and non-empty 'add_flags': "
-            f"{edit}"
+            "combatbehaviour edit requires 'combat_info' and a non-empty "
+            f"'add_flags' or 'remove_flags': {edit}"
         )
     expected = edit.get("expected_count", 1)
     if not isinstance(expected, int) or expected < 1:
         raise LucidVError(f"combatbehaviour expected_count must be positive: {edit}")
-    flags_to_add: list[str] = []
-    for raw in add_flags:
-        flag = str(raw).strip()
-        if not flag or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", flag):
-            raise LucidVError(f"Invalid combat behaviour flag: {raw!r}")
-        if flag in flags_to_add:
-            raise LucidVError(f"Duplicate combat behaviour flag in edit: {flag!r}")
-        flags_to_add.append(flag)
+
+    def normalize_flags(raw_flags: list[Any], operation: str) -> list[str]:
+        flags: list[str] = []
+        for raw in raw_flags:
+            flag = str(raw).strip()
+            if not flag or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", flag):
+                raise LucidVError(f"Invalid combat behaviour flag: {raw!r}")
+            if flag in flags:
+                raise LucidVError(
+                    f"Duplicate combat behaviour flag in {operation} list: {flag!r}"
+                )
+            flags.append(flag)
+        return flags
+
+    flags_to_add = normalize_flags(add_flags, "add")
+    flags_to_remove = normalize_flags(remove_flags, "remove")
+    overlap = set(flags_to_add) & set(flags_to_remove)
+    if overlap:
+        raise LucidVError(
+            f"Combat behaviour flag cannot be added and removed together: {sorted(overlap)}"
+        )
 
     name_re = re.compile(r"^\s*<Name>([^<]*)</Name>\s*$")
     flags_re = re.compile(r"^(\s*<BehaviourFlags>)(.*?)(</BehaviourFlags>\s*)$")
@@ -428,6 +459,12 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
     for i, fm in matches:
         _body, ending = split_ending(lines[i])
         tokens = fm.group(2).split()
+        for flag in flags_to_remove:
+            if flag not in tokens:
+                raise LucidVError(
+                    f"CombatInfo {info_name!r}: flag {flag!r} is not present"
+                )
+            tokens = [token for token in tokens if token != flag]
         for flag in flags_to_add:
             if flag not in tokens:
                 tokens.append(flag)
@@ -698,6 +735,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             build_cameras_meta(target, edits, base, out)
         elif target["kind"] == "pedpersonality_meta":
             build_pedpersonality_meta(target, edits, base, out)
+        elif target["kind"] == "scenario_ymt":
+            build_scenario_ymt(base, edits, out)
         elif target["kind"] == "combatbehaviour_meta":
             lines = read_lines(base)
             for edit in edits:

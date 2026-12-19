@@ -27,6 +27,10 @@ UPDATE_PATTERNS = [
     "common/data/ai/loadouts.meta",
 ]
 
+X64A_PATTERNS = [
+    "levels/gta5/scenario/davis.ymt",
+]
+
 COMMON_PATTERNS = [
     "data/visualsettings.dat",
     "data/clouds.xml",
@@ -51,13 +55,15 @@ def main() -> int:
     gtav = Path(os.environ.get("GTAV_PATH", DEFAULT_GTAV))
     update_rpf = gtav / "update/update.rpf"
     common_rpf = gtav / "common.rpf"
-    for p in (update_rpf, common_rpf):
+    x64a_rpf = gtav / "x64a.rpf"
+    for p in (update_rpf, common_rpf, x64a_rpf):
         if not p.is_file():
             print(f"ERROR: archive not found: {p}", file=sys.stderr)
             return 1
 
     extract(update_rpf, UPDATE_PATTERNS, REPO / "vanilla/update.rpf")
     extract(common_rpf, COMMON_PATTERNS, REPO / "vanilla/common.rpf")
+    extract(x64a_rpf, X64A_PATTERNS, REPO / "vanilla/x64a.rpf")
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import lucidv_lib as lib

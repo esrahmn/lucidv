@@ -1,0 +1,14 @@
+{
+  "id": "iter-042",
+  "description": "Remove BF_Aggressive from DEFAULT combat behaviour to further reduce unprovoked civilian involvement in gang fights; keep BF_CanFightArmedPedsWhenNotArmed, GANG flags and all loadouts unchanged",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "DEFAULT",
+      "remove_flags": [
+        "BF_Aggressive"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

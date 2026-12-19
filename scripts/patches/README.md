@@ -101,8 +101,24 @@ Edit rules:
   - `add_flags`: list of behaviour flags to append to that item's
     `<BehaviourFlags>` line without duplicates; the rest of the XML,
     formatting, and line endings are untouched.
+  - `remove_flags`: list of behaviour flags to remove from that item's
+    `<BehaviourFlags>` line; every listed flag must be present or the build
+    fails. An edit needs a non-empty `add_flags` and/or `remove_flags`.
   - Optional `expected_count` (default `1`): required number of matching
     `<BehaviourFlags>` lines.
+- **Scenario region metadata** (`x64/levels/gta5/scenario/davis.ymt` and
+  `levels/gta5/scenario/davis.ymt`, `base: overlay`):
+  - The build starts from the saved overlay snapshots in `baseline/` so
+    pre-existing owner scenario edits are preserved. The RSC7 body is patched
+    in place by `scripts/scenario_ymt.py`; the resource header stays unchanged,
+    the decompressed body length and non-target bytes stay identical, and
+    only the compressed stream size may change.
+  - `model_set_id`: scenario model set to match (`9` = `GANG_BALLAS`).
+  - `type_ids`: list of scenario point type ids to match.
+  - `start` / `end`: replacement hour window (`0`–`24`) for
+    `iTimeStartOverride` / `iTimeEndOverride`.
+  - Optional `expected_count`: required number of matched points; the build
+    fails if the match count differs.
 - **Citizen/gang weapon loadouts** (`common/data/ai/loadouts.meta`):
   - The build starts from the vanilla root update file; loadout overlays from
     other mods must be removed/reverted first.

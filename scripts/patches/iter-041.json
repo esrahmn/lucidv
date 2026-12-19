@@ -1,0 +1,14 @@
+{
+  "id": "iter-041",
+  "description": "Remove BF_AlwaysFight from DEFAULT combat behaviour so civilians do not join every nearby fight; keep BF_Aggressive, BF_CanFightArmedPedsWhenNotArmed and all loadouts unchanged",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "DEFAULT",
+      "remove_flags": [
+        "BF_AlwaysFight"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

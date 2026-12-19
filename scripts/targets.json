@@ -116,6 +116,19 @@
       "path": "common/data/ai/loadouts.meta",
       "archive": "update/update.rpf",
       "kind": "loadouts_meta"
+    },
+    {
+      "path": "x64/levels/gta5/scenario/davis.ymt",
+      "archive": "update/update.rpf",
+      "kind": "scenario_ymt",
+      "base": "overlay",
+      "vanilla_from": "x64a.rpf/levels/gta5/scenario/davis.ymt"
+    },
+    {
+      "path": "levels/gta5/scenario/davis.ymt",
+      "archive": "x64a.rpf",
+      "kind": "scenario_ymt",
+      "base": "overlay"
     }
   ]
 }

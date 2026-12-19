@@ -1,0 +1,22 @@
+{
+  "id": "iter-040",
+  "description": "Make Davis GANG_BALLAS scenario points active 24 hours (data-only)",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/davis.ymt",
+      "model_set_id": 9,
+      "type_ids": [6, 11, 18, 25, 31, 37],
+      "start": 0,
+      "end": 24,
+      "expected_count": 29
+    },
+    {
+      "file": "levels/gta5/scenario/davis.ymt",
+      "model_set_id": 9,
+      "type_ids": [6, 11, 18, 25, 31, 37],
+      "start": 0,
+      "end": 24,
+      "expected_count": 29
+    }
+  ]
+}

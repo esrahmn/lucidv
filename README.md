@@ -4,14 +4,15 @@ LucidV is a lightweight visual mod for GTA V Legacy (build `1.0.3788.0`) focused
 on a clean, clear, natural, and punchy look without overloading integrated GPUs.
 
 The active state is defined by the patch series in `scripts/patches/` (currently
-through `iter-039`). Changes are limited to existing game parameters in
+through `iter-043`). Changes are limited to existing game parameters in
 timecycle weather files (`w_*.xml`), timecycle modifiers
 (`timecycle_mods_*.xml`), `visualsettings.dat`, first-person vehicle camera
 metadata (`cameras.ymt`), civilian/gang bravery behavior in
 `pedpersonality.ymt` (`iter-037`), citizen combat behaviour in
-`combatbehaviour.meta` (`iter-038`), and gang/civilian weapon loadouts in
-`loadouts.meta` with civilian loadout assignment in `pedpersonality.ymt`
-(`iter-039`).
+`combatbehaviour.meta` (`iter-038`, `iter-041`–`iter-043`), gang/civilian
+weapon loadouts in `loadouts.meta` with civilian loadout assignment in
+`pedpersonality.ymt` (`iter-039`), and 24-hour Davis Ballas scenario points in
+`davis.ymt` (`iter-040`).
 
 ## Repository layout
 
@@ -90,12 +91,12 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
 - Changes are delivered as an overlay under `mods/`; unrelated gameplay meta
   files and unrelated archives are left untouched. The gameplay files in the
   pipeline are `pedpersonality.ymt` (`iter-037` bravery and `iter-039` civilian
-  loadout assignment), `combatbehaviour.meta` (`iter-038`) and
-  `loadouts.meta` (`iter-039`). `pedpersonality.ymt` and
-  `combatbehaviour.meta` build on snapshots of the pre-existing overlay files
-  so other gameplay mods are preserved; `loadouts.meta` builds from the
-  vanilla root update file after removing the previous third-party loadout
-  overlay.
+  loadout assignment), `combatbehaviour.meta` (`iter-038`, `iter-041`–`iter-043`),
+  `loadouts.meta` (`iter-039`) and `davis.ymt` (`iter-040`).
+  `pedpersonality.ymt`, `combatbehaviour.meta` and both `davis.ymt` targets
+  build on snapshots of the pre-existing overlay files so other gameplay mods
+  are preserved; `loadouts.meta` builds from the vanilla root update file after
+  removing the previous third-party loadout overlay.
 - The tooling works from existing XML/DAT parameters and does not introduce
   shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render
   passes.

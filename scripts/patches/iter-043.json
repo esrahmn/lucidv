@@ -1,0 +1,14 @@
+{
+  "id": "iter-043",
+  "description": "Add BF_WillScanForDeadPeds to the GANG combat behaviour so gang peds scan for and react to dead peds; keep DEFAULT unchanged so civilians do not gain dead-body scanning",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "add_flags": [
+        "BF_WillScanForDeadPeds"
+      ],
+      "expected_count": 1
+    }
+  ]
+}
