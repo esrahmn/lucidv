@@ -1,0 +1,926 @@
+{
+  "id": "iter-037",
+  "description": "Make civilians and gangs stand and fight instead of fleeing when threatened or shot: set Fight=1/Flee=0 for unarmed, melee, and armed threat responses on the civilian and gang bravery types, clear BF_COWARDLY_FOR_SHOCKING_EVENTS, add BF_DONT_RUN_ON_MELEE_ATTACK and BF_DONT_FORCE_FLEE_COMBAT, and disable FleeDuringCombat for all of them; preserves the existing gameplay-overlay baseline",
+  "edits": [
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_DONT_RUN_ON_MELEE_ATTACK",
+        "BF_DONT_FORCE_FLEE_COMBAT"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "FleeDuringCombat.Enabled",
+      "op": "set",
+      "value": false,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BC066B98"
+      },
+      "field": "FleeDuringCombat.ChancesWhenBuddyKilledWithScaryWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    }
+  ]
+}

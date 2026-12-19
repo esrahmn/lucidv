@@ -99,6 +99,12 @@
       "path": "x64/data/metadata/cameras.ymt",
       "archive": "update/update.rpf",
       "kind": "cameras_meta"
+    },
+    {
+      "path": "x64/data/metadata/pedpersonality.ymt",
+      "archive": "update/update.rpf",
+      "kind": "pedpersonality_meta",
+      "base": "overlay"
     }
   ]
 }

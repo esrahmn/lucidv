@@ -22,6 +22,7 @@ UPDATE_PATTERNS = [
     "common/data/levels/gta5/weather.xml",
     "x64/textures/graphics.ytd",
     "x64/data/metadata/cameras.ymt",
+    "x64/data/metadata/pedpersonality.ymt",
 ]
 
 COMMON_PATTERNS = [
@@ -55,7 +56,26 @@ def main() -> int:
 
     extract(update_rpf, UPDATE_PATTERNS, REPO / "vanilla/update.rpf")
     extract(common_rpf, COMMON_PATTERNS, REPO / "vanilla/common.rpf")
-    print("Done. Source: game root archives, not mods/.")
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import lucidv_lib as lib
+
+    for target in lib.load_targets():
+        if target.get("base") != "overlay":
+            continue
+        dest = lib.base_path(target)
+        if dest.exists():
+            print(f"Baseline snapshot exists: {dest} (kept)")
+            continue
+        data, source_label, msg = lib.extract_effective(target)
+        if data is None:
+            print(f"ERROR: cannot snapshot baseline for {target['path']}: {msg}", file=sys.stderr)
+            return 1
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(data)
+        print(f"Baseline snapshot ({source_label}): {dest}")
+
+    print("Done. Source: game root archives, not mods/ (baseline snapshots from overlay).")
     return 0
 
 

@@ -4,17 +4,22 @@ LucidV is a lightweight visual mod for GTA V Legacy (build `1.0.3788.0`) focused
 on a clean, clear, natural, and punchy look without overloading integrated GPUs.
 
 The active state is defined by the patch series in `scripts/patches/` (currently
-through `iter-036`). Visual tuning is limited to existing game parameters in
+through `iter-037`). Changes are limited to existing game parameters in
 timecycle weather files (`w_*.xml`), timecycle modifiers
-(`timecycle_mods_*.xml`), `visualsettings.dat`, and first-person vehicle camera
-metadata (`cameras.ymt`).
+(`timecycle_mods_*.xml`), `visualsettings.dat`, first-person vehicle camera
+metadata (`cameras.ymt`), and civilian/gang bravery behavior in
+`pedpersonality.ymt` (`iter-037`).
 
 ## Repository layout
 
 - `vanilla/` — read-only extraction of original files from the game's root
   archives (ignored by Git).
+- `baseline/` — snapshots of pre-existing overlay files for targets that must
+  build on top of other mods (ignored by Git). Created automatically by
+  `scripts/extract_vanilla.py` when missing.
 - `src/` — generated files with the same folder structure as inside the RPF
-  archives. Rebuilt deterministically from `vanilla/` plus active patches.
+  archives. Rebuilt deterministically from `vanilla/` (or the target's base
+  snapshot) plus active patches.
 - `scripts/` — Python utilities for extraction, patching, building,
   installation, verification, rollback, and screenshot analysis.
 - `scripts/patches/` — one JSON patch file per iteration. The format is
@@ -79,8 +84,10 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
 
 ## Safety and scope
 
-- Changes are delivered as an overlay under `mods/`; gameplay meta files and
-  unrelated archives are left untouched.
+- Changes are delivered as an overlay under `mods/`; unrelated gameplay meta
+  files and unrelated archives are left untouched. The only gameplay file in
+  the pipeline is `pedpersonality.ymt` (`iter-037`), built on a snapshot of the
+  pre-existing overlay file so other gameplay mods are preserved.
 - The tooling works from existing XML/DAT parameters and does not introduce
   shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render
   passes.

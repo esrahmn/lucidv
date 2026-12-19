@@ -28,13 +28,13 @@ def main() -> int:
         if not args.no_checkpoint:
             dest = lib.create_checkpoint("rollback")
             print(f"Checkpoint: {dest}")
-        print("== Roll back to vanilla ==")
+        print("== Roll back to baseline ==")
         for target in targets:
-            vanilla = lib.vanilla_path(target)
-            if not vanilla.exists():
-                raise lib.LucidVError(f"Vanilla file not found: {vanilla}")
+            source = lib.base_path(target)
+            if not source.exists():
+                raise lib.LucidVError(f"Baseline file not found: {source}")
             print(f"- {lib.virtual_path(target)}")
-            out = lib.put_file(vanilla, target)
+            out = lib.put_file(source, target)
             if out:
                 print(f"  {out}")
     except lib.LucidVError as exc:

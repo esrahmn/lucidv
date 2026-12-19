@@ -74,6 +74,24 @@ Edit rules:
     fails if the match count differs.
   - The build patches the original PSO data in place, keeping the same file
     size and all sections, and recomputes the `CHKS` checksum.
+- **Citizen/gang bravery metadata** (`x64/data/metadata/pedpersonality.ymt`,
+  `base: overlay`):
+  - The build starts from the saved overlay snapshot in `baseline/` (created by
+    `scripts/extract_vanilla.py`) so pre-existing gameplay mod changes are
+    preserved. The file is patched in place as binary PSO by
+    `scripts/pedpersonality_pso.py`; size and sections stay unchanged and the
+    `CHKS` checksum is recomputed.
+  - `array`: root array field name, for example `BraveryTypes`.
+  - `where`: object mapping item field names (or nested paths) to expected
+    values. Name-hash fields accept `hash_XXXXXXXX`, `0x...`, 8-digit hex, or a
+    plain name hashed with joaat.
+  - `field`: scalar or nested field path, for example
+    `ThreatResponseArmed.Action.Weights.Fight`.
+  - `op`: `"set"` (default) or `"add"` for numeric fields; `"set_flags"` /
+    `"clear_flags"` for flag bitfields (`Flags`) with a flag name or list of
+    flag names in `value`. Only flags with unambiguous verified bit positions
+    are accepted (see `scripts/pedpersonality_pso.py`).
+  - Optional `expected_count`: required number of matched items.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not

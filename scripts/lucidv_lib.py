@@ -19,9 +19,11 @@ from pathlib import Path
 from typing import Any
 
 import cameras_pso
+import pedpersonality_pso
 
 REPO = Path(__file__).resolve().parent.parent
 VANILLA = REPO / "vanilla"
+BASELINE = REPO / "baseline"
 SRC = REPO / "src"
 SCRIPTS = REPO / "scripts"
 PATCH_DIR = SCRIPTS / "patches"
@@ -101,6 +103,20 @@ def vanilla_path(target: dict[str, Any]) -> Path:
     # update/update.rpf -> vanilla/update.rpf; common.rpf -> vanilla/common.rpf
     archive_dir = Path(target["archive"]).name
     return VANILLA / archive_dir / target["path"]
+
+
+def base_path(target: dict[str, Any]) -> Path:
+    """Build input for a target.
+
+    Normally this is the root-archive vanilla file. Targets with
+    ``"base": "overlay"`` build on a snapshot of the pre-existing mods overlay
+    file (saved under ``baseline/``) so changes from other gameplay mods are
+    preserved instead of overwritten.
+    """
+    archive_dir = Path(target["archive"]).name
+    if target.get("base") == "overlay":
+        return BASELINE / archive_dir / target["path"]
+    return vanilla_path(target)
 
 
 def src_path(target: dict[str, Any]) -> Path:
@@ -348,6 +364,20 @@ def build_cameras_meta(
     out.write_bytes(patched)
 
 
+def build_pedpersonality_meta(
+    target: dict[str, Any],
+    edits: list[dict[str, Any]],
+    base: Path,
+    out: Path,
+) -> None:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        patched = pedpersonality_pso.apply_edits(base.read_bytes(), edits)
+    except pedpersonality_pso.PsoPatchError as exc:
+        raise LucidVError(f"pedpersonality.ymt: {exc}") from exc
+    out.write_bytes(patched)
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -407,17 +437,24 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
     for target in targets:
         rel = target["path"]
         vanilla = vanilla_path(target)
+        base = base_path(target)
         if not vanilla.exists():
             raise LucidVError(f"Vanilla file not found: {vanilla}\nRun: python3 scripts/extract_vanilla.py")
+        if not base.exists():
+            raise LucidVError(
+                f"Build base file not found: {base}\nRun: python3 scripts/extract_vanilla.py"
+            )
         out = src_path(target)
         edits = by_file[rel]
         if not edits:
             out.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(vanilla, out)
+            shutil.copyfile(base, out)
         elif target["kind"] == "cameras_meta":
-            build_cameras_meta(target, edits, vanilla, out)
+            build_cameras_meta(target, edits, base, out)
+        elif target["kind"] == "pedpersonality_meta":
+            build_pedpersonality_meta(target, edits, base, out)
         else:
-            lines = read_lines(vanilla)
+            lines = read_lines(base)
             for edit in edits:
                 if target["kind"] == "timecycle":
                     apply_timecycle_edit(lines, edit)
@@ -428,14 +465,15 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 else:
                     raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)
-        same = sha256_file(out) == sha256_file(vanilla)
+        same = sha256_file(out) == sha256_file(base)
         summary[rel] = {
             "sha256": sha256_file(out),
             "vanilla_sha256": sha256_file(vanilla),
+            "base_sha256": sha256_file(base),
             "modified": not same,
         }
         if not quiet:
-            label = "same as vanilla" if same else "CHANGED from vanilla"
+            label = "same as base" if same else "CHANGED from base"
             print(f"src/{rel}: {summary[rel]['sha256'][:12]}… ({label})")
     return summary
 

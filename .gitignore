@@ -1,5 +1,6 @@
 # Rockstar game files: never commit these
 /vanilla/
+/baseline/
 *.rpf
 *.rpf.enc
 
