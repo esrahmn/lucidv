@@ -1,0 +1,202 @@
+{
+  "id": "iter-044",
+  "description": "Keep civilians fighting when attacked or threatened, but stop them joining nearby gang fights: on the 7 civilian bravery types clear BF_REACT_ON_COMBAT, BF_BOOST_BRAVERY_IN_GROUP, and BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS, and set BF_COWARDLY_FOR_SHOCKING_EVENTS; threat responses (Fight=1/Flee=0), BF_DONT_RUN_ON_MELEE_ATTACK, and BF_DONT_FORCE_FLEE_COMBAT stay unchanged; gang bravery hash_BC066B98 and default are not touched",
+  "edits": [
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_REACT_ON_COMBAT",
+        "BF_BOOST_BRAVERY_IN_GROUP",
+        "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_COWARDLY_FOR_SHOCKING_EVENTS"
+      ],
+      "expected_count": 1
+    }
+  ]
+}
