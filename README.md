@@ -11,7 +11,7 @@ The visual direction balances natural-looking visuals with cinematic elements. C
 - **World activity:** 24-hour Davis Ballas scenario points in `davis.ymt` (`iter-040`).
 - **Camera:** first-person vehicle camera metadata in `cameras.ymt`.
 
-The active patch series is currently through `iter-053`. This describes the changes present in the repository; it does not imply that every planned overhaul feature is implemented.
+The active patch series is currently through `iter-054`. This describes the changes present in the repository; it does not imply that every planned overhaul feature is implemented.
 
 ## Planned direction
 
