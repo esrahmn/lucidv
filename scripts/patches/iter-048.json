@@ -1,0 +1,426 @@
+{
+  "id": "iter-048",
+  "description": "Tone down NEUTRAL after iter-047 screenshots: reduce overexposed daytime lighting/exposure/sun/cloud brightness and smooth cloud layer, lift dark dawn ground, keep 22:00 night dark and neutral white balance.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.176,
+        "1": 0.88,
+        "2": 2.2,
+        "3": 8.0,
+        "4": 10.0,
+        "5": 9.2,
+        "6": 9.2,
+        "7": 8.5,
+        "8": 8.5,
+        "9": 6.4,
+        "10": 4.2,
+        "11": 1.6,
+        "12": 0.44
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.05,
+        "2": 0.15,
+        "3": 0.18,
+        "4": 0.18,
+        "5": 0.17,
+        "6": 0.17,
+        "7": 0.16,
+        "8": 0.16,
+        "9": 0.15,
+        "10": 0.14,
+        "11": 0.05,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.02,
+        "1": 0.0,
+        "2": 3.0,
+        "3": 7.5,
+        "4": 26.0,
+        "5": 34.0,
+        "6": 30.0,
+        "7": 27.0,
+        "8": 18.0,
+        "9": 9.0,
+        "10": 4.25,
+        "11": 0.01,
+        "12": 0.02
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.01,
+        "1": 0.04,
+        "2": 0.2,
+        "3": 0.5,
+        "4": 1.2,
+        "5": 1.45,
+        "6": 1.45,
+        "7": 1.35,
+        "8": 0.8,
+        "9": 0.12,
+        "10": 0.09,
+        "11": 0.04,
+        "12": 0.02
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.01,
+        "1": 0.05,
+        "2": 0.85,
+        "3": 1.0,
+        "4": 1.9,
+        "5": 2.2,
+        "6": 2.2,
+        "7": 1.95,
+        "8": 1.65,
+        "9": 0.75,
+        "10": 0.25,
+        "11": 0.06,
+        "12": 0.015
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.01,
+        "1": 0.04,
+        "2": 0.4,
+        "3": 0.5,
+        "4": 1.1,
+        "5": 1.25,
+        "6": 1.2,
+        "7": 1.1,
+        "8": 0.5,
+        "9": 0.22,
+        "10": 0.15,
+        "11": 0.02,
+        "12": 0.012
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_mid_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.02,
+        "1": 0.06,
+        "2": 0.66,
+        "3": 0.68,
+        "4": 0.78,
+        "5": 0.82,
+        "6": 0.8,
+        "7": 0.88,
+        "8": 0.8,
+        "9": 0.58,
+        "10": 0.33,
+        "11": 0.08,
+        "12": 0.02
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_mid_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.05,
+        "1": 0.1,
+        "2": 0.7,
+        "3": 0.72,
+        "4": 0.8,
+        "5": 0.83,
+        "6": 0.8,
+        "7": 0.78,
+        "8": 0.48,
+        "9": 0.31,
+        "10": 0.41,
+        "11": 0.15,
+        "12": 0.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_mid_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.09,
+        "1": 0.14,
+        "2": 0.8,
+        "3": 0.78,
+        "4": 0.82,
+        "5": 0.84,
+        "6": 0.8,
+        "7": 0.78,
+        "8": 0.56,
+        "9": 0.46,
+        "10": 0.51,
+        "11": 0.27,
+        "12": 0.09
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_overall_color",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.55,
+        "1": 0.55,
+        "2": 0.72,
+        "3": 0.8,
+        "4": 0.85,
+        "5": 0.9,
+        "6": 0.88,
+        "7": 0.88,
+        "8": 0.72,
+        "9": 0.65,
+        "10": 0.6,
+        "11": 0.55,
+        "12": 0.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_overall_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.24,
+        "1": 0.24,
+        "2": 0.38,
+        "3": 0.42,
+        "4": 0.3,
+        "5": 0.3,
+        "6": 0.3,
+        "7": 0.3,
+        "8": 0.28,
+        "9": 0.25,
+        "10": 0.24,
+        "11": 0.24,
+        "12": 0.23
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.5,
+        "1": 1.8,
+        "2": 6.0,
+        "3": 10.0,
+        "4": 16.0,
+        "5": 18.0,
+        "6": 18.0,
+        "7": 18.0,
+        "8": 6.0,
+        "9": 4.0,
+        "10": 2.5,
+        "11": 1.0,
+        "12": 0.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 2.5,
+        "1": 2.5,
+        "2": 2.6,
+        "3": 2.6,
+        "4": 2.52,
+        "5": 2.52,
+        "6": 2.52,
+        "7": 2.52,
+        "8": 2.52,
+        "9": 2.52,
+        "10": 2.52,
+        "11": 2.5,
+        "12": 2.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_density_bias",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.83,
+        "1": 0.83,
+        "2": 0.88,
+        "3": 0.9,
+        "4": 0.83,
+        "5": 0.83,
+        "6": 0.83,
+        "7": 0.83,
+        "8": 0.83,
+        "9": 0.83,
+        "10": 0.83,
+        "11": 0.83,
+        "12": 0.78
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_edge_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.35,
+        "1": 0.35,
+        "2": 0.42,
+        "3": 0.4,
+        "4": 0.36,
+        "5": 0.36,
+        "6": 0.36,
+        "7": 0.36,
+        "8": 0.36,
+        "9": 0.36,
+        "10": 0.35,
+        "11": 0.35,
+        "12": 0.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_gen_softness",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.26,
+        "1": 0.26,
+        "2": 0.34,
+        "3": 0.34,
+        "4": 0.3,
+        "5": 0.3,
+        "6": 0.3,
+        "7": 0.3,
+        "8": 0.3,
+        "9": 0.3,
+        "10": 0.3,
+        "11": 0.28,
+        "12": 0.26
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.6,
+        "1": 0.6,
+        "2": 0.48,
+        "3": 0.48,
+        "4": 0.63,
+        "5": 0.63,
+        "6": 0.63,
+        "7": 0.63,
+        "8": 0.6,
+        "9": 0.58,
+        "10": 0.55,
+        "11": 0.55,
+        "12": 0.55
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_fadeout",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.45,
+        "3": 0.35,
+        "4": 0.52,
+        "5": 0.52,
+        "6": 0.52,
+        "7": 0.52,
+        "8": 0.52,
+        "9": 0.45,
+        "10": 0.3,
+        "11": 0.13,
+        "12": 0.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_dither_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 50.0,
+        "1": 50.0,
+        "2": 120.0,
+        "3": 150.0,
+        "4": 150.0,
+        "5": 150.0,
+        "6": 150.0,
+        "7": 150.0,
+        "8": 120.0,
+        "9": 100.0,
+        "10": 80.0,
+        "11": 50.0,
+        "12": 50.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_sun_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "0": 5.0,
+        "1": 5.0,
+        "2": 20.0,
+        "3": 50.0,
+        "4": 70.0,
+        "5": 100.0,
+        "6": 100.0,
+        "7": 90.0,
+        "8": 70.0,
+        "9": 45.0,
+        "10": 25.0,
+        "11": 0.0,
+        "12": 5.0
+      }
+    }
+  ]
+}
