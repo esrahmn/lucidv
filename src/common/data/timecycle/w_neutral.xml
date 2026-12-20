@@ -6,22 +6,22 @@
       <light_dir_col_r> 0.2289 0.5313 0.8800 0.9600 1.0000 1.0000 1.0000 1.0000 0.9800 0.9600 0.8200 0.3000 0.2289</light_dir_col_r>
       <light_dir_col_g> 0.4451 0.7349 0.8800 0.9000 1.0000 1.0000 1.0000 0.7400 0.6800 0.5000 0.8200 0.4200 0.4451</light_dir_col_g>
       <light_dir_col_b> 1.0000 1.0020 0.8800 0.8500 1.0000 1.0000 1.0000 0.6400 0.4600 0.3600 0.8200 0.9000 1.0000</light_dir_col_b>
-      <light_dir_mult> 0.0200 0.0000 3.8000 10.0000 23.0000 29.0000 25.0000 17.0000 13.0000 7.0000 2.6000 0.0100 0.0200</light_dir_mult>
+      <light_dir_mult> 0.0200 0.0000 3.8000 10.0000 23.0000 29.0000 25.0000 17.0000 13.0000 7.0000 2.2500 0.0100 0.0200</light_dir_mult>
       <light_directional_amb_col_r> 0.0260 0.3611 0.8800 0.7000 0.8800 0.8200 0.8400 1.0000 0.9800 0.9800 0.8200 0.4200 0.0260</light_directional_amb_col_r>
       <light_directional_amb_col_g> 0.2610 0.5059 0.8800 0.7400 0.9200 0.8800 0.8700 0.7400 0.6000 0.5500 0.8200 0.4200 0.2610</light_directional_amb_col_g>
       <light_directional_amb_col_b> 1.0000 0.9600 0.8800 0.8000 0.9800 0.9600 0.9300 0.6000 0.3400 0.4000 0.8200 0.8400 1.0000</light_directional_amb_col_b>
-      <light_directional_amb_intensity> 0.0100 0.0400 0.2500 0.5500 1.0500 1.1500 1.1500 0.8500 0.4200 0.2400 0.1250 0.0700 0.0120</light_directional_amb_intensity>
+      <light_directional_amb_intensity> 0.0100 0.0400 0.2500 0.5500 1.0500 1.1500 1.1500 0.8500 0.4200 0.2400 0.0900 0.0700 0.0120</light_directional_amb_intensity>
       <light_directional_amb_intensity_mult> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</light_directional_amb_intensity_mult>
       <light_directional_amb_bounce_enabled> 0.3677 0.0000 0.5000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.5000 0.0000 0.0000 0.3677</light_directional_amb_bounce_enabled>
       <light_amb_down_wrap> 0.3997 0.3997 0.2000 0.5977 0.3997 0.3997 0.3997 0.3997 0.2000 1.0000 0.2000 0.5977 0.3997</light_amb_down_wrap>
       <light_natural_amb_down_col_r> 0.0139 0.1493 0.3400 0.5200 0.5103 0.5508 0.5811 0.6200 0.2935 0.2311 0.4200 0.1400 0.0139</light_natural_amb_down_col_r>
       <light_natural_amb_down_col_g> 0.2610 0.2996 0.3400 0.5600 0.5977 0.7554 0.7686 0.7000 0.4192 0.3372 0.4600 0.2200 0.2610</light_natural_amb_down_col_g>
       <light_natural_amb_down_col_b> 1.0000 1.0000 0.3500 0.6200 0.9810 1.0000 0.9771 0.9000 0.5801 0.6309 0.5200 0.6000 1.0000</light_natural_amb_down_col_b>
-      <light_natural_amb_down_intensity> 0.0100 0.0500 0.4300 1.3000 1.8000 2.0500 2.0500 1.6000 1.4500 0.8500 0.1900 0.1100 0.0150</light_natural_amb_down_intensity>
+      <light_natural_amb_down_intensity> 0.0100 0.0500 0.4300 1.3000 1.8000 2.0500 2.0500 1.6000 1.4500 0.8500 0.1400 0.1100 0.0150</light_natural_amb_down_intensity>
       <light_natural_amb_up_col_r> 0.3611 0.0564 0.4400 0.5600 0.8400 0.7200 0.8000 0.9400 0.7200 0.4783 0.3400 0.2600 0.3611</light_natural_amb_up_col_r>
       <light_natural_amb_up_col_g> 0.6084 0.3389 0.4500 0.6200 0.9200 0.8300 0.8400 0.7200 0.6200 0.6812 0.3800 0.3800 0.6084</light_natural_amb_up_col_g>
       <light_natural_amb_up_col_b> 0.9600 1.0000 0.4600 0.6800 1.0000 0.9500 0.9200 0.5200 0.7800 0.9019 0.4600 0.8400 0.9600</light_natural_amb_up_col_b>
-      <light_natural_amb_up_intensity> 0.0100 0.0400 0.0850 0.5500 1.1500 1.3500 1.3500 1.1000 0.7000 0.1800 0.0800 0.0800 0.0200</light_natural_amb_up_intensity>
+      <light_natural_amb_up_intensity> 0.0100 0.0400 0.0850 0.5500 1.1500 1.3500 1.3500 1.1000 0.7000 0.1800 0.0600 0.0800 0.0200</light_natural_amb_up_intensity>
       <light_natural_amb_up_intensity_mult> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</light_natural_amb_up_intensity_mult>
       <light_natural_push> 0.0530 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0530</light_natural_push>
       <light_ambient_bake_ramp> 0.3997 0.5000 0.8477 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.6978 0.7979 0.5000 0.3997</light_ambient_bake_ramp>
@@ -431,22 +431,22 @@
       <light_dir_col_r> 0.2289 0.5313 0.8800 0.9600 1.0000 1.0000 1.0000 1.0000 0.9800 0.9600 0.8200 0.3000 0.2289</light_dir_col_r>
       <light_dir_col_g> 0.4451 0.7349 0.8800 0.9000 1.0000 1.0000 1.0000 0.7400 0.6800 0.5000 0.8200 0.4200 0.4451</light_dir_col_g>
       <light_dir_col_b> 1.0000 1.0020 0.8800 0.8500 1.0000 1.0000 1.0000 0.6400 0.4600 0.3600 0.8200 0.9000 1.0000</light_dir_col_b>
-      <light_dir_mult> 0.0200 0.0000 3.8000 10.0000 23.0000 29.0000 25.0000 17.0000 13.0000 7.0000 2.6000 0.0100 0.0200</light_dir_mult>
+      <light_dir_mult> 0.0200 0.0000 3.8000 10.0000 23.0000 29.0000 25.0000 17.0000 13.0000 7.0000 2.2500 0.0100 0.0200</light_dir_mult>
       <light_directional_amb_col_r> 0.0260 0.3611 0.8800 0.7000 0.8800 0.8200 0.8400 1.0000 0.9800 0.9800 0.8200 0.4200 0.0260</light_directional_amb_col_r>
       <light_directional_amb_col_g> 0.2610 0.5059 0.8800 0.7400 0.9200 0.8800 0.8700 0.7400 0.6000 0.5500 0.8200 0.4200 0.2610</light_directional_amb_col_g>
       <light_directional_amb_col_b> 1.0000 0.9600 0.8800 0.8000 0.9800 0.9600 0.9300 0.6000 0.3400 0.4000 0.8200 0.8400 1.0000</light_directional_amb_col_b>
-      <light_directional_amb_intensity> 0.0100 0.0400 0.2500 0.5500 1.0500 1.1500 1.1500 0.8500 0.4200 0.2400 0.1250 0.0700 0.0120</light_directional_amb_intensity>
+      <light_directional_amb_intensity> 0.0100 0.0400 0.2500 0.5500 1.0500 1.1500 1.1500 0.8500 0.4200 0.2400 0.0900 0.0700 0.0120</light_directional_amb_intensity>
       <light_directional_amb_intensity_mult> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</light_directional_amb_intensity_mult>
       <light_directional_amb_bounce_enabled> 0.3677 0.0000 0.5000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.5000 0.0000 0.0000 0.3677</light_directional_amb_bounce_enabled>
       <light_amb_down_wrap> 0.3997 0.3997 0.2000 0.5977 0.3997 0.3997 0.3997 0.3997 0.2000 1.0000 0.2000 0.5977 0.3997</light_amb_down_wrap>
       <light_natural_amb_down_col_r> 0.0139 0.1493 0.3400 0.5200 0.5103 0.5508 0.5811 0.6200 0.2935 0.2311 0.4200 0.1400 0.0139</light_natural_amb_down_col_r>
       <light_natural_amb_down_col_g> 0.2610 0.2996 0.3400 0.5600 0.5977 0.7554 0.7686 0.7000 0.4192 0.3372 0.4600 0.2200 0.2610</light_natural_amb_down_col_g>
       <light_natural_amb_down_col_b> 1.0000 1.0000 0.3500 0.6200 0.9810 1.0000 0.9771 0.9000 0.5801 0.6309 0.5200 0.6000 1.0000</light_natural_amb_down_col_b>
-      <light_natural_amb_down_intensity> 0.0100 0.0500 0.4300 1.3000 1.8000 2.0500 2.0500 1.6000 1.4500 0.8500 0.1900 0.1100 0.0150</light_natural_amb_down_intensity>
+      <light_natural_amb_down_intensity> 0.0100 0.0500 0.4300 1.3000 1.8000 2.0500 2.0500 1.6000 1.4500 0.8500 0.1400 0.1100 0.0150</light_natural_amb_down_intensity>
       <light_natural_amb_up_col_r> 0.3611 0.0564 0.4400 0.5600 0.8400 0.7200 0.8000 0.9400 0.7200 0.4783 0.3400 0.2600 0.3611</light_natural_amb_up_col_r>
       <light_natural_amb_up_col_g> 0.6084 0.3389 0.4500 0.6200 0.9200 0.8300 0.8400 0.7200 0.6200 0.6812 0.3800 0.3800 0.6084</light_natural_amb_up_col_g>
       <light_natural_amb_up_col_b> 0.9600 1.0000 0.4600 0.6800 1.0000 0.9500 0.9200 0.5200 0.7800 0.9019 0.4600 0.8400 0.9600</light_natural_amb_up_col_b>
-      <light_natural_amb_up_intensity> 0.0100 0.0400 0.0850 0.5500 1.1500 1.3500 1.3500 1.1000 0.7000 0.1800 0.0800 0.0800 0.0200</light_natural_amb_up_intensity>
+      <light_natural_amb_up_intensity> 0.0100 0.0400 0.0850 0.5500 1.1500 1.3500 1.3500 1.1000 0.7000 0.1800 0.0600 0.0800 0.0200</light_natural_amb_up_intensity>
       <light_natural_amb_up_intensity_mult> 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000</light_natural_amb_up_intensity_mult>
       <light_natural_push> 0.0530 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0530</light_natural_push>
       <light_ambient_bake_ramp> 0.3997 0.5000 0.8477 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 0.6978 0.7979 0.5000 0.3997</light_ambient_bake_ramp>
