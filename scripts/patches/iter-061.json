@@ -1,0 +1,229 @@
+{
+  "id": "iter-061",
+  "description": "Reduce cloud density/coverage proportionally across regular and overcast/rain weathers, revert negative cloud shadow glitch in NEUTRAL 07:00 from iter-060, and align NEUTRAL 07:00 ground lighting to EXTRASUNNY (GLOBAL + URBAN).",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_overcast.xml",
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.72
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_overcast.xml",
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_cloud_density_bias",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.75
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_overcast.xml",
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "scale",
+      "max": 0.95,
+      "samples": {
+        "all": 1.12
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "scale",
+      "max": 0.95,
+      "samples": {
+        "all": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "scale",
+      "max": 0.95,
+      "samples": {
+        "all": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_cloud_density_mult",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "all": 0.88
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_cloud_gen_threshold",
+      "region": "BOTH",
+      "op": "scale",
+      "max": 0.95,
+      "samples": {
+        "all": 1.05
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_shadow_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 2.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 15.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.8145
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.5879
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.981
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.8174
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.4917
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.2
+      }
+    }
+  ]
+}

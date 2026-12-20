@@ -1,0 +1,42 @@
+{
+  "id": "iter-062",
+  "description": "Polish CLEAR 07:00 (sample 3, GLOBAL + URBAN) as crisp cool-neutral morning gold standard: gently lift shaded ambient detail, boost vehicle/surface reflection HDR, and add subtle morning sunbeam fograys.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "3": 1.24
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "scale",
+      "samples": {
+        "3": 1.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.35
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "fogray_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.11
+      }
+    }
+  ]
+}

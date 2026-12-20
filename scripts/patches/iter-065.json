@@ -1,0 +1,279 @@
+{
+  "id": "iter-065",
+  "description": "Smooth out dark 06:00 -> 07:00 dawn transition in CLOUDS, NEUTRAL, OVERCAST, and FOGGY (sample 2, GLOBAL + URBAN) by aligning 06:00 ground ambient, directional light, and exposure closer to CLEAR/EXTRASUNNY.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_dir_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 3.5 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_dir_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 3.5 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_dir_mult",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 3.5 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_dir_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.85 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_dir_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.85 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_dir_mult",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.85 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.4 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.4 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 0.2547 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.4 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.4 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.46 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.46 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.46 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.46 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 0.1 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 0.1 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 0.1 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "GLOBAL",
+      "op": "set",
+      "samples": { "2": 0.1 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": { "2": 0.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.225 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.35 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.56 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.225 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.35 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.56 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.225 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.35 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.56 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.225 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.35 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.56 }
+    },
+    {
+      "file": "common/data/timecycle/w_clouds.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.185 }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.185 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.185 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "2": 0.185 }
+    }
+  ]
+}

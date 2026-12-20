@@ -1,0 +1,84 @@
+{
+  "id": "iter-064",
+  "description": "Combine EXTRASUNNY morning ground/asphalt contrast and sun punch with CLEAR crisp cool-neutral sun color across all 8 daily weathers at 07:00 (sample 3, GLOBAL + URBAN).",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 110.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_azimuth_east_col_inten",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 2.35 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "fog_shadow_amount",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 0.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 1.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 0.85 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "3": 0.64 }
+    }
+  ]
+}

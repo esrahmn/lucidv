@@ -1,0 +1,42 @@
+{
+  "id": "iter-059",
+  "description": "Clean up dark/muddy morning clouds in NEUTRAL 07:00 (sample 3) by aligning cloud shadow, HDR, overall strength, and fadeout closer to EXTRASUNNY while keeping NEUTRAL sky colors intact.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_shadow_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.22
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 2.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_overall_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.78
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_fadeout",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.0
+      }
+    }
+  ]
+}

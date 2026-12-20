@@ -1,0 +1,69 @@
+{
+  "id": "iter-060",
+  "description": "Brighten NEUTRAL 07:00 (sample 3) clouds in both GLOBAL and URBAN by restoring cloud HDR luminance, setting negative cloud shadow strength like NEUTRAL 12:00, brightening small cloud color, and disabling small cloud detail and cloud shadow opacity.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 7.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_cloud_shadow_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": -0.18
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_small_cloud_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.8
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_small_cloud_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.82
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_small_cloud_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.86
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "sky_small_cloud_detail_strength",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_neutral.xml",
+      "tag": "cloud_shadow_opacity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.0
+      }
+    }
+  ]
+}
