@@ -188,6 +188,16 @@
       "path": "data/pedhealth.meta",
       "archive": "common.rpf",
       "kind": "pedhealth_meta"
+    },
+    {
+      "path": "common/data/action/results.meta",
+      "archive": "update/update.rpf",
+      "kind": "action_results_meta"
+    },
+    {
+      "path": "common/data/action/definitions.meta",
+      "archive": "update/update.rpf",
+      "kind": "action_definitions_meta"
     }
   ]
 }

@@ -804,6 +804,128 @@ def apply_pedhealth_edit(lines: list[str], edit: dict[str, Any]) -> None:
         raise LucidVError(f"pedhealth.meta: tag <{tag}> not found in profile {profile!r}")
 
 
+def apply_action_results_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit ``<NmReactionSet>`` inside named ``<Item type="CActionResult">`` blocks in ``results.meta``."""
+    actions = edit.get("actions")
+    nm_set = edit.get("nm_reaction_set")
+    if not isinstance(actions, list) or not actions or not isinstance(nm_set, str):
+        raise LucidVError(
+            f"action_results_meta edit requires non-empty 'actions' list and 'nm_reaction_set' str: {edit}"
+        )
+    wanted = set(actions)
+    if len(wanted) != len(actions):
+        raise LucidVError(f"action_results_meta edit has duplicate action names: {edit}")
+
+    matched: set[str] = set()
+    in_item = False
+    cur_name: str | None = None
+    nm_idx: int | None = None
+    name_re = re.compile(r"^\s*<Name>([^<]+)</Name>\s*$")
+    nm_re = re.compile(r"^(\s*)<NmReactionSet(?:\s*/>|>[^<]*</NmReactionSet>)(\s*)$")
+
+    for i, line in enumerate(lines):
+        body, ending = split_ending(line)
+        stripped = body.strip()
+        if stripped == '<Item type="CActionResult">':
+            in_item = True
+            cur_name = None
+            nm_idx = None
+        elif in_item and stripped == "</Item>":
+            if cur_name in wanted:
+                if nm_idx is None:
+                    raise LucidVError(f"results.meta: <NmReactionSet> missing in {cur_name!r}")
+                nm_body, nm_ending = split_ending(lines[nm_idx])
+                m = nm_re.match(nm_body)
+                if not m:
+                    raise LucidVError(f"results.meta: unexpected <NmReactionSet> line in {cur_name!r}")
+                tag_txt = f"<NmReactionSet>{nm_set}</NmReactionSet>" if nm_set else "<NmReactionSet />"
+                lines[nm_idx] = f"{m.group(1)}{tag_txt}{m.group(2)}{nm_ending}"
+                matched.add(cur_name)
+            in_item = False
+            cur_name = None
+            nm_idx = None
+        elif in_item:
+            m_name = name_re.match(body)
+            if m_name and cur_name is None:
+                cur_name = m_name.group(1).strip()
+            elif nm_re.match(body):
+                nm_idx = i
+
+    missing = sorted(wanted - matched)
+    if missing:
+        raise LucidVError(f"results.meta: CActionResult names not found: {missing}")
+
+
+def apply_action_definitions_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit ``<Priority>`` and/or top-level ``<aCondSpecials>`` of a named ``CActionDefinition`` in ``definitions.meta``."""
+    defn = edit.get("definition")
+    if not isinstance(defn, str) or not defn:
+        raise LucidVError(f"action_definitions_meta edit requires 'definition': {edit}")
+
+    name_marker = f"<Name>{defn}</Name>"
+    name_idx = None
+    for i, line in enumerate(lines):
+        if split_ending(line)[0].strip() == name_marker:
+            if name_idx is not None:
+                raise LucidVError(f"definitions.meta: duplicate definition {defn!r}")
+            name_idx = i
+    if name_idx is None:
+        raise LucidVError(f"definitions.meta: definition not found: {defn!r}")
+
+    start_idx = name_idx
+    while start_idx >= 0 and split_ending(lines[start_idx])[0].strip() != '<Item type="CActionDefinition">':
+        start_idx -= 1
+    if start_idx < 0:
+        raise LucidVError(f"definitions.meta: enclosing CActionDefinition not found for {defn!r}")
+
+    open_body, _ = split_ending(lines[start_idx])
+    indent = open_body[: len(open_body) - len(open_body.lstrip())]
+    close_marker = indent + "</Item>"
+    end_idx = None
+    for j in range(name_idx + 1, len(lines)):
+        if split_ending(lines[j])[0] == close_marker:
+            end_idx = j
+            break
+    if end_idx is None:
+        raise LucidVError(f"definitions.meta: closing </Item> not found for {defn!r}")
+
+    if "priority" in edit:
+        prio_str = str(int(edit["priority"]))
+        pat = re.compile(r'^(\s*<Priority\s+value=")([^"]*)("\s*/>)(\s*)$')
+        found_p = False
+        for k in range(start_idx + 1, end_idx):
+            body, ending = split_ending(lines[k])
+            m = pat.match(body)
+            if m:
+                lines[k] = f"{m.group(1)}{prio_str}{m.group(3)}{m.group(4)}{ending}"
+                found_p = True
+                break
+        if not found_p:
+            raise LucidVError(f"definitions.meta: <Priority> not found in {defn!r}")
+
+    if edit.get("clear_cond_specials"):
+        child_indent = indent + "  "
+        cond_open = child_indent + "<aCondSpecials>"
+        cond_close = child_indent + "</aCondSpecials>"
+        cond_empty = child_indent + "<aCondSpecials />"
+        c_start = None
+        c_end = None
+        for k in range(start_idx + 1, end_idx):
+            body, ending = split_ending(lines[k])
+            if body.rstrip() == cond_empty:
+                c_start = c_end = k
+                break
+            if body.rstrip() == cond_open:
+                c_start = k
+            elif c_start is not None and body.rstrip() == cond_close:
+                c_end = k
+                break
+        if c_start is None or c_end is None:
+            raise LucidVError(f"definitions.meta: top-level <aCondSpecials> not found in {defn!r}")
+        _, ending = split_ending(lines[c_start])
+        lines[c_start : c_end + 1] = [f"{cond_empty}{ending}"]
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -854,6 +976,7 @@ _NM_PARAM_TYPES = {
     "int": "CNmParameterInt",
     "bool": "CNmParameterBool",
     "string": "CNmParameterString",
+    "vec3": "CNmParameterVector",
 }
 
 
@@ -900,7 +1023,9 @@ def _build_nm_hash_map() -> dict[str, str]:
         "CTaskNMExplosion", "CTaskNMFlinch", "CTaskNMHighFall", "CTaskNMInjuredOnGround",
         "CTaskNMJumpRollFromRoadVehicle", "CTaskNMOnFire", "CTaskNMPrototype", "CTaskNMRiverRapids",
         "CTaskNMShot", "CTaskNMSimple", "CTaskNMThroughWindscreen", "CTaskRageRagdoll",
-        "AutomaticMG", "reset", "default", "start", "stop", "mask",
+        "AutomaticMG", "BAT_FRONT", "BAT_SMASH", "HAMMER_FACE", "HAMMER_TOWN",
+        "KICK_STANDING", "Knife", "PRONE_BOOSTER_SHOT", "PUNCH_STANDING",
+        "reset", "default", "start", "stop", "mask",
     ):
         add(extra)
     alpha = "abcdefghijklmnopqrstuvwxyz"
@@ -949,18 +1074,25 @@ def _apply_nm_message_edit(tunable_el: ET.Element, edit: dict[str, Any]) -> None
             f"physicstasks_xml nm_message requires block, message, params dict: {edit}"
         )
     segs = block_path.split("/")
-    if len(segs) == 2 and segs[0] == "WeaponSets":
-        ws_key = segs[1]
-        sets_el = tunable_el.find("WeaponSets/sets")
+    if len(segs) == 2 and segs[0] in ("WeaponSets", "ActionSets"):
+        set_group, ws_key = segs[0], segs[1]
+        sets_el = tunable_el.find(f"{set_group}/sets")
         block_el = None
         if sets_el is not None:
             for item in sets_el.findall("Item"):
                 if _nm_name_matches(item.attrib.get("key"), ws_key):
                     block_el = item
                     break
+        if block_el is None and set_group == "ActionSets" and sets_el is not None and edit.get("create"):
+            block_el = ET.SubElement(sets_el, "Item", {"type": "CNmTuningSet", "key": ws_key})
+            id_el = ET.SubElement(block_el, "Id")
+            id_el.text = ws_key
+            ET.SubElement(block_el, "Priority", {"value": str(edit.get("priority", 40))})
+            ET.SubElement(block_el, "Enabled", {"value": "true"})
+            ET.SubElement(block_el, "Messages")
         if block_el is None:
             raise LucidVError(
-                f"physicstasks_xml: WeaponSet '{ws_key}' not found in {tunable_el.attrib.get('type')}"
+                f"physicstasks_xml: {set_group} '{ws_key}' not found in {tunable_el.attrib.get('type')}"
             )
     else:
         block_el = tunable_el
@@ -1018,6 +1150,14 @@ def _apply_nm_message_edit(tunable_el: ET.Element, edit: dict[str, Any]) -> None
         if ptype == "CNmParameterString":
             vel.attrib.pop("value", None)
             vel.text = val_str
+        elif ptype == "CNmParameterVector":
+            if not isinstance(val, (list, tuple)) or len(val) != 3:
+                raise LucidVError(f"physicstasks_xml: vec3 param '{pname}' requires [x, y, z]: {val}")
+            vel.text = None
+            vel.attrib.clear()
+            vel.set("x", str(float(val[0])))
+            vel.set("y", str(float(val[1])))
+            vel.set("z", str(float(val[2])))
         else:
             vel.text = None
             vel.set("value", val_str)
@@ -1168,9 +1308,9 @@ def build_physicstasks_xml(base: Path, edits: list[dict[str, Any]], out: Path) -
         parent = node
         if struct_name:
             segs = struct_name.split("/")
-            if len(segs) == 2 and segs[0] == "WeaponSets":
-                ws_key = segs[1]
-                sets_el = node.find("WeaponSets/sets")
+            if len(segs) == 2 and segs[0] in ("WeaponSets", "ActionSets"):
+                set_group, ws_key = segs[0], segs[1]
+                sets_el = node.find(f"{set_group}/sets")
                 parent = None
                 if sets_el is not None:
                     for item in sets_el.findall("Item"):
@@ -1179,7 +1319,7 @@ def build_physicstasks_xml(base: Path, edits: list[dict[str, Any]], out: Path) -
                             break
                 if parent is None:
                     raise LucidVError(
-                        f"physicstasks_xml: WeaponSet '{ws_key}' not found in {tunable_name}"
+                        f"physicstasks_xml: {set_group} '{ws_key}' not found in {tunable_name}"
                     )
             else:
                 for seg in segs:
@@ -1277,6 +1417,26 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
             except ET.ParseError as exc:
                 raise LucidVError(f"pedhealth.meta: invalid XML after edits: {exc}") from exc
+            write_lines(out, lines)
+        elif target["kind"] == "action_results_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_action_results_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(f"results.meta: invalid XML after edits: {exc}") from exc
+            write_lines(out, lines)
+        elif target["kind"] == "action_definitions_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_action_definitions_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(f"definitions.meta: invalid XML after edits: {exc}") from exc
             write_lines(out, lines)
         elif target["kind"] == "loadouts_meta":
             lines = read_lines(base)

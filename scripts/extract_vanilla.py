@@ -26,6 +26,8 @@ UPDATE_PATTERNS = [
     "common/data/ai/combatbehaviour.meta",
     "common/data/ai/loadouts.meta",
     "common/data/ai/weapons.meta",
+    "common/data/action/results.meta",
+    "common/data/action/definitions.meta",
     "common/data/levels/gta5/popcycle.dat",
 ]
 

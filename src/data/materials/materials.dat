@@ -296,10 +296,10 @@ PHYS_POOLTABLE_BALL			SPECIAL				PLASTIC				DEFAULT			-						-						2.5 	0.4		87
 BUTTOCKS					NATURAL_MOTION		PED_TORSO	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		BUTTOCKS			
 THIGH_LEFT					NATURAL_MOTION		PED_LIMB	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		THIGH_LEFT				
 SHIN_LEFT					NATURAL_MOTION		PED_LIMB	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		SHIN_LEFT		
-FOOT_LEFT					NATURAL_MOTION		PED_FOOT	    	DEFAULT			-						-						2.20	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		FOOT_LEFT		
+FOOT_LEFT					NATURAL_MOTION		PED_FOOT	    	DEFAULT			-						-						1.95	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		FOOT_LEFT		
 THIGH_RIGHT					NATURAL_MOTION		PED_LIMB	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		THIGH_RIGHT		
 SHIN_RIGHT					NATURAL_MOTION		PED_LIMB	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		SHIN_RIGHT		
-FOOT_RIGHT					NATURAL_MOTION		PED_FOOT	    	DEFAULT			-						-						2.20	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		FOOT_RIGHT		
+FOOT_RIGHT					NATURAL_MOTION		PED_FOOT	    	DEFAULT			-						-						1.95	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		FOOT_RIGHT		
 SPINE0						NATURAL_MOTION		PED_TORSO	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		SPINE0			
 SPINE1						NATURAL_MOTION		PED_TORSO	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		SPINE1			
 SPINE2						NATURAL_MOTION		PED_TORSO	    	DEFAULT			-						-						0.62	 0.0	350.0	0.70  	0.00  0.00	 1.0			0.95	0.0 	1.0				0 0 0 0			0 0		SPINE2			
