@@ -1,0 +1,27 @@
+{
+  "id": "iter-071",
+  "description": "Raise first-person vehicle camera seat height by +0.02 m (net +0.03 m from vanilla, keeping -2 deg pitch and 68 FOV) and clamp overloaded popcycle.dat gang-zone ceilings to a stable sweet spot (peds<=26, scenario<=62, max_scen_peds<=10) to prevent on-screen corpse/vehicle despawning.",
+  "edits": [
+    {
+      "file": "x64/data/metadata/cameras.ymt",
+      "item_type": "camCinematicMountedCameraMetadata",
+      "where": {
+        "FirstPersonCamera": "true",
+        "BaseFov": "68"
+      },
+      "field": "RelativeAttachPosition.z",
+      "op": "add",
+      "value": "0.02",
+      "expected_count": 125
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "clamp_max",
+      "caps": {
+        "peds": 26,
+        "scenario": 62,
+        "max_scen_peds": 10
+      }
+    }
+  ]
+}

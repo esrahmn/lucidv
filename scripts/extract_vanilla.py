@@ -25,6 +25,7 @@ UPDATE_PATTERNS = [
     "x64/data/metadata/pedpersonality.ymt",
     "common/data/ai/combatbehaviour.meta",
     "common/data/ai/loadouts.meta",
+    "common/data/levels/gta5/popcycle.dat",
 ]
 
 X64A_PATTERNS = [

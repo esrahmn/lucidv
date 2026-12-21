@@ -1,0 +1,142 @@
+{
+  "id": "iter-074",
+  "description": "Reduce wide daytime bloom bleed over dark A-pillars and silhouettes across all daytime hours (07:00-18:00, GLOBAL + URBAN, night untouched) by moderating visualsettings bloom.blurblendmult.med/large while keeping .small=1.0, and tightening daytime postfx_bright_pass_thresh and postfx_intensity_bloom (with EXTRASUNNY kept slightly livelier).",
+  "edits": [
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.blurblendmult.med",
+      "value": "0.85"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "bloom.blurblendmult.large",
+      "value": "0.25"
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.15,
+        "4": 1.75,
+        "5": 1.75,
+        "6": 1.75,
+        "7": 1.45,
+        "8": 1.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.14,
+        "4": 0.095,
+        "5": 0.095,
+        "6": 0.095,
+        "7": 0.12,
+        "8": 0.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_extrasunny.xml",
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.2,
+        "4": 1.85,
+        "5": 1.85,
+        "6": 1.85,
+        "7": 1.5,
+        "8": 1.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_extrasunny.xml",
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.12,
+        "4": 0.08,
+        "5": 0.08,
+        "6": 0.08,
+        "7": 0.11,
+        "8": 0.14
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.95,
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35,
+        "7": 1.1,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.14,
+        "4": 0.1,
+        "5": 0.1,
+        "6": 0.1,
+        "7": 0.13,
+        "8": 0.15
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.95,
+        "4": 1.35,
+        "5": 1.35,
+        "6": 1.35,
+        "7": 1.1,
+        "8": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.14,
+        "4": 0.1,
+        "5": 0.1,
+        "6": 0.1,
+        "7": 0.13,
+        "8": 0.15
+      }
+    }
+  ]
+}

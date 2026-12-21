@@ -1,0 +1,41 @@
+{
+  "id": "iter-076",
+  "description": "Restore glossy sky and sun reflections on vehicles in CLEAR golden hour (18:00-20:00, samples 8-10, GLOBAL + URBAN) while keeping opened shadows and pink sunset sky from iter-075: raise sky_hdr, sky_sun_mie_intensity_mult, and 19:00 light_dir_mult, and place amb_down/amb_up at the sweet spot between iter-074 and iter-075.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 8.2, "9": 7.2, "10": 4.6 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_mie_intensity_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 0.55, "9": 0.72, "10": 0.9 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 26.0, "9": 27.0, "10": 4.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 1.65, "9": 1.32, "10": 0.52 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 0.65, "9": 0.36, "10": 0.15 }
+    }
+  ]
+}

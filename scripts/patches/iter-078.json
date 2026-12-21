@@ -1,0 +1,86 @@
+{
+  "id": "iter-078",
+  "description": "Apply NEUTRAL's smooth cinematic golden-hour sun aura (sky_sun_miephase, sky_sun_miescatter, sky_sun_hdr, sky_sun_scatter_inten) across all 10 daily weathers (17:00-20:00, samples 7-10, GLOBAL + URBAN) while preserving each weather's distinct natural sun disk and sun color.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_miephase",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.9, "8": 0.88, "9": 0.83, "10": 0.82 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_miescatter",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 1.6, "8": 2.2, "9": 3.8, "10": 2.8 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 65.0, "8": 58.0, "9": 42.0, "10": 55.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_sun_scatter_inten",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 18.0, "8": 26.0, "9": 34.0, "10": 14.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_sun_miephase",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 0.86, "9": 0.83 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_sun_miescatter",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 2.2, "9": 3.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_sun_miephase",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 0.86, "9": 0.83 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_sun_miescatter",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "8": 2.2, "9": 3.0 }
+    }
+  ]
+}

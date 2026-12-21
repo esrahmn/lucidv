@@ -1,0 +1,35 @@
+{
+  "id": "iter-073",
+  "description": "Gently trim daytime bloom bleed over dark vehicle A-pillars while preserving soft sunlight glow: narrow postfx_bright_pass_thresh_width (0.90 in EXTRASUNNY, 0.78 in other 9 daily weathers at 10:00/12:00/16:00, GLOBAL + URBAN) and cap misc.BloomIntensityClamp from 10 to 6.5.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_extrasunny.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_bright_pass_thresh_width",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.78, "5": 0.78, "6": 0.78 }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh_width",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.9, "5": 0.9, "6": 0.9 }
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.BloomIntensityClamp.HD",
+      "value": "6.5"
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.BloomIntensityClamp.SD",
+      "value": "6.50"
+    }
+  ]
+}

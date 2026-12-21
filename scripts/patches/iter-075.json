@@ -1,0 +1,237 @@
+{
+  "id": "iter-075",
+  "description": "Prototype pink golden-hour blueprint on CLEAR (17:00-20:00, samples 7-10, GLOBAL + URBAN): combine CLEAR's clean ground balance with EXTRASUNNY's rich pink-dusk sky gradient, tame 17:00-19:00 sky whiteout glare via sky_sun_mie_intensity_mult/sky_hdr, and lift crushed 19:00-20:00 shadows with soft twilight blue-violet ambient fill.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.08, "8": 0.14, "9": 0.14, "10": 0.08 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.18, "8": 0.11, "9": 0.09, "10": 0.11 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.56, "8": 0.36, "9": 0.32, "10": 0.36 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.22, "8": 0.38, "9": 0.36, "10": 0.26 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.36, "8": 0.30, "9": 0.22, "10": 0.22 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_zenith_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.64, "8": 0.56, "9": 0.48, "10": 0.48 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.48, "8": 0.58, "9": 0.50, "10": 0.24 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.52, "8": 0.38, "9": 0.30, "10": 0.18 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_east_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.72, "8": 0.66, "9": 0.58, "10": 0.36 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.98, "8": 0.98, "9": 0.96, "10": 0.82 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.64, "8": 0.48, "9": 0.38, "10": 0.36 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.48, "8": 0.46, "9": 0.48, "10": 0.38 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_west_col_inten",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 1.0, "8": 1.25, "9": 1.15, "10": 1.45 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.68, "8": 0.74, "9": 0.68, "10": 0.62 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.56, "8": 0.44, "9": 0.36, "10": 0.38 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_azimuth_transition_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.64, "8": 0.60, "9": 0.60, "10": 0.44 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 7.8, "8": 7.5, "9": 6.2, "10": 3.8 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "sky_sun_mie_intensity_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.35, "8": 0.40, "9": 0.48, "10": 0.75 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.97, "8": 0.98, "9": 0.98, "10": 0.96 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.72, "8": 0.60, "9": 0.36, "10": 0.38 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.50, "8": 0.46, "9": 0.30, "10": 0.36 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 40.0, "8": 24.0, "9": 18.0, "10": 5.5 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.44, "8": 0.42, "9": 0.34, "10": 0.26 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.66, "8": 0.54, "9": 0.42, "10": 0.36 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 1.0, "8": 0.94, "9": 0.82, "10": 0.84 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 1.85, "8": 1.75, "9": 1.55, "10": 0.72 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.92, "8": 0.76, "9": 0.64, "10": 0.46 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.80, "8": 0.60, "9": 0.58, "10": 0.48 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.66, "8": 0.74, "9": 0.84, "10": 0.76 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 0.95, "8": 0.72, "9": 0.55, "10": 0.26 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "7": 1.24, "8": 1.28, "9": 1.25, "10": 1.14 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "9": 0.17 }
+    },
+    {
+      "file": "common/data/timecycle/w_clear.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "9": 0.95 }
+    }
+  ]
+}

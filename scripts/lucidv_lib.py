@@ -313,6 +313,44 @@ def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
     lines[i] = f"{m.group(1)}{m.group(2)}{new_value}{m.group(4)}{m.group(5)}{m.group(6)}{ending}"
 
 
+def apply_popcycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Clamp numeric population columns in popcycle.dat schedule rows."""
+    op = edit.get("op", "clamp_max")
+    if op != "clamp_max":
+        raise LucidVError(f"popcycle: unsupported op {op!r}")
+    col_map = {
+        "peds": 0,
+        "scenario": 1,
+        "cars": 2,
+        "parked": 3,
+        "low_parked": 4,
+        "max_scen_peds": 7,
+        "max_scen_vehs": 8,
+    }
+    caps = {col_map[k]: int(v) for k, v in edit.get("caps", {}).items() if k in col_map}
+    if not caps:
+        raise LucidVError("popcycle: edit requires non-empty 'caps'")
+    for idx, line in enumerate(lines):
+        stripped = line.lstrip()
+        if not stripped or stripped.startswith("/"):
+            continue
+        tokens = list(re.finditer(r"\S+", line))
+        if len(tokens) < 10 or not all(tokens[c].group(0).isdigit() for c in range(10)):
+            continue
+        new_line = line
+        changed = False
+        # Replace from right to left so character offsets stay valid
+        for col in sorted(caps, reverse=True):
+            tok = tokens[col]
+            val = int(tok.group(0))
+            if val > caps[col]:
+                rep = str(caps[col]).rjust(len(tok.group(0)))
+                new_line = new_line[: tok.start()] + rep + new_line[tok.end() :]
+                changed = True
+        if changed:
+            lines[idx] = new_line
+
+
 def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
     key = edit.get("key")
     if not key:
@@ -819,6 +857,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                     apply_tcmods_edit(lines, edit)
                 elif target["kind"] == "visualsettings":
                     apply_visualsettings_edit(lines, edit)
+                elif target["kind"] == "popcycle":
+                    apply_popcycle_edit(lines, edit)
                 else:
                     raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)

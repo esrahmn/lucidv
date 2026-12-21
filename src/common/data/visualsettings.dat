@@ -916,8 +916,8 @@ misc.coronas.m_scaleRampUp						1.5
 misc.coronas.m_scaleRampUpAngle					20.0
 misc.coronas.flareScreenCenterOffsetVerticalSizeMult 0.95
 misc.coronas.screenEdgeMinDistForFade	0.95
-misc.BloomIntensityClamp.HD	10
-misc.BloomIntensityClamp.SD	10.00
+misc.BloomIntensityClamp.HD	6.5
+misc.BloomIntensityClamp.SD	6.50
 misc.CrossPMultiplier.RimLight	1.00
 misc.CrossPMultiplier.GlobalEnvironmentReflection	1.60
 misc.CrossPMultiplier.Gamma	1.40
@@ -1101,8 +1101,8 @@ bloom.threshold.expsoure.diff.min	0.0
 bloom.threshold.expsoure.diff.max	0.07
 bloom.threshold.power			1.45
 
-bloom.blurblendmult.large		0.5
-bloom.blurblendmult.med			2.0
+bloom.blurblendmult.large		0.25
+bloom.blurblendmult.med			0.85
 bloom.blurblendmult.small		1
 
 

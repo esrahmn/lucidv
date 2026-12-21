@@ -136,6 +136,12 @@
       "archive": "x64a.rpf",
       "kind": "scenario_ymt",
       "base": "overlay"
+    },
+    {
+      "path": "common/data/levels/gta5/popcycle.dat",
+      "archive": "update/update.rpf",
+      "kind": "popcycle",
+      "base": "overlay"
     }
   ]
 }
