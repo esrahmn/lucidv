@@ -1,21 +1,15 @@
 # LucidV
 
-LucidV is a GTA V Legacy overhaul mod for build `1.0.3788.0`, focused on visual changes, AI behavior, and world immersion.
+LucidV is a lightweight visual, AI, camera, and world overhaul mod for **GTA V Legacy** (build `1.0.3788.0`). All changes are built deterministically from pure game data patches (`timecycle`, `visualsettings.dat`, metadata, and population files) with no ReShade, ENB, custom shaders, or extra GPU overhead.
 
-The visual direction balances natural-looking visuals with cinematic elements. Current work also includes changes to civilian and gang behavior. Broader gameplay changes are planned, but are not part of the current implementation.
+## What's included
 
-## Current work
+- **24-hour lighting & weather overhaul:** unified color, sky, and exposure balance across all 10 daily weathers (`w_*.xml`, `timecycle_mods_*.xml`, `visualsettings.dat`) — crisp cool-neutral mornings, clean cool-white midday with controlled bloom bleed, pink golden hour with glossy vehicle reflections and smooth sun aura, and deep navy-blue nights with brighter street and vehicle lamp coronas.
+- **AI & NPC behavior:** rebalanced civilian and gang bravery (`pedpersonality.ymt`), combat behavior (`combatbehaviour.meta`), weapon loadouts (`loadouts.meta`), and widened human perception ranges (`pedperception.meta`).
+- **World activity & population:** 24-hour Davis Ballas scenario points (`davis.ymt`) and balanced gang-zone population caps (`popcycle.dat`) to reduce on-screen ped/vehicle despawning.
+- **First-person vehicle camera:** raised eye height (`+0.03 m`) and `-3°` pitch across 125 standard vehicles (`cameras.ymt`) for cleaner road visibility.
 
-- **Visuals:** timecycle weather files (`w_*.xml`), timecycle modifiers (`timecycle_mods_*.xml`), `visualsettings.dat`, a trimmed EXTRASUNNY midday bloom in `w_extrasunny.xml` (`iter-045`), a full NEUTRAL 24-hour color/lighting rebuild in `w_neutral.xml` (`iter-047`–`iter-060`), proportional cloud reduction across daily weathers plus a crisp cool-neutral 07:00 morning standard and smoothed 06:00 dawn transitions (`iter-061`–`iter-065`), deep navy-blue night skies with balanced ambient fill and brighter city/vehicle lamp coronas (`iter-066`), a selective-bloom cool-white daytime standard across all 10 daily weathers (`iter-067`–`iter-070`), reduced wide-radius daytime bloom bleed over dark interiors via `visualsettings.dat` and 07:00–18:00 timecycle tuning (`iter-073`–`iter-074`), and a unified pink golden-hour standard (17:00–20:00) with glossy vehicle reflections, a 3-tier 17:00 sky gradient, storm whiteout fixes, and smooth atmospheric sun aura across all 10 daily weathers (`iter-075`–`iter-078`).
-- **AI and NPC behavior:** civilian and gang bravery in `pedpersonality.ymt` (`iter-037`, `iter-044`), combat behavior in `combatbehaviour.meta` (`iter-038`, `iter-041`–`iter-043`), weapon loadouts in `loadouts.meta` (`iter-039`), and human perception ranges in `pedperception.meta` (`iter-046`). `iter-043` makes gangs scan for and react to dead peds; `iter-046` widens the default human vision arc and ranges.
-- **World activity:** 24-hour Davis Ballas scenario points in `davis.ymt` (`iter-040`) and clamped overloaded gang-zone population ceilings in `popcycle.dat` to prevent on-screen corpse/vehicle despawning (`iter-071`).
-- **Camera:** raised and pitched first-person vehicle camera metadata in `cameras.ymt` (`+0.03 m` Z, `-3°` pitch from vanilla across 125 standard vehicles; `iter-071`–`iter-072`).
-
-The active patch series is currently through `iter-078`. This describes the changes present in the repository; it does not imply that every planned overhaul feature is implemented.
-
-## Planned direction
-
-Future work may cover broader gameplay changes and more varied world and NPC behavior. These are plans, not implemented features.
+Current patch level: **`iter-078`** (per-iteration patch definitions live in `scripts/patches/`).
 
 ## Repository layout
 
