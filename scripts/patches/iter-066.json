@@ -1,0 +1,126 @@
+{
+  "id": "iter-066",
+  "description": "Deep navy blue, readable night sky and gentle ambient fill across all 10 daily weathers (samples 0/00:00 and 12/22:00, smooth into 21:00 and 05:00), plus brighter city/street lamp spill and crisper vehicle/lamp coronas.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.62, "12": 0.72 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 1.3, "12": 1.5 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.85, "12": 0.9 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_zenith_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.012, "12": 0.012 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_zenith_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.028, "12": 0.028 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "sky_zenith_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.075, "12": 0.075 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.032, "12": 0.038 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.026, "12": 0.03 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.016, "12": 0.02 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_artificial_ext_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.28, "11": 0.24, "12": 0.28 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_artificial_ext_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "0": 0.28, "11": 0.24, "12": 0.28 }
+    },
+    {
+      "file": "common/data/visualsettings.dat",
+      "key": "misc.coronas.intensityScaleGlobal",
+      "value": "0.58"
+    }
+  ]
+}

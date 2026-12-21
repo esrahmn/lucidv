@@ -877,7 +877,7 @@ misc.3dMarkers.frontLightExponent	32
 
 # coronas
 misc.coronas.sizeScaleGlobal					0.55
-misc.coronas.intensityScaleGlobal				0.42
+misc.coronas.intensityScaleGlobal				0.58
 misc.coronas.intensityScaleWater				0.5
 misc.coronas.sizeScaleWater						0.5
 misc.coronas.sizeScaleParaboloid				1.0

@@ -1,0 +1,127 @@
+{
+  "id": "iter-069",
+  "description": "Roll out EXTRASUNNY iter-068 daytime selective bloom, exposure, and sunlight balance across all 8 daily non-storm weathers (10:00, 12:00, 16:00, GLOBAL + URBAN), and tame sky_cloud_hdr/bloom clipping in FOGGY, OVERCAST, RAIN, and THUNDER.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 1.65, "5": 1.65, "6": 1.65 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.095, "5": 0.095, "6": 0.095 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.19, "5": 0.16, "6": 0.16 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "5": 42.0, "6": 42.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": [
+        "common/data/timecycle/w_rain.xml",
+        "common/data/timecycle/w_thunder.xml",
+        "common/data/timecycle/w_*halloween.xml",
+        "common/data/timecycle/w_xmas.xml"
+      ],
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "5": 2.8 }
+    },
+    {
+      "file": "common/data/timecycle/w_foggy.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 8.0, "5": 10.0, "6": 9.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_overcast.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 10.0, "5": 8.0, "6": 8.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 1.2, "5": 1.2, "6": 1.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.12, "5": 0.12, "6": 0.12 }
+    },
+    {
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 5.0, "5": 8.0, "6": 6.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 1.2, "5": 1.2, "6": 1.2 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 0.12, "5": 0.12, "6": 0.12 }
+    },
+    {
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "4": 7.0, "5": 10.0, "6": 6.0 }
+    }
+  ]
+}

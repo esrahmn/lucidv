@@ -1,0 +1,20 @@
+{
+  "id": "iter-068",
+  "description": "Reduce direct sunlight blowout on sunlit concrete and white vehicles in EXTRASUNNY 12:00 and 16:00 (samples 5 and 6, GLOBAL + URBAN) while keeping selective bloom and crisp cool-white daylight.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "5": 42.0, "6": 42.0 }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": { "5": 2.8 }
+    }
+  ]
+}
