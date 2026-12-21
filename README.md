@@ -9,8 +9,6 @@ LucidV is a lightweight visual, AI, camera, and world overhaul mod for **GTA V L
 - **World activity & population:** 24-hour Davis Ballas scenario points (`davis.ymt`) and balanced gang-zone population caps (`popcycle.dat`) to reduce on-screen ped/vehicle despawning.
 - **First-person vehicle camera:** raised eye height (`+0.03 m`) and `-3°` pitch across 125 standard vehicles (`cameras.ymt`) for cleaner road visibility.
 
-Current patch level: **`iter-078`** (per-iteration patch definitions live in `scripts/patches/`).
-
 ## Repository layout
 
 - `vanilla/` — read-only extraction of original files from the game's root archives (ignored by Git).
