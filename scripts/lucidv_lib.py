@@ -751,6 +751,59 @@ def apply_loadouts_edit(lines: list[str], edit: dict[str, Any]) -> None:
     lines[after_end + 1 : after_end + 1] = block
 
 
+def apply_pedhealth_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit one scalar tag inside a named ``<Item>`` block in ``pedhealth.meta``.
+
+    Matches ``<Name>{profile}</Name>`` inside ``<aHealthConfig>`` and updates
+    ``<{tag} value="..." />`` in place while preserving original indentation
+    and line endings.
+    """
+    profile = edit.get("profile")
+    tag = edit.get("tag")
+    if not isinstance(profile, str) or not profile:
+        raise LucidVError(f"pedhealth_meta edit requires 'profile': {edit}")
+    if not isinstance(tag, str) or not tag or "value" not in edit:
+        raise LucidVError(f"pedhealth_meta edit requires 'tag' and 'value': {edit}")
+
+    name_marker = f"<Name>{profile}</Name>"
+    name_idx = None
+    for i, line in enumerate(lines):
+        if split_ending(line)[0].strip() == name_marker:
+            if name_idx is not None:
+                raise LucidVError(f"pedhealth.meta: duplicate profile {profile!r}")
+            name_idx = i
+    if name_idx is None:
+        raise LucidVError(f"pedhealth.meta: profile not found: {profile!r}")
+
+    end_idx = None
+    for j in range(name_idx + 1, len(lines)):
+        if split_ending(lines[j])[0].strip() == "</Item>":
+            end_idx = j
+            break
+    if end_idx is None:
+        raise LucidVError(f"pedhealth.meta: missing </Item> for profile {profile!r}")
+
+    val = edit["value"]
+    if isinstance(val, bool):
+        val_str = "true" if val else "false"
+    elif isinstance(val, (int, float)):
+        val_str = f"{float(val):.6f}"
+    else:
+        val_str = str(val)
+
+    pat = re.compile(rf'^(\s*<{re.escape(tag)}\s+value=")([^"]*)("\s*/>)(\s*)$')
+    found = False
+    for k in range(name_idx + 1, end_idx):
+        body, ending = split_ending(lines[k])
+        m = pat.match(body)
+        if m:
+            lines[k] = f"{m.group(1)}{val_str}{m.group(3)}{m.group(4)}{ending}"
+            found = True
+            break
+    if not found:
+        raise LucidVError(f"pedhealth.meta: tag <{tag}> not found in profile {profile!r}")
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -775,6 +828,383 @@ def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]
         cutoff = ids.index(through)
         patches = patches[: cutoff + 1]
     return patches
+
+
+def _joaat_hex(name: str) -> str:
+    h = 0
+    for b in name.lower().encode("ascii"):
+        h = (h + b) & 0xFFFFFFFF
+        h = (h + (h << 10)) & 0xFFFFFFFF
+        h ^= h >> 6
+    h = (h + (h << 3)) & 0xFFFFFFFF
+    h ^= h >> 11
+    h = (h + (h << 15)) & 0xFFFFFFFF
+    return f"hash_{h:08X}"
+
+
+def _nm_name_matches(existing: str | None, target_name: str) -> bool:
+    if not existing:
+        return False
+    low = existing.strip().lower()
+    return low == target_name.lower() or low == _joaat_hex(target_name).lower()
+
+
+_NM_PARAM_TYPES = {
+    "float": "CNmParameterFloat",
+    "int": "CNmParameterInt",
+    "bool": "CNmParameterBool",
+    "string": "CNmParameterString",
+}
+
+
+_NM_HASH_MAP_CACHE: dict[str, str] | None = None
+
+
+def _build_nm_hash_map() -> dict[str, str]:
+    """Build JOAAT hash -> plain name dictionary from vanilla Rockstar XML files."""
+    global _NM_HASH_MAP_CACHE
+    if _NM_HASH_MAP_CACHE is not None:
+        return _NM_HASH_MAP_CACHE
+
+    hmap: dict[str, str] = {}
+
+    def add(name: str | None) -> None:
+        if name:
+            s = name.strip()
+            if s:
+                hmap[_joaat_hex(s).lower()] = s
+
+    beh_path = VANILLA / "common.rpf/data/naturalmotion/behaviours.xml"
+    if beh_path.is_file():
+        beh_tree = ET.parse(beh_path)
+        for b in beh_tree.findall(".//behaviors/Item"):
+            add(b.findtext("name"))
+            for p in b.findall("./params/Item"):
+                add(p.findtext("name"))
+                add(p.findtext("init"))
+
+    tm_path = VANILLA / "common.rpf/data/naturalmotion/taskmessages.xml"
+    if tm_path.is_file():
+        for tok in re.findall(r"[A-Za-z_][A-Za-z0-9_]*", tm_path.read_text(encoding="utf-8", errors="ignore")):
+            add(tok)
+
+    wep_path = VANILLA / "update.rpf/common/data/ai/weapons.meta"
+    if wep_path.is_file():
+        for m in re.findall(r"<NmShotTuningSet>([^<]+)</NmShotTuningSet>", wep_path.read_text(encoding="utf-8", errors="ignore")):
+            add(m)
+
+    # Standard RAGE task names, reset param, and two-letter NM body masks
+    for extra in (
+        "CGrabHelper", "CTaskNMControl", "CTaskNMBehaviour", "CTaskNMBalance", "CTaskNMBrace",
+        "CTaskNMBuoyancy", "CTaskNMDraggingToSafety", "CTaskNMDrunk", "CTaskNMElectrocute",
+        "CTaskNMExplosion", "CTaskNMFlinch", "CTaskNMHighFall", "CTaskNMInjuredOnGround",
+        "CTaskNMJumpRollFromRoadVehicle", "CTaskNMOnFire", "CTaskNMPrototype", "CTaskNMRiverRapids",
+        "CTaskNMShot", "CTaskNMSimple", "CTaskNMThroughWindscreen", "CTaskRageRagdoll",
+        "AutomaticMG", "reset", "default", "start", "stop", "mask",
+    ):
+        add(extra)
+    alpha = "abcdefghijklmnopqrstuvwxyz"
+    for a in alpha:
+        for b in alpha:
+            add(a + b)
+
+    _NM_HASH_MAP_CACHE = hmap
+    return hmap
+
+
+def _dehash_physicstasks_tree(root: ET.Element) -> None:
+    """Resolve OpenRAGE hash_XXXXXXXX tokens in Name, CNmParameterString Value, and WeaponSets keys."""
+    hmap = _build_nm_hash_map()
+    hash_re = re.compile(r"^hash_[0-9A-Fa-f]{8}$")
+
+    for el in root.iter():
+        if el.tag in ("Name", "Id") and el.text:
+            tok = el.text.strip()
+            if hash_re.match(tok):
+                resolved = hmap.get(tok.lower())
+                if resolved:
+                    el.text = resolved
+        elif el.tag == "Item" and el.attrib.get("type") == "CNmParameterString":
+            vel = el.find("Value")
+            if vel is not None and vel.text:
+                tok = vel.text.strip()
+                if hash_re.match(tok):
+                    resolved = hmap.get(tok.lower())
+                    if resolved:
+                        vel.text = resolved
+        if "key" in el.attrib:
+            tok = el.attrib["key"].strip()
+            if hash_re.match(tok):
+                resolved = hmap.get(tok.lower())
+                if resolved:
+                    el.set("key", resolved)
+
+
+def _apply_nm_message_edit(tunable_el: ET.Element, edit: dict[str, Any]) -> None:
+    block_path = edit.get("block")
+    msg_name = edit.get("message")
+    params = edit.get("params")
+    if not block_path or not msg_name or not isinstance(params, dict):
+        raise LucidVError(
+            f"physicstasks_xml nm_message requires block, message, params dict: {edit}"
+        )
+    segs = block_path.split("/")
+    if len(segs) == 2 and segs[0] == "WeaponSets":
+        ws_key = segs[1]
+        sets_el = tunable_el.find("WeaponSets/sets")
+        block_el = None
+        if sets_el is not None:
+            for item in sets_el.findall("Item"):
+                if _nm_name_matches(item.attrib.get("key"), ws_key):
+                    block_el = item
+                    break
+        if block_el is None:
+            raise LucidVError(
+                f"physicstasks_xml: WeaponSet '{ws_key}' not found in {tunable_el.attrib.get('type')}"
+            )
+    else:
+        block_el = tunable_el
+        for seg in segs:
+            block_el = block_el.find(seg)
+            if block_el is None:
+                raise LucidVError(
+                    f"physicstasks_xml: block '{block_path}' not found in {tunable_el.attrib.get('type')}"
+                )
+    messages_el = block_el.find("Messages")
+    if messages_el is None:
+        messages_el = ET.SubElement(block_el, "Messages")
+
+    msg_el = None
+    for item in messages_el.findall("Item"):
+        if _nm_name_matches(item.findtext("Name"), msg_name):
+            msg_el = item
+            break
+    if msg_el is None:
+        msg_el = ET.SubElement(messages_el, "Item", {"type": "CNmMessage"})
+        name_el = ET.SubElement(msg_el, "Name")
+        name_el.text = msg_name
+        ET.SubElement(msg_el, "Params")
+
+    params_el = msg_el.find("Params")
+    if params_el is None:
+        params_el = ET.SubElement(msg_el, "Params")
+
+    for pname, spec in params.items():
+        if not isinstance(spec, dict) or "type" not in spec or "value" not in spec:
+            raise LucidVError(
+                f"physicstasks_xml: param '{pname}' must be {{type, value}}: {spec}"
+            )
+        ptype = _NM_PARAM_TYPES.get(spec["type"])
+        if not ptype:
+            raise LucidVError(f"physicstasks_xml: unsupported param type '{spec['type']}' for {pname}")
+        val = spec["value"]
+        val_str = ("true" if val else "false") if isinstance(val, bool) else str(val)
+
+        pel = None
+        for item in params_el.findall("Item"):
+            if _nm_name_matches(item.findtext("Name"), pname):
+                pel = item
+                break
+        if pel is None:
+            pel = ET.SubElement(params_el, "Item", {"type": ptype})
+            nel = ET.SubElement(pel, "Name")
+            nel.text = pname
+            vel = ET.SubElement(pel, "Value")
+        else:
+            vel = pel.find("Value")
+            if vel is None:
+                vel = ET.SubElement(pel, "Value")
+
+        if ptype == "CNmParameterString":
+            vel.attrib.pop("value", None)
+            vel.text = val_str
+        else:
+            vel.text = None
+            vel.set("value", val_str)
+
+
+def build_nm_rig_xml(base: Path, edits: list[dict[str, Any]], out: Path) -> None:
+    """Patch joint muscle/stiffness/damping fields in common.rpf/data/naturalmotion/fred*.xml & wilma*.xml."""
+    tree = ET.parse(base)
+    root = tree.getroot()
+    joints_by_name: dict[str, ET.Element] = {}
+    for el in root:
+        if el.tag in ("threedof", "onedof") and "name" in el.attrib:
+            joints_by_name[el.attrib["name"]] = el
+
+    for edit in edits:
+        joints = edit.get("joints")
+        fields = edit.get("fields")
+        if not joints or not isinstance(fields, dict):
+            raise LucidVError(f"nm_rig_xml edit requires joints list/glob and fields dict: {edit}")
+        patterns = joints if isinstance(joints, list) else [str(joints)]
+        matched = [
+            jn for jn in joints_by_name
+            if any(fnmatch.fnmatchcase(jn, pat) for pat in patterns)
+        ]
+        if not matched:
+            raise LucidVError(f"nm_rig_xml: no joints matched {patterns} in {base.name}")
+        for jn in matched:
+            jel = joints_by_name[jn]
+            for tag, val in fields.items():
+                fel = jel.find(tag)
+                if fel is None:
+                    raise LucidVError(f"nm_rig_xml: tag '{tag}' not found in joint '{jn}' ({base.name})")
+                fel.text = str(val)
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    ET.fromstring(xml_bytes)
+    out.write_bytes(xml_bytes + b"\n")
+
+
+def apply_materials_dat_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Line-preserving edit of a numeric column (0-based token index) in materials.dat rows."""
+    materials = edit.get("materials")
+    col = edit.get("column")
+    if not materials or col is None or "value" not in edit:
+        raise LucidVError(f"materials_dat edit requires materials, column, value: {edit}")
+    wanted = set(materials) if isinstance(materials, list) else {str(materials)}
+    col_idx = int(col)
+    new_val = str(edit["value"])
+    matched: set[str] = set()
+
+    for i, line in enumerate(lines):
+        stripped = line.lstrip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        tokens = list(re.finditer(r"\S+", line))
+        if len(tokens) <= col_idx:
+            continue
+        mat_name = tokens[0].group(0)
+        if mat_name in wanted:
+            tok = tokens[col_idx]
+            lines[i] = line[:tok.start()] + new_val + line[tok.end():]
+            matched.add(mat_name)
+
+    missing = wanted - matched
+    if missing:
+        raise LucidVError(f"materials_dat: materials not found: {sorted(missing)}")
+
+
+def apply_weapons_meta_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Line-preserving edit of scalar <Tag value="..."/> fields inside CWeaponInfo blocks."""
+    weapons = edit.get("weapons")
+    tag = edit.get("tag")
+    op = edit.get("op", "set")
+    if not weapons or not tag or "value" not in edit:
+        raise LucidVError(f"weapons_meta edit requires weapons, tag, value: {edit}")
+    wanted = set(weapons) if isinstance(weapons, list) else {str(weapons)}
+    val_num = float(edit["value"])
+    item_open = re.compile(r'<Item\s+type="CWeaponInfo">')
+    name_re = re.compile(r'<Name>([^<]+)</Name>')
+    tag_re = re.compile(rf'^(\s*<{re.escape(tag)}\s+value=")([^"]+)("\s*/>)(\r?\n?)$')
+
+    in_weapon = False
+    depth = 0
+    cur_name: str | None = None
+    matched: set[str] = set()
+
+    for i, line in enumerate(lines):
+        if not in_weapon:
+            if item_open.search(line):
+                in_weapon = True
+                depth = 1
+                cur_name = None
+            continue
+
+        # Track nested <Item ...> / </Item> depth inside CWeaponInfo
+        depth += len(re.findall(r'<Item(?:\s+[^>]*)?>', line)) - len(re.findall(r'<Item(?:\s+[^>]*)?/>', line))
+        depth -= len(re.findall(r'</Item>', line))
+
+        if cur_name is None and depth == 1:
+            nm = name_re.search(line)
+            if nm:
+                cur_name = nm.group(1).strip()
+
+        if cur_name in wanted and depth == 1:
+            m = tag_re.match(line)
+            if m:
+                old_v = float(m.group(2))
+                new_v = old_v * val_num if op == "scale" else val_num
+                lines[i] = f"{m.group(1)}{new_v:.6f}{m.group(3)}{m.group(4)}"
+                matched.add(cur_name)
+
+        if depth <= 0:
+            in_weapon = False
+            cur_name = None
+
+    missing = wanted - matched
+    if missing:
+        raise LucidVError(f"weapons_meta: tag '{tag}' not updated for weapons: {sorted(missing)}")
+
+
+def build_physicstasks_xml(base: Path, edits: list[dict[str, Any]], out: Path) -> None:
+    tree = ET.parse(base)
+    root = tree.getroot()
+    _dehash_physicstasks_tree(root)
+    tunables_by_type: dict[str, ET.Element] = {}
+    for item in root.findall("./Tunables/Item"):
+        t = item.attrib.get("type")
+        if t:
+            tunables_by_type[t] = item
+
+    for edit in edits:
+        tunable_name = edit.get("tunable")
+        if not tunable_name:
+            raise LucidVError(f"physicstasks_xml edit requires tunable: {edit}")
+        node = tunables_by_type.get(tunable_name)
+        if node is None:
+            raise LucidVError(f"physicstasks_xml: tunable not found: {tunable_name}")
+
+        if edit.get("op") == "nm_message":
+            _apply_nm_message_edit(node, edit)
+            continue
+
+        field_name = edit.get("field")
+        if not field_name or "value" not in edit:
+            raise LucidVError(f"physicstasks_xml edit requires field and value: {edit}")
+        struct_name = edit.get("struct")
+        parent = node
+        if struct_name:
+            segs = struct_name.split("/")
+            if len(segs) == 2 and segs[0] == "WeaponSets":
+                ws_key = segs[1]
+                sets_el = node.find("WeaponSets/sets")
+                parent = None
+                if sets_el is not None:
+                    for item in sets_el.findall("Item"):
+                        if _nm_name_matches(item.attrib.get("key"), ws_key):
+                            parent = item
+                            break
+                if parent is None:
+                    raise LucidVError(
+                        f"physicstasks_xml: WeaponSet '{ws_key}' not found in {tunable_name}"
+                    )
+            else:
+                for seg in segs:
+                    parent = parent.find(seg)
+                    if parent is None:
+                        raise LucidVError(
+                            f"physicstasks_xml: struct '{struct_name}' not found in {tunable_name}"
+                        )
+        field_el = parent.find(field_name)
+        if field_el is None or "value" not in field_el.attrib:
+            raise LucidVError(
+                f"physicstasks_xml: value field '{field_name}' not found in {tunable_name}"
+                + (f".{struct_name}" if struct_name else "")
+            )
+        val = edit["value"]
+        if isinstance(val, bool):
+            val_str = "true" if val else "false"
+        else:
+            val_str = str(val)
+        field_el.set("value", val_str)
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    xml_bytes = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+    ET.fromstring(xml_bytes)
+    out.write_bytes(xml_bytes + b"\n")
 
 
 def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, dict[str, Any]]:
@@ -838,6 +1268,16 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
             for edit in edits:
                 apply_pedperception_edit(lines, edit)
             write_lines(out, lines)
+        elif target["kind"] == "pedhealth_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_pedhealth_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(f"pedhealth.meta: invalid XML after edits: {exc}") from exc
+            write_lines(out, lines)
         elif target["kind"] == "loadouts_meta":
             lines = read_lines(base)
             for edit in edits:
@@ -847,6 +1287,20 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
             except ET.ParseError as exc:
                 raise LucidVError(f"loadouts.meta: invalid XML after edits: {exc}") from exc
+            write_lines(out, lines)
+        elif target["kind"] == "physicstasks_xml":
+            build_physicstasks_xml(base, edits, out)
+        elif target["kind"] == "nm_rig_xml":
+            build_nm_rig_xml(base, edits, out)
+        elif target["kind"] == "weapons_meta":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_weapons_meta_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(f"weapons.meta: invalid XML after edits: {exc}") from exc
             write_lines(out, lines)
         else:
             lines = read_lines(base)
@@ -859,6 +1313,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                     apply_visualsettings_edit(lines, edit)
                 elif target["kind"] == "popcycle":
                     apply_popcycle_edit(lines, edit)
+                elif target["kind"] == "materials_dat":
+                    apply_materials_dat_edit(lines, edit)
                 else:
                     raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)

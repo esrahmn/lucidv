@@ -25,6 +25,7 @@ UPDATE_PATTERNS = [
     "x64/data/metadata/pedpersonality.ymt",
     "common/data/ai/combatbehaviour.meta",
     "common/data/ai/loadouts.meta",
+    "common/data/ai/weapons.meta",
     "common/data/levels/gta5/popcycle.dat",
 ]
 
@@ -40,6 +41,14 @@ COMMON_PATTERNS = [
     "data/timecycle/w_*.xml",
     "data/timecycle/timecycle_mods_*.xml",
     "data/pedperception.meta",
+    "data/pedhealth.meta",
+    "data/materials/materials.dat",
+    "data/naturalmotion/behaviours.xml",
+    "data/naturalmotion/taskmessages.xml",
+    "data/naturalmotion/fred.xml",
+    "data/naturalmotion/fred_large.xml",
+    "data/naturalmotion/wilma.xml",
+    "data/naturalmotion/wilma_large.xml",
 ]
 
 
@@ -66,6 +75,18 @@ def main() -> int:
     extract(update_rpf, UPDATE_PATTERNS, REPO / "vanilla/update.rpf")
     extract(common_rpf, COMMON_PATTERNS, REPO / "vanilla/common.rpf")
     extract(x64a_rpf, X64A_PATTERNS, REPO / "vanilla/x64a.rpf")
+
+    # Decode binary PSO physicstasks.ymt from root update.rpf to XML so patches are deterministic text edits.
+    pt_dir = REPO / "vanilla/update.rpf/x64/data/tune"
+    pt_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["openrage-cli", "extract", "--as", "xml", "-o", str(pt_dir), "update/update.rpf/x64/data/tune/physicstasks.ymt"],
+        cwd=str(gtav),
+        check=True,
+    )
+    decoded_xml = pt_dir / "physicstasks.ymt.xml"
+    if decoded_xml.exists():
+        decoded_xml.replace(pt_dir / "physicstasks.ymt")
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import lucidv_lib as lib

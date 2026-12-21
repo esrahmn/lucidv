@@ -142,6 +142,52 @@
       "archive": "update/update.rpf",
       "kind": "popcycle",
       "base": "overlay"
+    },
+    {
+      "path": "x64/data/tune/physicstasks.ymt",
+      "archive": "update/update.rpf",
+      "kind": "physicstasks_xml"
+    },
+    {
+      "path": "common/data/ai/weapons.meta",
+      "archive": "update/update.rpf",
+      "kind": "weapons_meta"
+    },
+    {
+      "path": "data/naturalmotion/fred.xml",
+      "archive": "common.rpf",
+      "kind": "nm_rig_xml"
+    },
+    {
+      "path": "data/naturalmotion/fred_large.xml",
+      "archive": "common.rpf",
+      "kind": "nm_rig_xml"
+    },
+    {
+      "path": "data/naturalmotion/wilma.xml",
+      "archive": "common.rpf",
+      "kind": "nm_rig_xml"
+    },
+    {
+      "path": "data/naturalmotion/wilma_large.xml",
+      "archive": "common.rpf",
+      "kind": "nm_rig_xml"
+    },
+    {
+      "path": "data/materials/materials.dat",
+      "archive": "common.rpf",
+      "kind": "materials_dat"
+    },
+    {
+      "path": "common/data/pedhealth.meta",
+      "archive": "update/update.rpf",
+      "kind": "pedhealth_meta",
+      "vanilla_from": "common.rpf/data/pedhealth.meta"
+    },
+    {
+      "path": "data/pedhealth.meta",
+      "archive": "common.rpf",
+      "kind": "pedhealth_meta"
     }
   ]
 }

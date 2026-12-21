@@ -1,0 +1,142 @@
+{
+  "id": "iter-079",
+  "description": "LucidV Hybrid Euphoria v1 built cleanly from vanilla x64/data/tune/physicstasks.ymt: RDR2/Max Payne 3-inspired weighted gunshot staggers, fall-to-knees collapses, wall-lean reactions, and wounded-on-ground writhing combined with GTA IV-inspired longer balance recovery steps and grounded, non-bouncy vehicle collisions.",
+  "edits": [
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMInjuredOnGround__Tunables",
+      "field": "fDoInjuredOnGroundChance",
+      "value": 0.65
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMInjuredOnGround__Tunables",
+      "field": "iMaxNumInjuredOnGroundAgents",
+      "value": 4
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBalance__Tunables",
+      "field": "MaxSteps",
+      "value": 6
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBalance__Tunables",
+      "field": "timeToCatchfallMS",
+      "value": 4500
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBalance__Tunables",
+      "field": "StayUprightAtMinVel",
+      "value": 7.5
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBalance__Tunables",
+      "field": "StayUprightAtMaxVel",
+      "value": 1.5
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "MinimumShotReactionTimeAIMS",
+      "value": 1400
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "MinimumDownedTime",
+      "value": 3500
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "ChanceOfFallToKneesOnCollapse",
+      "value": 0.55
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "ChanceOfFallToKneesAfterLastStand",
+      "value": 0.45
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "ChanceForGutShotKnockdown",
+      "value": 0.55
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "LastStandMaxTotalTime",
+      "value": 1.8
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "LastStandMaxArmouredTotalTime",
+      "value": 2.0
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "field": "RapidHitCount",
+      "value": 4
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "struct": "ShotAgainstWall",
+      "field": "HealthRatioLimit",
+      "value": 0.65
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMShot__Tunables",
+      "struct": "ShotAgainstWall",
+      "field": "ImpulseMult",
+      "value": 1.6
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBrace__Tunables",
+      "field": "VehicleCollisionElasticityMult",
+      "value": 2.5
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBrace__Tunables",
+      "field": "VehicleCollisionFrictionMult",
+      "value": 1.35
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMBrace__Tunables",
+      "field": "LowVelocityReactionThreshold",
+      "value": 3.5
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskRageRagdoll__Tunables",
+      "field": "fMuscleAngleStrengthRampDownRate",
+      "value": 120
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskRageRagdoll__Tunables",
+      "struct": "RageRagdollImpulseTuning",
+      "field": "fInitialHitImpulseMult",
+      "value": 1.65
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskRageRagdoll__Tunables",
+      "struct": "RageRagdollImpulseTuning",
+      "field": "fCounterImpulseRatio",
+      "value": 0.65
+    }
+  ]
+}

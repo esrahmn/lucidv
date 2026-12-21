@@ -1,0 +1,719 @@
+{
+  "id": "iter-086",
+  "description": "Raise ped survivability in pedhealth.meta (Weak 240, Average 280, Strong/Armour 320; MeleeCardinalFatalAttackCheck=false), rebalance vanilla weapons.meta headshot/limb damage multipliers (including WEAPON_UNARMED headshot 18->2), disable dead-ped writhing/floor-reaching in FatallyInjured/SprintingDeath/ClearedVehicle and shotConfigureArms.reachOnFloor=0, and remove freak shotShockSpin from HeadShot.",
+  "edits": [
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Weak",
+      "tag": "DefaultHealth",
+      "value": 240.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Weak",
+      "tag": "FatiguedHealthThreshold",
+      "value": 175.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Weak",
+      "tag": "HurtHealthThreshold",
+      "value": 190.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Weak",
+      "tag": "MeleeCardinalFatalAttackCheck",
+      "value": false
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Average",
+      "tag": "DefaultHealth",
+      "value": 280.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Average",
+      "tag": "FatiguedHealthThreshold",
+      "value": 200.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Average",
+      "tag": "HurtHealthThreshold",
+      "value": 220.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Strong",
+      "tag": "DefaultHealth",
+      "value": 320.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Strong",
+      "tag": "FatiguedHealthThreshold",
+      "value": 225.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Strong",
+      "tag": "HurtHealthThreshold",
+      "value": 250.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Armour",
+      "tag": "DefaultHealth",
+      "value": 320.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Armour",
+      "tag": "FatiguedHealthThreshold",
+      "value": 225.0
+    },
+    {
+      "file": "*pedhealth.meta",
+      "profile": "Armour",
+      "tag": "HurtHealthThreshold",
+      "value": 250.0
+    },
+    {
+      "file": "common/data/ai/weapons.meta",
+      "weapons": [
+        "WEAPON_UNARMED"
+      ],
+      "tag": "HeadShotDamageModifierPlayer",
+      "op": "set",
+      "value": 2.0
+    },
+    {
+      "file": "common/data/ai/weapons.meta",
+      "weapons": [
+        "WEAPON_PISTOL",
+        "WEAPON_COMBATPISTOL",
+        "WEAPON_APPISTOL",
+        "WEAPON_MICROSMG",
+        "WEAPON_SMG",
+        "WEAPON_ASSAULTSMG"
+      ],
+      "tag": "HeadShotDamageModifierPlayer",
+      "op": "set",
+      "value": 4.5
+    },
+    {
+      "file": "common/data/ai/weapons.meta",
+      "weapons": [
+        "WEAPON_ASSAULTRIFLE",
+        "WEAPON_CARBINERIFLE",
+        "WEAPON_ADVANCEDRIFLE"
+      ],
+      "tag": "HeadShotDamageModifierPlayer",
+      "op": "set",
+      "value": 4.2
+    },
+    {
+      "file": "common/data/ai/weapons.meta",
+      "weapons": [
+        "WEAPON_PISTOL50",
+        "WEAPON_MG",
+        "WEAPON_COMBATMG"
+      ],
+      "tag": "HeadShotDamageModifierPlayer",
+      "op": "set",
+      "value": 3.2
+    },
+    {
+      "file": "common/data/ai/weapons.meta",
+      "weapons": [
+        "WEAPON_PISTOL",
+        "WEAPON_COMBATPISTOL",
+        "WEAPON_APPISTOL",
+        "WEAPON_PISTOL50",
+        "WEAPON_MICROSMG",
+        "WEAPON_SMG",
+        "WEAPON_ASSAULTSMG",
+        "WEAPON_ASSAULTRIFLE",
+        "WEAPON_CARBINERIFLE",
+        "WEAPON_ADVANCEDRIFLE",
+        "WEAPON_MG",
+        "WEAPON_COMBATMG"
+      ],
+      "tag": "HitLimbsDamageModifier",
+      "op": "set",
+      "value": 0.35
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMInjuredOnGround__Tunables",
+      "field": "fDoInjuredOnGroundChance",
+      "value": 0.12
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMInjuredOnGround__Tunables",
+      "field": "iRandomDurationMin",
+      "value": 2000
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "tunable": "CTaskNMInjuredOnGround__Tunables",
+      "field": "iRandomDurationMax",
+      "value": 4500
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "bodyWrithe",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "shot",
+      "params": {
+        "reachForWound": {
+          "type": "bool",
+          "value": false
+        },
+        "grabHoldTime": {
+          "type": "float",
+          "value": 0.0
+        },
+        "fling": {
+          "type": "bool",
+          "value": false
+        },
+        "fallingReaction": {
+          "type": "int",
+          "value": 0
+        },
+        "looseness4Fall": {
+          "type": "float",
+          "value": 0.95
+        },
+        "loosenessAmount": {
+          "type": "float",
+          "value": 0.9
+        },
+        "bodyStiffness": {
+          "type": "float",
+          "value": 5.0
+        },
+        "armStiffness": {
+          "type": "float",
+          "value": 4.0
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "shotConfigureArms",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": true
+        },
+        "reachFalling": {
+          "type": "int",
+          "value": 0
+        },
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "alwaysReachTime": {
+          "type": "float",
+          "value": 0.0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 2
+        },
+        "brace": {
+          "type": "bool",
+          "value": false
+        },
+        "fling2": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "shotShockSpin",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        },
+        "addShockSpin": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "stayUpright",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        },
+        "useForces": {
+          "type": "bool",
+          "value": false
+        },
+        "forceStrength": {
+          "type": "float",
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "staggerFall",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/SprintingDeath",
+      "message": "shot",
+      "params": {
+        "reachForWound": {
+          "type": "bool",
+          "value": false
+        },
+        "grabHoldTime": {
+          "type": "float",
+          "value": 0.0
+        },
+        "fling": {
+          "type": "bool",
+          "value": false
+        },
+        "fallingReaction": {
+          "type": "int",
+          "value": 0
+        },
+        "looseness4Fall": {
+          "type": "float",
+          "value": 0.95
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/SprintingDeath",
+      "message": "shotConfigureArms",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": true
+        },
+        "reachFalling": {
+          "type": "int",
+          "value": 0
+        },
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "alwaysReachTime": {
+          "type": "float",
+          "value": 0.0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 2
+        },
+        "fling2": {
+          "type": "bool",
+          "value": false
+        },
+        "fling2OverrideStagger": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/SprintingDeath",
+      "message": "stayUpright",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        },
+        "forceStrength": {
+          "type": "float",
+          "value": 0.0
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "ClearedVehicle",
+      "message": "bodyWrithe",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/HeadShot",
+      "message": "shotShockSpin",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        },
+        "addShockSpin": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/HeadShot",
+      "message": "shot",
+      "params": {
+        "cpainMag": {
+          "type": "float",
+          "value": 1.0
+        },
+        "cpainTwistMag": {
+          "type": "float",
+          "value": 0.35
+        },
+        "grabHoldTime": {
+          "type": "float",
+          "value": 2.2
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/HeadShot",
+      "message": "stayUpright",
+      "params": {
+        "forceStrength": {
+          "type": "float",
+          "value": 2.6
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/HeadShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        },
+        "alwaysReachTime": {
+          "type": "float",
+          "value": 2.0
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/AutomaticHeadShot",
+      "message": "shotShockSpin",
+      "params": {
+        "start": {
+          "type": "bool",
+          "value": false
+        },
+        "addShockSpin": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/AutomaticHeadShot",
+      "message": "shot",
+      "params": {
+        "cpainMag": {
+          "type": "float",
+          "value": 1.0
+        },
+        "cpainTwistMag": {
+          "type": "float",
+          "value": 0.35
+        },
+        "grabHoldTime": {
+          "type": "float",
+          "value": 2.2
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/AutomaticHeadShot",
+      "message": "stayUpright",
+      "params": {
+        "forceStrength": {
+          "type": "float",
+          "value": 2.6
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/AutomaticHeadShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        },
+        "alwaysReachTime": {
+          "type": "float",
+          "value": 2.0
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/LegShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/BackShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Sprinting",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "WeaponSets/Normal",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "WeaponSets/Automatic",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "WeaponSets/AutomaticSMG",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "WeaponSets/BurstFire",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "WeaponSets/Mini",
+      "message": "shotConfigureArms",
+      "params": {
+        "reachOnFloor": {
+          "type": "int",
+          "value": 0
+        },
+        "releaseWound": {
+          "type": "int",
+          "value": 1
+        }
+      }
+    }
+  ]
+}

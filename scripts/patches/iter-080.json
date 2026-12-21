@@ -1,0 +1,635 @@
+{
+  "id": "iter-080",
+  "description": "LucidV Hybrid Euphoria v2: activate procedural NaturalMotion CNmMessage reactions in physicstasks.ymt for localized wound-grabbing (chest/gut, leg, shoulder/arm, back), prolonged stagger-falls, melee face-bracing and spin recoil, active vehicle hood bracing/grabbing, and floor writhing.",
+  "edits": [
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "shot",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "reachForWound": { "type": "bool", "value": true },
+        "allowInjuredArm": { "type": "bool", "value": true },
+        "allowInjuredLeg": { "type": "bool", "value": true },
+        "allowInjuredLowerLegReach": { "type": "bool", "value": true },
+        "allowInjuredThighReach": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 3.5 },
+        "timeBeforeReachForWound": { "type": "float", "value": 0.08 },
+        "bodyStiffness": { "type": "float", "value": 10.5 },
+        "armStiffness": { "type": "float", "value": 10.5 },
+        "spineDamping": { "type": "float", "value": 1.1 },
+        "loosenessAmount": { "type": "float", "value": 0.75 },
+        "looseness4Stagger": { "type": "float", "value": 0.6 },
+        "looseness4Fall": { "type": "float", "value": 0.5 },
+        "exagDuration": { "type": "float", "value": 0.25 },
+        "exagMag": { "type": "float", "value": 1.25 },
+        "exagTwistMag": { "type": "float", "value": 0.65 },
+        "cpainDuration": { "type": "float", "value": 1.4 },
+        "cpainMag": { "type": "float", "value": 1.0 },
+        "cpainTwistMag": { "type": "float", "value": 0.5 },
+        "useExtendedCatchFall": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "shotConfigureArms",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "brace": { "type": "bool", "value": true },
+        "useArmsWindmill": { "type": "bool", "value": true },
+        "reachFalling": { "type": "int", "value": 1 },
+        "reachFallingWithOneHand": { "type": "int", "value": 1 },
+        "reachOnFloor": { "type": "int", "value": 1 },
+        "alwaysReachTime": { "type": "float", "value": 2.4 },
+        "releaseWound": { "type": "int", "value": 0 },
+        "reachWithOneHand": { "type": "int", "value": 0 },
+        "allowLeftPistolRFW": { "type": "bool", "value": true },
+        "allowRightPistolRFW": { "type": "bool", "value": true },
+        "rfwWithPistol": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "shotInGuts",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "shotInGuts": { "type": "bool", "value": true },
+        "sigSpineAmount": { "type": "float", "value": 1.9 },
+        "sigNeckAmount": { "type": "float", "value": 0.9 },
+        "sigHipAmount": { "type": "float", "value": 1.1 },
+        "sigKneeAmount": { "type": "float", "value": 0.12 },
+        "sigPeriod": { "type": "float", "value": 2.4 },
+        "sigKneesOnset": { "type": "float", "value": 0.35 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "shotHeadLook",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useHeadLook": { "type": "bool", "value": true },
+        "headLookAtWoundMinTimer": { "type": "float", "value": 0.3 },
+        "headLookAtWoundMaxTimer": { "type": "float", "value": 3.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Base",
+      "message": "configureBalance",
+      "params": {
+        "fallMult": { "type": "float", "value": 22.0 },
+        "maxSteps": { "type": "int", "value": 6 },
+        "maxBalanceTime": { "type": "float", "value": 4.2 },
+        "extraSteps": { "type": "int", "value": 2 },
+        "taperKneeStrength": { "type": "bool", "value": true },
+        "rampHipPitchOnFail": { "type": "bool", "value": true },
+        "legStiffness": { "type": "float", "value": 11.0 },
+        "stepClampScale": { "type": "float", "value": 1.15 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/LegShot",
+      "message": "configureShotInjuredLeg",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "timeBeforeCollapseWoundLeg": { "type": "float", "value": 1.1 },
+        "legInjuryTime": { "type": "float", "value": 3.5 },
+        "legLimpBend": { "type": "float", "value": 0.55 },
+        "legLiftTime": { "type": "float", "value": 0.9 },
+        "legInjury": { "type": "float", "value": 0.85 },
+        "legInjuryHipPitch": { "type": "float", "value": 1.2 },
+        "legInjurySpineBend": { "type": "float", "value": 1.25 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/LegShot",
+      "message": "shot",
+      "params": {
+        "allowInjuredLeg": { "type": "bool", "value": true },
+        "allowInjuredLowerLegReach": { "type": "bool", "value": true },
+        "allowInjuredThighReach": { "type": "bool", "value": true },
+        "reachForWound": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 4.0 },
+        "bodyStiffness": { "type": "float", "value": 11.5 },
+        "armStiffness": { "type": "float", "value": 10.5 },
+        "loosenessAmount": { "type": "float", "value": 0.8 },
+        "looseness4Stagger": { "type": "float", "value": 0.5 },
+        "useExtendedCatchFall": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/LegShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "brace": { "type": "bool", "value": true },
+        "reachFalling": { "type": "int", "value": 1 },
+        "reachFallingWithOneHand": { "type": "int", "value": 1 },
+        "reachOnFloor": { "type": "int", "value": 1 },
+        "alwaysReachTime": { "type": "float", "value": 3.5 },
+        "releaseWound": { "type": "int", "value": 0 },
+        "reachWithOneHand": { "type": "int", "value": 1 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/LegShot",
+      "message": "staggerFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "stepsTillStartEnd": { "type": "int", "value": 4 },
+        "timeStartEnd": { "type": "float", "value": 0.9 },
+        "lowerBodyStiffness": { "type": "float", "value": 10.0 },
+        "upperBodyReaction": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "shot",
+      "params": {
+        "reachForWound": { "type": "bool", "value": true },
+        "allowInjuredArm": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 3.2 },
+        "timeBeforeReachForWound": { "type": "float", "value": 0.05 },
+        "bodyStiffness": { "type": "float", "value": 11.0 },
+        "armStiffness": { "type": "float", "value": 10.5 },
+        "exagDuration": { "type": "float", "value": 0.25 },
+        "exagTwistMag": { "type": "float", "value": 0.85 },
+        "cpainDuration": { "type": "float", "value": 1.5 },
+        "cpainMag": { "type": "float", "value": 1.1 },
+        "useExtendedCatchFall": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "configureShotInjuredArm",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "injuredArmTime": { "type": "float", "value": 2.2 },
+        "hipYaw": { "type": "float", "value": 0.95 },
+        "hipRoll": { "type": "float", "value": 0.2 },
+        "forceStep": { "type": "bool", "value": true },
+        "stepTurn": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "shotConfigureArms",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "brace": { "type": "bool", "value": true },
+        "reachFalling": { "type": "int", "value": 1 },
+        "reachFallingWithOneHand": { "type": "int", "value": 1 },
+        "reachOnFloor": { "type": "int", "value": 1 },
+        "alwaysReachTime": { "type": "float", "value": 2.8 },
+        "releaseWound": { "type": "int", "value": 0 },
+        "reachWithOneHand": { "type": "int", "value": 1 },
+        "allowLeftPistolRFW": { "type": "bool", "value": true },
+        "allowRightPistolRFW": { "type": "bool", "value": true },
+        "rfwWithPistol": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "shotShockSpin",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "addShockSpin": { "type": "bool", "value": true },
+        "alwaysAddShockSpin": { "type": "bool", "value": true },
+        "shockSpinMin": { "type": "float", "value": 45.0 },
+        "shockSpinMax": { "type": "float", "value": 85.0 },
+        "shockSpinDecayMult": { "type": "float", "value": 3.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/ArmShot",
+      "message": "shotHeadLook",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useHeadLook": { "type": "bool", "value": true },
+        "headLookAtWoundMinTimer": { "type": "float", "value": 0.2 },
+        "headLookAtWoundMaxTimer": { "type": "float", "value": 3.0 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/BackShot",
+      "message": "shotFromBehind",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "shotFromBehind": { "type": "bool", "value": true },
+        "sfbSpineAmount": { "type": "float", "value": 2.4 },
+        "sfbNeckAmount": { "type": "float", "value": 1.2 },
+        "sfbHipAmount": { "type": "float", "value": 1.0 },
+        "sfbKneeAmount": { "type": "float", "value": 0.25 },
+        "sfbPeriod": { "type": "float", "value": 1.6 },
+        "sfbForceBalancePeriod": { "type": "float", "value": 0.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/BackShot",
+      "message": "shot",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "bodyStiffness": { "type": "float", "value": 9.5 },
+        "reachForWound": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 2.8 },
+        "useExtendedCatchFall": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/BackShot",
+      "message": "configureBalance",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "maxSteps": { "type": "int", "value": 5 },
+        "maxBalanceTime": { "type": "float", "value": 3.2 },
+        "extraSteps": { "type": "int", "value": 1 },
+        "fallMult": { "type": "float", "value": 25.0 },
+        "legStiffness": { "type": "float", "value": 11.5 },
+        "giveUpHeight": { "type": "float", "value": 0.55 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/StaggerFall",
+      "message": "configureBalance",
+      "params": {
+        "maxSteps": { "type": "int", "value": 5 },
+        "extraSteps": { "type": "int", "value": 2 },
+        "giveUpHeight": { "type": "float", "value": 0.35 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/StaggerFall",
+      "message": "staggerFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "stepsTillStartEnd": { "type": "int", "value": 4 },
+        "timeStartEnd": { "type": "float", "value": 0.85 },
+        "lowerBodyStiffness": { "type": "float", "value": 10.0 },
+        "spineStiffness": { "type": "float", "value": 9.5 },
+        "upperBodyReaction": { "type": "bool", "value": true },
+        "leanInDirMaxB": { "type": "float", "value": 0.45 },
+        "spineBendMult": { "type": "float", "value": 0.65 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "shot",
+      "params": {
+        "reachForWound": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 3.0 },
+        "looseness4Fall": { "type": "float", "value": 0.75 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "shotConfigureArms",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "reachFalling": { "type": "int", "value": 1 },
+        "reachOnFloor": { "type": "int", "value": 1 },
+        "alwaysReachTime": { "type": "float", "value": 2.5 },
+        "releaseWound": { "type": "int", "value": 0 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/FatallyInjured",
+      "message": "bodyWrithe",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "armStiffness": { "type": "float", "value": 9.5 },
+        "backStiffness": { "type": "float", "value": 9.0 },
+        "legStiffness": { "type": "float", "value": 8.5 },
+        "armDamping": { "type": "float", "value": 0.7 },
+        "backDamping": { "type": "float", "value": 0.7 },
+        "rollOverFlag": { "type": "bool", "value": true },
+        "blendArms": { "type": "float", "value": 0.75 },
+        "blendBack": { "type": "float", "value": 0.65 },
+        "blendLegs": { "type": "float", "value": 0.55 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Melee",
+      "message": "bodyBalance",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "armStiffness": { "type": "float", "value": 9.0 },
+        "spineStiffness": { "type": "float", "value": 8.5 },
+        "useHeadLook": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Melee",
+      "message": "upperBodyFlinch",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useRightArm": { "type": "bool", "value": true },
+        "useLeftArm": { "type": "bool", "value": true },
+        "protectHeadToggle": { "type": "bool", "value": true },
+        "dontBraceHead": { "type": "bool", "value": false },
+        "backBendAmount": { "type": "float", "value": -0.5 },
+        "bodyStiffness": { "type": "float", "value": 10.0 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMShot__Tunables",
+      "block": "ParamSets/Melee",
+      "message": "configureBalance",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "maxSteps": { "type": "int", "value": 5 },
+        "legStiffness": { "type": "float", "value": 10.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMFlinch__Tunables",
+      "block": "Start",
+      "message": "upperBodyFlinch",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useRightArm": { "type": "bool", "value": true },
+        "useLeftArm": { "type": "bool", "value": true },
+        "protectHeadToggle": { "type": "bool", "value": true },
+        "dontBraceHead": { "type": "bool", "value": false },
+        "backBendAmount": { "type": "float", "value": -0.48 },
+        "applyStiffness": { "type": "bool", "value": true },
+        "bodyStiffness": { "type": "float", "value": 10.5 },
+        "useHeadLook": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMFlinch__Tunables",
+      "block": "Start",
+      "message": "configureBalance",
+      "params": {
+        "maxSteps": { "type": "int", "value": 5 },
+        "giveUpHeight": { "type": "float", "value": 0.55 },
+        "legStiffness": { "type": "float", "value": 11.0 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMFlinch__Tunables",
+      "block": "Start",
+      "message": "shot",
+      "params": {
+        "melee": { "type": "bool", "value": true },
+        "reachForWound": { "type": "bool", "value": true },
+        "grabHoldTime": { "type": "float", "value": 2.2 },
+        "allowInjuredArm": { "type": "bool", "value": true },
+        "allowInjuredLeg": { "type": "bool", "value": true },
+        "looseness4Stagger": { "type": "float", "value": 0.65 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMFlinch__Tunables",
+      "block": "Start",
+      "message": "shotShockSpin",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "addShockSpin": { "type": "bool", "value": true },
+        "shockSpinMin": { "type": "float", "value": 35.0 },
+        "shockSpinMax": { "type": "float", "value": 70.0 },
+        "shockSpinDecayMult": { "type": "float", "value": 3.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBalance__Tunables",
+      "block": "BumpedByPed",
+      "message": "upperBodyFlinch",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useRightArm": { "type": "bool", "value": true },
+        "useLeftArm": { "type": "bool", "value": true },
+        "dontBraceHead": { "type": "bool", "value": false },
+        "protectHeadToggle": { "type": "bool", "value": true },
+        "backBendAmount": { "type": "float", "value": -0.42 },
+        "useHeadLook": { "type": "bool", "value": true },
+        "bodyStiffness": { "type": "float", "value": 10.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBalance__Tunables",
+      "block": "BumpedByPed",
+      "message": "configureBalance",
+      "params": {
+        "maxSteps": { "type": "int", "value": 5 },
+        "giveUpHeight": { "type": "float", "value": 0.45 },
+        "giveUpHeightEnd": { "type": "float", "value": 0.45 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBalance__Tunables",
+      "block": "StartDefault",
+      "message": "bodyBalance",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "useHeadLook": { "type": "bool", "value": true },
+        "armStiffness": { "type": "float", "value": 10.5 },
+        "spineStiffness": { "type": "float", "value": 10.0 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBalance__Tunables",
+      "block": "StartDefault",
+      "message": "configureBalance",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "maxSteps": { "type": "int", "value": 6 },
+        "maxBalanceTime": { "type": "float", "value": 4.2 },
+        "extraSteps": { "type": "int", "value": 2 },
+        "legStiffness": { "type": "float", "value": 11.0 },
+        "taperKneeStrength": { "type": "bool", "value": true },
+        "rampHipPitchOnFail": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBalance__Tunables",
+      "block": "CatchFall",
+      "message": "catchFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "armsStiffness": { "type": "float", "value": 10.5 },
+        "torsoStiffness": { "type": "float", "value": 9.5 },
+        "legsStiffness": { "type": "float", "value": 8.5 },
+        "useHeadLook": { "type": "bool", "value": true },
+        "zAxisSpinReduction": { "type": "float", "value": 0.85 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "Start",
+      "message": "braceForImpact",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "braceDistance": { "type": "float", "value": 0.85 },
+        "targetPredictionTime": { "type": "float", "value": 0.45 },
+        "grabStrength": { "type": "float", "value": 45.0 },
+        "grabDistance": { "type": "float", "value": 1.6 },
+        "grabReachAngle": { "type": "float", "value": 1.4 },
+        "grabHoldTimer": { "type": "float", "value": 1.2 },
+        "handsDelayMin": { "type": "float", "value": 0.05 },
+        "handsDelayMax": { "type": "float", "value": 0.18 },
+        "minBraceTime": { "type": "float", "value": 0.6 },
+        "braceOnImpact": { "type": "bool", "value": true },
+        "newBrace": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "Start",
+      "message": "staggerFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "upperBodyReaction": { "type": "bool", "value": true },
+        "stepsTillStartEnd": { "type": "int", "value": 3 },
+        "lowerBodyStiffness": { "type": "float", "value": 10.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "ClearedVehicle",
+      "message": "staggerFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "upperBodyReaction": { "type": "bool", "value": true },
+        "timeStartEnd": { "type": "float", "value": 0.4 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "ClearedVehicle",
+      "message": "armsWindmill",
+      "params": {
+        "start": { "type": "bool", "value": true }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "ClearedVehicle",
+      "message": "bodyWrithe",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "armStiffness": { "type": "float", "value": 9.0 },
+        "backStiffness": { "type": "float", "value": 8.5 },
+        "legStiffness": { "type": "float", "value": 8.5 },
+        "rollOverFlag": { "type": "bool", "value": true },
+        "blendArms": { "type": "float", "value": 0.7 },
+        "blendBack": { "type": "float", "value": 0.6 },
+        "blendLegs": { "type": "float", "value": 0.5 }
+      }
+    },
+    {
+      "file": "x64/data/tune/physicstasks.ymt",
+      "op": "nm_message",
+      "tunable": "CTaskNMBrace__Tunables",
+      "block": "OnBalanceFailed",
+      "message": "catchFall",
+      "params": {
+        "start": { "type": "bool", "value": true },
+        "armsStiffness": { "type": "float", "value": 10.5 },
+        "torsoStiffness": { "type": "float", "value": 9.5 },
+        "legsStiffness": { "type": "float", "value": 8.5 },
+        "useHeadLook": { "type": "bool", "value": true },
+        "zAxisSpinReduction": { "type": "float", "value": 0.85 }
+      }
+    }
+  ]
+}
