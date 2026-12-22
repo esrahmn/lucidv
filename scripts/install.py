@@ -40,7 +40,12 @@ def main() -> int:
             if not src.exists():
                 raise lib.LucidVError(f"Source file not built yet: {src} (run build_src.py)")
             src_hash = lib.sha256_file(src)
-            src_is_vanilla = src_hash == lib.sha256_file(lib.vanilla_path(target))
+            is_new = target.get("new_file", False)
+            if is_new:
+                # New file - no vanilla to compare with, always install
+                src_is_vanilla = False
+            else:
+                src_is_vanilla = src_hash == lib.sha256_file(lib.vanilla_path(target))
             if src_is_vanilla:
                 data, _label, _msg = lib.extract_effective(target)
                 if data is not None and lib.sha256_bytes(data) == src_hash:

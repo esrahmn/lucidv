@@ -926,6 +926,41 @@ def apply_action_definitions_edit(lines: list[str], edit: dict[str, Any]) -> Non
         lines[c_start : c_end + 1] = [f"{cond_empty}{ending}"]
 
 
+def apply_pediksettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Line-preserving edit of scalar values in pediksettings.meta XML."""
+    # For now, just support full file replacement via edits
+    # TODO: implement granular edits if needed
+    pass
+
+
+def build_nm_taskparams_xml(base: Path, edits: list[dict[str, Any]], out: Path) -> None:
+    """Build taskparams.xml from base + edits (line-preserving XML)."""
+    lines = read_lines(base)
+    for edit in edits:
+        # TODO: implement granular edits
+        pass
+    text = "".join(lines)
+    try:
+        ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+    except ET.ParseError as exc:
+        raise LucidVError(f"taskparams.xml: invalid XML after edits: {exc}") from exc
+    write_lines(out, lines)
+
+
+def build_nm_behaviours_xml(base: Path, edits: list[dict[str, Any]], out: Path) -> None:
+    """Build behaviours.xml from base + edits (line-preserving XML)."""
+    lines = read_lines(base)
+    for edit in edits:
+        # TODO: implement granular edits
+        pass
+    text = "".join(lines)
+    try:
+        ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+    except ET.ParseError as exc:
+        raise LucidVError(f"behaviours.xml: invalid XML after edits: {exc}") from exc
+    write_lines(out, lines)
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -1379,112 +1414,151 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
     summary: dict[str, dict[str, Any]] = {}
     for target in targets:
         rel = target["path"]
-        vanilla = vanilla_path(target)
-        base = base_path(target)
-        if not vanilla.exists():
-            raise LucidVError(f"Vanilla file not found: {vanilla}\nRun: python3 scripts/extract_vanilla.py")
-        if not base.exists():
-            raise LucidVError(
-                f"Build base file not found: {base}\nRun: python3 scripts/extract_vanilla.py"
-            )
+        is_new = target.get("new_file", False)
         out = src_path(target)
         edits = by_file[rel]
-        if not edits:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(base, out)
-        elif target["kind"] == "cameras_meta":
-            build_cameras_meta(target, edits, base, out)
-        elif target["kind"] == "pedpersonality_meta":
-            build_pedpersonality_meta(target, edits, base, out)
-        elif target["kind"] == "scenario_ymt":
-            build_scenario_ymt(base, edits, out)
-        elif target["kind"] == "combatbehaviour_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_combatbehaviour_edit(lines, edit)
-            write_lines(out, lines)
-        elif target["kind"] == "pedperception_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_pedperception_edit(lines, edit)
-            write_lines(out, lines)
-        elif target["kind"] == "pedhealth_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_pedhealth_edit(lines, edit)
-            text = "".join(lines)
-            try:
-                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
-            except ET.ParseError as exc:
-                raise LucidVError(f"pedhealth.meta: invalid XML after edits: {exc}") from exc
-            write_lines(out, lines)
-        elif target["kind"] == "action_results_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_action_results_edit(lines, edit)
-            text = "".join(lines)
-            try:
-                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
-            except ET.ParseError as exc:
-                raise LucidVError(f"results.meta: invalid XML after edits: {exc}") from exc
-            write_lines(out, lines)
-        elif target["kind"] == "action_definitions_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_action_definitions_edit(lines, edit)
-            text = "".join(lines)
-            try:
-                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
-            except ET.ParseError as exc:
-                raise LucidVError(f"definitions.meta: invalid XML after edits: {exc}") from exc
-            write_lines(out, lines)
-        elif target["kind"] == "loadouts_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_loadouts_edit(lines, edit)
-            text = "".join(lines)
-            try:
-                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
-            except ET.ParseError as exc:
-                raise LucidVError(f"loadouts.meta: invalid XML after edits: {exc}") from exc
-            write_lines(out, lines)
-        elif target["kind"] == "physicstasks_xml":
-            build_physicstasks_xml(base, edits, out)
-        elif target["kind"] == "nm_rig_xml":
-            build_nm_rig_xml(base, edits, out)
-        elif target["kind"] == "weapons_meta":
-            lines = read_lines(base)
-            for edit in edits:
-                apply_weapons_meta_edit(lines, edit)
-            text = "".join(lines)
-            try:
-                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
-            except ET.ParseError as exc:
-                raise LucidVError(f"weapons.meta: invalid XML after edits: {exc}") from exc
-            write_lines(out, lines)
+        
+        if is_new:
+            # New file without vanilla base - verify it exists in src/
+            src_file = REPO / "src" / rel
+            if not src_file.exists():
+                raise LucidVError(f"New file source not found: {src_file}")
+            # File already in src/, nothing to build
+            out = src_file
         else:
-            lines = read_lines(base)
-            for edit in edits:
-                if target["kind"] == "timecycle":
-                    apply_timecycle_edit(lines, edit)
-                elif target["kind"] == "timecycle_mods":
-                    apply_tcmods_edit(lines, edit)
-                elif target["kind"] == "visualsettings":
-                    apply_visualsettings_edit(lines, edit)
-                elif target["kind"] == "popcycle":
-                    apply_popcycle_edit(lines, edit)
-                elif target["kind"] == "materials_dat":
-                    apply_materials_dat_edit(lines, edit)
-                else:
-                    raise LucidVError(f"Unknown target kind: {target['kind']}")
-            write_lines(out, lines)
-        same = sha256_file(out) == sha256_file(base)
-        summary[rel] = {
-            "sha256": sha256_file(out),
-            "vanilla_sha256": sha256_file(vanilla),
-            "base_sha256": sha256_file(base),
-            "modified": not same,
-        }
+            vanilla = vanilla_path(target)
+            base = base_path(target)
+            if not vanilla.exists():
+                raise LucidVError(f"Vanilla file not found: {vanilla}\nRun: python3 scripts/extract_vanilla.py")
+            if not base.exists():
+                raise LucidVError(
+                    f"Build base file not found: {base}\nRun: python3 scripts/extract_vanilla.py"
+                )
+            if not edits:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(base, out)
+            elif target["kind"] == "cameras_meta":
+                build_cameras_meta(target, edits, base, out)
+            elif target["kind"] == "pedpersonality_meta":
+                build_pedpersonality_meta(target, edits, base, out)
+            elif target["kind"] == "scenario_ymt":
+                build_scenario_ymt(base, edits, out)
+            elif target["kind"] == "combatbehaviour_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_combatbehaviour_edit(lines, edit)
+                write_lines(out, lines)
+            elif target["kind"] == "pedperception_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_pedperception_edit(lines, edit)
+                write_lines(out, lines)
+            elif target["kind"] == "pedhealth_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_pedhealth_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"pedhealth.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            elif target["kind"] == "action_results_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_action_results_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"results.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            elif target["kind"] == "action_definitions_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_action_definitions_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"definitions.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            elif target["kind"] == "pediksettings_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_pediksettings_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"pediksettings.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            elif target["kind"] == "nm_taskparams_xml":
+                build_nm_taskparams_xml(base, edits, out)
+            elif target["kind"] == "nm_behaviours_xml":
+                build_nm_behaviours_xml(base, edits, out)
+            elif target["kind"] == "iksolvers_ymt":
+                # Binary YMT file - copy as-is (no patching support yet)
+                out.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(base, out)
+            elif target["kind"] == "loadouts_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_loadouts_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"loadouts.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            elif target["kind"] == "physicstasks_xml":
+                build_physicstasks_xml(base, edits, out)
+            elif target["kind"] == "nm_rig_xml":
+                build_nm_rig_xml(base, edits, out)
+            elif target["kind"] == "weapons_meta":
+                lines = read_lines(base)
+                for edit in edits:
+                    apply_weapons_meta_edit(lines, edit)
+                text = "".join(lines)
+                try:
+                    ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+                except ET.ParseError as exc:
+                    raise LucidVError(f"weapons.meta: invalid XML after edits: {exc}") from exc
+                write_lines(out, lines)
+            else:
+                lines = read_lines(base)
+                for edit in edits:
+                    if target["kind"] == "timecycle":
+                        apply_timecycle_edit(lines, edit)
+                    elif target["kind"] == "timecycle_mods":
+                        apply_tcmods_edit(lines, edit)
+                    elif target["kind"] == "visualsettings":
+                        apply_visualsettings_edit(lines, edit)
+                    elif target["kind"] == "popcycle":
+                        apply_popcycle_edit(lines, edit)
+                    elif target["kind"] == "materials_dat":
+                        apply_materials_dat_edit(lines, edit)
+                    else:
+                        raise LucidVError(f"Unknown target kind: {target['kind']}")
+                write_lines(out, lines)
+        if is_new:
+            # For new files, compare with src file
+            src_file = REPO / "src" / rel
+            same = sha256_file(out) == sha256_file(src_file)
+            summary[rel] = {
+                "sha256": sha256_file(out),
+                "vanilla_sha256": "",
+                "base_sha256": sha256_file(src_file),
+                "modified": not same,
+            }
+        else:
+            same = sha256_file(out) == sha256_file(base)
+            summary[rel] = {
+                "sha256": sha256_file(out),
+                "vanilla_sha256": sha256_file(vanilla),
+                "base_sha256": sha256_file(base),
+                "modified": not same,
+            }
         if not quiet:
             label = "same as base" if same else "CHANGED from base"
             print(f"src/{rel}: {summary[rel]['sha256'][:12]}… ({label})")

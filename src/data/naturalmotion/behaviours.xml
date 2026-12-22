@@ -1,0 +1,2610 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rage__NMBehaviorPool>
+	<behaviors>
+		<Item type="rage__NMBehavior">
+			<name>activePose</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>mask</name>
+					<type>string</type>
+					<init>fb</init>
+					<description>Two character body-masking value, bitwise joint mask or bitwise logic string of two character body-masking value  (see notes for explanation)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>useGravityCompensation</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Apply gravity compensation as well?</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>animSource</name>
+					<type>int</type>
+					<init>ART::kITSourceCurrent</init>
+					<min value="ART::kITSourceCurrent"/>
+					<max value="ART::KITSourceCount-1"/>
+					<description>AnimSource 0 = CurrentItms, 1 = PreviousItms, 2 = AnimItms</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>applyImpulse</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>equalizeAmount</name>
+					<type>float</type>
+					<init>1.000</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0 means straight impulse, 1 means multiply by the mass (change in velocity)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>partIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<max value="28"/>
+					<description>index of part being hit. -1 apply impulse to COM.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulse</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<min value="-4500.0"/>
+					<max value="4500.0"/>
+					<description>impulse vector (impulse is change in momentum)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>hitPoint</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>optional point on part where hit.  If not supplied then the impulse is applied at the part centre.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>localHitPointInfo</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>hitPoint in local coordinates of bodyPart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>localImpulseInfo</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>impulse in local coordinates of bodyPart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>angularImpulse</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>impulse should be considered an angular impulse</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>applyBulletImpulse</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>equalizeAmount</name>
+					<type>float</type>
+					<init>1.000</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0 means straight impulse, 1 means multiply by the mass (change in velocity)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>partIndex</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="28"/>
+					<description>index of part being hit.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulse</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<min value="-1000.0"/>
+					<max value="1000.0"/>
+					<description>impulse vector (impulse is change in momentum)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>hitPoint</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>optional point on part where hit</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>localHitPointInfo</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>true = hitPoint is in local coordinates of bodyPart, false = hitpoint is in world coordinates</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>extraShare</name>
+					<type>float</type>
+					<init>-0.50</init>
+					<min value="-2.00"/>
+					<max value="1.00"/>
+					<description>if not 0.0 then have an extra bullet applied to spine0 (approximates the COM).  Uses setup from configureBulletsExtra.  0-1 shared 0.0 = no extra bullet, 0.5 = impulse split equally between extra and bullet,  1.0 only extra bullet.  LT 0.0 then bullet + scaled extra bullet.  Eg.-0.5 = bullet + 0.5 impulse extra bullet</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>bodyRelax</name>
+			<description>bodyRelax:  Set the amount of relaxation across the whole body; Used to collapse the character into a rag-doll-like state.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>relaxation</name>
+					<type>float</type>
+					<init>75.000</init>
+					<min value="0.0"/>
+					<max value="100.0"/>
+					<description>How relaxed the body becomes, in percentage relaxed. 100 being totally rag-dolled, 0 being very stiff and rigid.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>damping</name>
+					<type>float</type>
+					<init>0.8</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>mask</name>
+					<type>string</type>
+					<init>fb</init>
+					<description>Two character body-masking value, bitwise joint mask or bitwise logic string of two character body-masking value  (see Active Pose notes for possible values)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>holdPose</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>automatically hold the current pose as the character relaxes - can be used to avoid relaxing into a t-pose</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>disableJointDriving</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>sets the drive state to free - this reduces drifting on the ground</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureBalance</name>
+			<description>configureBalance:  This single message allows you to configure various parameters used on any behaviour that uses the dynamic balance.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>stepHeight</name>
+					<type>float</type>
+					<init>0.150</init>
+					<min value="0.0"/>
+					<max value="0.40"/>
+					<description>maximum height that character steps vertically (above 0.2 is high...but ok for say underwater)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepHeightInc4Step</name>
+					<type>float</type>
+					<init>0.100</init>
+					<min value="0.0"/>
+					<max value="0.40"/>
+					<description>added to stepHeight if going up steps</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legsApartRestep</name>
+					<type>float</type>
+					<init>0.150</init>
+					<min value="0.0"/>
+					<max value="1.00"/>
+					<description>if the legs end up more than (legsApartRestep + hipwidth) apart even though balanced, take another step</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legsTogetherRestep</name>
+					<type>float</type>
+					<init>0.100</init>
+					<min value="0.0"/>
+					<max value="1.00"/>
+					<description>mmmm0.1 for drunk if the legs end up less than (hipwidth - legsTogetherRestep) apart even though balanced, take another step.  A value of 1 will turn off this feature and the max value is hipWidth = 0.23f by default but is model dependent</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legsApartMax</name>
+					<type>float</type>
+					<init>1.500</init>
+					<min value="0.00"/>
+					<max value="2.00"/>
+					<description>FRICTION WORKAROUND: if the legs end up more than (legsApartMax + hipwidth) apart when balanced, adjust the feet positions to slide back so they are legsApartMax + hipwidth apart.  Needs to be less than legsApartRestep to see any effect</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>taperKneeStrength</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>does the knee strength reduce with angle</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legStiffness</name>
+					<type>float</type>
+					<init>8.000</init>
+					<min value="6.0"/>
+					<max value="16.0"/>
+					<description>stiffness of legs</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leftLegSwingDamping</name>
+					<type>float</type>
+					<init>1.250</init>
+					<min value="0.20"/>
+					<max value="4.0"/>
+					<description>damping of left leg during swing phase (mmmmDrunk used 1.25 to slow legs movement)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rightLegSwingDamping</name>
+					<type>float</type>
+					<init>1.250</init>
+					<min value="0.20"/>
+					<max value="4.0"/>
+					<description>damping of right leg during swing phase (mmmmDrunk used 1.25 to slow legs movement)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>opposeGravityLegs</name>
+					<type>float</type>
+					<init>0.800</init>
+					<min value="0.00"/>
+					<max value="4.0"/>
+					<description>Gravity opposition applied to hips and knees</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>opposeGravityAnkles</name>
+					<type>float</type>
+					<init>0.500</init>
+					<min value="0.00"/>
+					<max value="4.0"/>
+					<description>Gravity opposition applied to ankles.  General balancer likes 1.0.  StaggerFall likes 0.1</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAcc</name>
+					<type>float</type>
+					<init>0.20</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Multiplier on the floorAcceleration added to the lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>hipLeanAcc</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description>Multiplier on the floorAcceleration added to the leanHips</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAccMax</name>
+					<type>float</type>
+					<init>8.000</init>
+					<min value="0.00"/>
+					<max value="10.0"/>
+					<description>Max floorAcceleration allowed for lean and leanHips</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>resistAcc</name>
+					<type>float</type>
+					<init>0.20</init>
+					<min value="0.00"/>
+					<max value="2.0"/>
+					<description>Level of cheat force added to character to resist the effect of floorAcceleration (anti-Acceleration) - added to upperbody.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>resistAccMax</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.00"/>
+					<max value="20.0"/>
+					<description>Max floorAcceleration allowed for anti-Acceleration. If  GT 20.0 then it is probably in a crash</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>footSlipCompOnMovingFloor</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>This parameter will be removed when footSlipCompensation preserves the foot angle on a moving floor]. If the character detects a moving floor and footSlipCompOnMovingFloor is false then it will turn off footSlipCompensation - at footSlipCompensation preserves the global heading of the feet.  If footSlipCompensation is off then the character usually turns to the side in the end although when turning the vehicle turns it looks promising for a while</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>ankleEquilibrium</name>
+					<type>float</type>
+					<init>0.000</init>
+					<min value="-1.00"/>
+					<max value="1.0"/>
+					<description>ankle equilibrium angle used when static balancing</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>extraFeetApart</name>
+					<type>float</type>
+					<init>0.050</init>
+					<min value="-1.00"/>
+					<max value="1.0"/>
+					<description>additional feet apart setting</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>dontStepTime</name>
+					<type>float</type>
+					<init>0.00</init>
+					<min value="0.00"/>
+					<description>amount of time at the start of a balance before the character is allowed to start stepping</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>balanceAbortThreshold</name>
+					<type>float</type>
+					<init>0.400</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>when the character gives up and goes into a fall.  Larger values mean that the balancer can lean more before failing.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>giveUpHeight</name>
+					<type>float</type>
+					<init>0.70</init>
+					<min value="0.0"/>
+					<max value="1.50"/>
+					<description>height between lowest foot and COM below which balancer will give up</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepClampScale</name>
+					<type>float</type>
+					<init>0.800</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepClampScaleVariance</name>
+					<type>float</type>
+					<init>-0.100</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>Variance in clamp scale every step. if negative only takes away from clampScale</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>predictionTimeHip</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>amount of time (seconds) into the future that the character tries to move hip to (kind of).  Will be controlled by balancer in future but can help recover spine quicker from bending forwards to much.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>predictionTime</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>amount of time (seconds) into the future that the character tries to step to. bigger values try to recover with fewer, bigger steps. smaller values recover with smaller steps, and generally recover less.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>predictionTimeVariance</name>
+					<type>float</type>
+					<init>-0.05</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>Variance in predictionTime every step. if negative only takes away from predictionTime</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>maxSteps</name>
+					<type>int</type>
+					<init>50</init>
+					<min value="1"/>
+					<description>Maximum number of steps that the balancer will take.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>maxBalanceTime</name>
+					<type>float</type>
+					<init>20.0</init>
+					<min value="1.0"/>
+					<description>Maximum time(seconds) that the balancer will balance for.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>extraSteps</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="-1"/>
+					<description>Allow the balancer to take this many more steps before hitting maxSteps. If negative nothing happens(safe default)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>extraTime</name>
+					<type>float</type>
+					<init>2.00</init>
+					<min value="-1.00"/>
+					<description>Allow the balancer to balance for this many more seconds before hitting maxBalanceTime.  If negative nothing happens(safe default)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>fallType</name>
+					<type>int</type>
+					<init>3</init>
+					<min value="0"/>
+					<description>How to fall after maxSteps or maxBalanceTime: 0=rampDown stiffness, 1= 0 and dontChangeStep, 2= 0 and forceBalance, 3=0 and slump (BCR has to be active)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>fallMult</name>
+					<type>float</type>
+					<init>2.5</init>
+					<min value="0.0"/>
+					<max value="100.0"/>
+					<description>Multiply the rampDown of stiffness on falling by this amount ( GT 1 fall quicker)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>fallReduceGravityComp</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Reduce gravity compensation as the legs weaken on falling</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rampHipPitchOnFail</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>bend over when falling after maxBalanceTime</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stableLinSpeedThresh</name>
+					<type>float</type>
+					<init>0.500</init>
+					<min value="0.010"/>
+					<max value="10.0"/>
+					<description>Linear speed threshold for successful balance.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stableRotSpeedThresh</name>
+					<type>float</type>
+					<init>0.500</init>
+					<min value="0.010"/>
+					<max value="10.0"/>
+					<description>Rotational speed threshold for successful balance.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>failMustCollide</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>The upper body of the character must be colliding and other failure conditions met to fail</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>ignoreFailure</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>Ignore maxSteps and maxBalanceTime and try to balance forever</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeStepTime</name>
+					<type>float</type>
+					<init>0.15</init>
+					<min value="-1.0"/>
+					<max value="5.0"/>
+					<description>time not in contact (airborne) before step is changed. If -ve don't change step</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>balanceIndefinitely</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>Ignore maxSteps and maxBalanceTime and try to balance forever</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>movingFloor</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>temporary variable to ignore movingFloor code that generally causes the character to fall over if the feet probe a moving object e.g. treading on a gun</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>airborneStep</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>when airborne try to step.  Set to false for e.g. shotGun reaction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>useComDirTurnVelThresh</name>
+					<type>float</type>
+					<init>1.9</init>
+					<min value="0.0"/>
+					<max value="10.0"/>
+					<description>Velocity below which the balancer turns in the direction of the COM forward instead of the ComVel - for use with shot from running with high upright constraint use 1.9</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>minKneeAngle</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="-0.50"/>
+					<max value="1.50"/>
+					<description>Minimum knee angle (-ve value will mean this functionality is not applied).  0.4 seems a good value</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>flatterSwingFeet</name>
+					<type>bool</type>
+					<init>true</init>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>flatterStaticFeet</name>
+					<type>bool</type>
+					<init>true</init>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>avoidLeg</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>If true then balancer tries to avoid leg2leg collisions/avoid crossing legs. Avoid tries to not step across a line of the inside of the stance leg's foot</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>avoidFootWidth</name>
+					<type>float</type>
+					<init>0.12</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description>NB. Very sensitive. Avoid tries to not step across a line of the inside of the stance leg's foot. avoidFootWidth = how much inwards from the ankle this line is in (m).</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>avoidFeedback</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="2.0"/>
+					<description>NB. Very sensitive. Avoid tries to not step across a line of the inside of the stance leg's foot. Avoid doesn't allow the desired stepping foot to cross the line.  avoidFeedback = how much of the actual crossing of that line is fedback as an error.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAgainstVelocity</name>
+					<type>float</type>
+					<init>0.4</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepDecisionThreshold</name>
+					<type>float</type>
+					<init>0.2</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepIfInSupport</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>The balancer sometimes decides to step even if balanced</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>alwaysStepWithFarthest</name>
+					<type>bool</type>
+					<init>true</init>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>standUp</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>standup more with increased velocity</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>depthFudge</name>
+					<type>float</type>
+					<init>0.030</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description>Supposed to increase foot friction: Impact depth of a collision with the foot is changed when the balancer is running - impact.SetDepth(impact.GetDepth() - depthFudge)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>depthFudgeStagger</name>
+					<type>float</type>
+					<init>0.030</init>
+					<min value="0.00"/>
+					<max value="1.0"/>
+					<description>Supposed to increase foot friction: Impact depth of a collision with the foot is changed when staggerFall is running - impact.SetDepth(impact.GetDepth() - depthFudgeStagger)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>footFriction</name>
+					<type>float</type>
+					<init>8.0</init>
+					<min value="0.00"/>
+					<max value="40.0"/>
+					<description>Foot friction multiplier is multiplied by this amount if balancer is running</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>footFrictionStagger</name>
+					<type>float</type>
+					<init>12.0</init>
+					<min value="0.00"/>
+					<max value="40.0"/>
+					<description>Foot friction multiplier is multiplied by this amount if staggerFall is running</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>backwardsLeanCutoff</name>
+					<type>float</type>
+					<init>0.60</init>
+					<min value="0.00"/>
+					<max value="2.00"/>
+					<description>Backwards lean threshold to cut off stay upright forces. 0.0 Vertical - 1.0 horizontal.  0.6 is a sensible value.  NB: the balancer does not fail in order to give stagger that extra step as it falls.  A backwards lean of GT 0.6 will generally mean the balancer will soon fail without stayUpright forces.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>giveUpHeightEnd</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.00"/>
+					<max value="1.50"/>
+					<description>if this value is different from giveUpHeight, actual giveUpHeight will be ramped toward this value</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>balanceAbortThresholdEnd</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>if this value is different from balanceAbortThreshold, actual balanceAbortThreshold will be ramped toward this value</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>giveUpRampDuration</name>
+					<type>float</type>
+					<init>0.50</init>
+					<min value="-1.00"/>
+					<max value="10.0"/>
+					<description>duration of ramp from start of behaviour for above two parameters. If smaller than 0, no ramp is applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanToAbort</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>lean at which to send abort message when maxSteps or maxBalanceTime is reached</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureBalanceReset</name>
+			<description>configureBalanceReset:  reset the values configurable by the Configure Balance message to their defaults.</description>
+			<params>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureSelfAvoidance</name>
+			<description>configureSelfAvoidance: this single message allows to configure self avoidance for the character.BBDD Self avoidance tech.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>useSelfAvoidance</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Enable or disable self avoidance tech.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>overwriteDragReduction</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Specify whether self avoidance tech should use original IK input target or the target that has been already modified by getStabilisedPos() tech i.e. function that compensates for rotational and linear velocity of shoulder/thigh.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torsoSwingFraction</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Place the adjusted target this much along the arc between effector (wrist) and target, value in range [0,1].</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>maxTorsoSwingAngleRad</name>
+					<type>float</type>
+					<init>1.0000</init>
+					<min value="0.00"/>
+					<max value="1.570"/>
+					<description>Max value on the effector (wrist) to adjusted target offset.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>selfAvoidIfInSpineBoundsOnly</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Restrict self avoidance to operate on targets that are within character torso bounds only.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>selfAvoidAmount</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Amount of self avoidance offset applied when angle from effector (wrist) to target is greater then right angle i.e. when total offset is a blend between where effector currently is to value that is a product of total arm length and selfAvoidAmount. SelfAvoidAmount is in a range between [0, 1].</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>overwriteTwist</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Overwrite desired IK twist with self avoidance procedural twist.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>usePolarPathAlgorithm</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Use the alternative self avoidance algorithm that is based on linear and polar target blending. WARNING: It only requires "radius" in terms of parametrization.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>radius</name>
+					<type>float</type>
+					<init>0.35</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Self avoidance radius, measured out from the spine axis along the plane perpendicular to that axis. The closer is the proximity of reaching target to that radius, the more polar (curved) motion is used for offsetting the target. WARNING: Parameter only used by the alternative algorithm that is based on linear and polar target blending.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureBullets</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>impulseSpreadOverParts</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>spreads impulse across parts. currently only for spine parts, not limbs.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseLeakageStrengthScaled</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>for weaker characters subsequent impulses remain strong</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulsePeriod</name>
+					<type>float</type>
+					<init>0.15</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>duration that impulse is spread over (triangular shaped)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseTorqueScale</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>An impulse applied at a point on a body equivalent to an impulse at the centre of the body and a torque.  This parameter scales the torque component. (The torque component seems to be excite the rage looseness bug which sends the character in a sometimes wildly different direction to an applied impulse)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>loosenessFix</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Fix the rage looseness bug by applying only the impulse at the centre of the body unless it is a spine part then apply the twist component only of the torque as well.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseDelay</name>
+					<type>float</type>
+					<init>0.02</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time from hit before impulses are being applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseReductionPerShot</name>
+					<type>float</type>
+					<init>0.05</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>by how much are subsequent impulses reduced (e.g. 0.0: no reduction, 0.1: 10% reduction each new hit)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseRecovery</name>
+					<type>float</type>
+					<init>15.00</init>
+					<min value="0.00"/>
+					<max value="60.00"/>
+					<description>recovery rate of impulse strength per second (impulse strength from 0.0:1.0).  At 60fps a impulseRecovery=60.0 will recover in 1 frame</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseMinLeakage</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>the minimum amount of impulse leakage allowed</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: Disabled | 1: character strength proportional (can reduce impulse amount) | 2: Additive (no reduction of impulse and not proportional to character strength)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueSpinMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: spin direction from impulse direction | 1: random direction | 2: direction flipped with each bullet (for burst effect)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueFilterMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: apply torque for every bullet | 1: only apply new torque if previous has finished | 2: Only apply new torque if its spin direction is different from previous torque</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueAlwaysSpine3</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>always apply torques to spine3 instead of actual part hit</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueDelay</name>
+					<type>float</type>
+					<init>0.02</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time from hit before torques are being applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torquePeriod</name>
+					<type>float</type>
+					<init>0.180</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>duration of torque</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueGain</name>
+					<type>float</type>
+					<init>6.50</init>
+					<min value="0.00"/>
+					<max value="10.00"/>
+					<description>multiplies impulse magnitude to arrive at torque that is applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueCutoff</name>
+					<type>float</type>
+					<init>0.20</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>minimum ratio of impulse that remains after converting to torque (if in strength-proportional mode)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueReductionPerTick</name>
+					<type>float</type>
+					<init>0.05</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>ratio of torque for next tick (e.g. 1.0: not reducing over time, 0.9: each tick torque is reduced by 10%)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>liftGain</name>
+					<type>float</type>
+					<init>0.35</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of lift (directly multiplies torque axis to give lift force)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulseDelay</name>
+					<type>float</type>
+					<init>0.050000</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time after impulse is applied that counter impulse is applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulseMag</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of the original impulse that is countered</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterAfterMagReached</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>applies the counter impulse counterImpulseDelay(secs) after counterImpulseMag of the Impulse has been applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>doCounterImpulse</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>add a counter impulse to the pelvis</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulse2Hips</name>
+					<type>float</type>
+					<init>0.75</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of the counter impulse applied to hips - the rest is applied to the part originally hit</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseNoBalMult</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the dynamicBalance is not OK.  1.0 means this functionality is not applied.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabStart</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabEnd</name>
+					<type>float</type>
+					<init>5.00</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabMult</name>
+					<type>float</type>
+					<init>0.75</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngStart</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: Start GT End.  This the dot of hip2Head with up.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngEnd</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: Start GT End.  This the dot of hip2Head with up.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngMult</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelStart</name>
+					<type>float</type>
+					<init>0.50</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelEnd</name>
+					<type>float</type>
+					<init>2.50</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelMult</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMult</name>
+					<type>float</type>
+					<init>0.90</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the character is airborne and dynamicBalance is OK and impulse is above impulseAirMultStart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMultStart</name>
+					<type>float</type>
+					<init>10.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this value scale it by impulseAirMult</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMax</name>
+					<type>float</type>
+					<init>50.0</init>
+					<min value="0.00"/>
+					<description>amount to clamp impulse to if character is airborne  and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirApplyAbove</name>
+					<type>float</type>
+					<init>150.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this amount then do not scale/clamp just let it through as is - it's a shotgun or cannon</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirOn</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>scale and/or clamp impulse if the character is airborne and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMult</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the character is contacting with one foot only and dynamicBalance is OK and impulse is above impulseAirMultStart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMultStart</name>
+					<type>float</type>
+					<init>15.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this value scale it by impulseOneLegMult</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMax</name>
+					<type>float</type>
+					<init>60.0</init>
+					<min value="0.00"/>
+					<description>amount to clamp impulse to if character is contacting with one leg only  and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegApplyAbove</name>
+					<type>float</type>
+					<init>180.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this amount then do not scale/clamp just let it through as is - it's a shotgun or cannon</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegOn</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>scale and/or clamp impulse if the character is contacting with one leg only and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatio</name>
+					<type>float</type>
+					<init>0.750</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbLowerShare</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>rigid body response is shared between the upper and lower body (rbUpperShare = 1-rbLowerShare). rbLowerShare=0.5 gives upper and lower share scaled by mass.  i.e. if 70% ub mass and 30% lower mass then rbLowerShare=0.5 gives actualrbShare of 0.7ub and 0.3lb. rbLowerShare GT 0.5 scales the ub share down from 0.7 and the lb up from 0.3.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMoment</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArm</name>
+					<type>float</type>
+					<init>1.20</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArm</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatioAirborne</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if Airborne: 0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMomentAirborne</name>
+					<type>float</type>
+					<init>0.900</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if Airborne: 0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArmAirborne</name>
+					<type>float</type>
+					<init>1.40</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if Airborne: Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArmAirborne</name>
+					<type>float</type>
+					<init>1.70</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if Airborne: Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatioOneLeg</name>
+					<type>float</type>
+					<init>0.800</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if only one leg in contact: 0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMomentOneLeg</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if only one leg in contact: 0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArmOneLeg</name>
+					<type>float</type>
+					<init>1.30</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if only one leg in contact: Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArmOneLeg</name>
+					<type>float</type>
+					<init>1.60</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if only one leg in contact: Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbTwistAxis</name>
+					<type>int</type>
+					<init>1</init>
+					<min value="0"/>
+					<max value="1"/>
+					<description>Twist axis 0=World Up, 1=CharacterCOM up</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbPivot</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>if false pivot around COM always, if true change pivot depending on foot contact:  to feet centre if both feet in contact, or foot position if 1 foot in contact or COM position if no feet in contact</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureBulletsExtra</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>impulseSpreadOverParts</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>spreads impulse across parts. currently only for spine parts, not limbs.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulsePeriod</name>
+					<type>float</type>
+					<init>0.15</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>duration that impulse is spread over (triangular shaped)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseTorqueScale</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>An impulse applied at a point on a body equivalent to an impulse at the centre of the body and a torque.  This parameter scales the torque component. (The torque component seems to be excite the rage looseness bug which sends the character in a sometimes wildly different direction to an applied impulse)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>loosenessFix</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Fix the rage looseness bug by applying only the impulse at the centre of the body unless it is a spine part then apply the twist component only of the torque as well.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseDelay</name>
+					<type>float</type>
+					<init>0.02</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time from hit before impulses are being applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: Disabled | 1: character strength proportional (can reduce impulse amount) | 2: Additive (no reduction of impulse and not proportional to character strength)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueSpinMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: spin direction from impulse direction | 1: random direction | 2: direction flipped with each bullet (for burst effect)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueFilterMode</name>
+					<type>int</type>
+					<init>2</init>
+					<min value="0"/>
+					<max value="2"/>
+					<description>0: apply torque for every bullet | 1: only apply new torque if previous has finished | 2: Only apply new torque if its spin direction is different from previous torque</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueAlwaysSpine3</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>always apply torques to spine3 instead of actual part hit</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueDelay</name>
+					<type>float</type>
+					<init>0.02</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time from hit before torques are being applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torquePeriod</name>
+					<type>float</type>
+					<init>0.180</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>duration of torque</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueGain</name>
+					<type>float</type>
+					<init>6.50</init>
+					<min value="0.00"/>
+					<max value="10.00"/>
+					<description>multiplies impulse magnitude to arrive at torque that is applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueCutoff</name>
+					<type>float</type>
+					<init>0.20</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>minimum ratio of impulse that remains after converting to torque (if in strength-proportional mode)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>torqueReductionPerTick</name>
+					<type>float</type>
+					<init>0.05</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>ratio of torque for next tick (e.g. 1.0: not reducing over time, 0.9: each tick torque is reduced by 10%)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>liftGain</name>
+					<type>float</type>
+					<init>0.35</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of lift (directly multiplies torque axis to give lift force)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulseDelay</name>
+					<type>float</type>
+					<init>0.050000</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>time after impulse is applied that counter impulse is applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulseMag</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of the original impulse that is countered</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterAfterMagReached</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>applies the counter impulse counterImpulseDelay(secs) after counterImpulseMag of the Impulse has been applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>doCounterImpulse</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>add a counter impulse to the pelvis</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>counterImpulse2Hips</name>
+					<type>float</type>
+					<init>0.75</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount of the counter impulse applied to hips - the rest is applied to the part originally hit</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseNoBalMult</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the dynamicBalance is not OK.  1.0 means this functionality is not applied.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabStart</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabEnd</name>
+					<type>float</type>
+					<init>5.00</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseBalStabMult</name>
+					<type>float</type>
+					<init>0.75</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% LE Start to impulseBalStabMult*100% GT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngStart</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: Start GT End.  This the dot of hip2Head with up.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngEnd</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: Start GT End.  This the dot of hip2Head with up.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseSpineAngMult</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% GE Start to impulseSpineAngMult*100% LT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelStart</name>
+					<type>float</type>
+					<init>2.00</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelEnd</name>
+					<type>float</type>
+					<init>4.00</init>
+					<min value="0.00"/>
+					<max value="100.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: Start LT End</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseVelMult</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>100% LE Start to impulseVelMult*100% GT End. NB: leaving this as 1.0 means this functionality is not applied and Start and End have no effect.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMult</name>
+					<type>float</type>
+					<init>0.90</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the character is airborne and dynamicBalance is OK and impulse is above impulseAirMultStart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMultStart</name>
+					<type>float</type>
+					<init>10.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this value scale it by impulseAirMult</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirMax</name>
+					<type>float</type>
+					<init>50.0</init>
+					<min value="0.00"/>
+					<description>amount to clamp impulse to if character is airborne  and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirApplyAbove</name>
+					<type>float</type>
+					<init>150.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this amount then do not scale/clamp just let it through as is - it's a shotgun or cannon</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseAirOn</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>scale and/or clamp impulse if the character is airborne and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMult</name>
+					<type>float</type>
+					<init>0.85</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>amount to scale impulse by if the character is contacting with one foot only and dynamicBalance is OK and impulse is above impulseAirMultStart</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMultStart</name>
+					<type>float</type>
+					<init>15.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this value scale it by impulseOneLegMult</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegMax</name>
+					<type>float</type>
+					<init>60.0</init>
+					<min value="0.00"/>
+					<description>amount to clamp impulse to if character is contacting with one leg only  and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegApplyAbove</name>
+					<type>float</type>
+					<init>180.0</init>
+					<min value="0.00"/>
+					<description>if impulse is above this amount then do not scale/clamp just let it through as is - it's a shotgun or cannon</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>impulseOneLegOn</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>scale and/or clamp impulse if the character is contacting with one leg only and dynamicBalance is OK</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatio</name>
+					<type>float</type>
+					<init>0.750</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbLowerShare</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>rigid body response is shared between the upper and lower body (rbUpperShare = 1-rbLowerShare). rbLowerShare=0.5 gives upper and lower share scaled by mass.  i.e. if 70% ub mass and 30% lower mass then rbLowerShare=0.5 gives actualrbShare of 0.7ub and 0.3lb. rbLowerShare GT 0.5 scales the ub share down from 0.7 and the lb up from 0.3.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMoment</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArm</name>
+					<type>float</type>
+					<init>1.20</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArm</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatioAirborne</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if Airborne: 0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMomentAirborne</name>
+					<type>float</type>
+					<init>0.900</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if Airborne: 0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArmAirborne</name>
+					<type>float</type>
+					<init>1.40</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if Airborne: Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArmAirborne</name>
+					<type>float</type>
+					<init>1.70</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if Airborne: Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbRatioOneLeg</name>
+					<type>float</type>
+					<init>0.800</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if only one leg in contact: 0.0 no rigidBody response, 0.5 half partForce half rigidBody, 1.0 = no partForce full rigidBody</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMomentOneLeg</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>if only one leg in contact: 0.0 only force, 0.5 = force and half the rigid body moment applied, 1.0 = force and full rigidBody moment</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxTwistMomentArmOneLeg</name>
+					<type>float</type>
+					<init>1.30</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if only one leg in contact: Maximum twist arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbMaxBroomMomentArmOneLeg</name>
+					<type>float</type>
+					<init>1.60</init>
+					<min value="0.0"/>
+					<max value="2.0"/>
+					<description>if only one leg in contact: Maximum broom((everything but the twist) arm moment of bullet applied</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbTwistAxis</name>
+					<type>int</type>
+					<init>1</init>
+					<min value="0"/>
+					<max value="1"/>
+					<description>Twist axis 0=World Up, 1=CharacterCOM up</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rbPivot</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>if false pivot around COM always, if true change pivot depending on foot contact:  to feet centre if both feet in contact, or foot position if 1 foot in contact or COM position if no feet in contact</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureLimits</name>
+			<description>configureLimits:  Enable/disable/edit character limits in real time.  This adjusts limits in RAGE-native space and will *not* reorient the joint.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>mask</name>
+					<type>string</type>
+					<init>fb</init>
+					<description>Two character body-masking value, bitwise joint mask or bitwise logic string of two character body-masking value  for joint limits to configure. Ignored if index != -1.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>enable</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>If false, disable (set all to PI, -PI) limits.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>toDesired</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>If true, set limits to accommodate current desired angles</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>restore</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>Return to cached defaults?</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>toCurAnimation</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>If true, set limits to the current animated limits</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>index</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>Index of effector to configure.  Set to -1 to use mask.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>lean1</name>
+					<type>float</type>
+					<init>1.570796</init>
+					<min value="0.0"/>
+					<max value="3.141593"/>
+					<description>Custom limit values to use if not setting limits to desired. Limits are RAGE-native, not NM-wrapper-native.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>lean2</name>
+					<type>float</type>
+					<init>1.570796</init>
+					<min value="0.0"/>
+					<max value="3.141593"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>twist</name>
+					<type>float</type>
+					<init>1.570796</init>
+					<min value="0.0"/>
+					<max value="3.141593"/>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>margin</name>
+					<type>float</type>
+					<init>0.250000</init>
+					<min value="0.0"/>
+					<max value="3.141593"/>
+					<description>Joint limit margin to add to current animation limits when using those to set runtime limits.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureSoftLimit</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>index</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="3"/>
+					<description>Select limb that the soft limit is going to be applied to</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stiffness</name>
+					<type>float</type>
+					<init>10.00</init>
+					<min value="0.00"/>
+					<max value="30.00"/>
+					<description>Stiffness of the soft limit. Parameter is used to calculate spring term that contributes to the desired acceleration.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>damping</name>
+					<type>float</type>
+					<init>0.95</init>
+					<min value="0.90"/>
+					<max value="1.10"/>
+					<description>Damping of the soft limit. Parameter is used to calculate damper term that contributes to the desired acceleration. To have the system critically dampened set it to 1.0.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>limitAngle</name>
+					<type>float</type>
+					<init>0.50</init>
+					<min value="0.00"/>
+					<max value="6.283185"/>
+					<description>Soft limit angle. Positive angle in RAD, measured relatively either from hard limit maxAngle (approach direction = -1) or minAngle (approach direction = 1). This angle will be clamped if outside the joint hard limit range.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>approachDirection</name>
+					<type>int</type>
+					<init>1</init>
+					<min value="-1"/>
+					<max value="1"/>
+					<description>Limit angle can be measured relatively to joints hard limit minAngle or maxAngle. Set approachDirection to +1 to measure soft limit angle relatively to hard limit minAngle that corresponds to the maximum stretch of the elbow. Set it to -1 to measure soft limit angle relatively to hard limit maxAngle that corresponds to the maximum stretch of the knee.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velocityScaled</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Scale stiffness based on character angular velocity.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureShotInjuredArm</name>
+			<description>configureShotInjuredArm:  This single message allows you to configure the injured arm reaction during shot</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>injuredArmTime</name>
+					<type>float</type>
+					<init>0.500</init>
+					<min value="0.00"/>
+					<max value="2.00"/>
+					<description>length of the reaction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>hipYaw</name>
+					<type>float</type>
+					<init>1.20</init>
+					<min value="-2.00"/>
+					<max value="2.00"/>
+					<description>Amount of hip twist.  (Negative values twist into bullet direction - probably not what is wanted)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>hipRoll</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="-2.00"/>
+					<max value="2.00"/>
+					<description>Amount of hip roll</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>forceStepExtraHeight</name>
+					<type>float</type>
+					<init>0.120</init>
+					<min value="0.00"/>
+					<max value="0.70"/>
+					<description>Additional height added to stepping foot</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>forceStep</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>force a step to be taken whether pushed out of balance or not</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>stepTurn</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>turn the character using the balancer</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velMultiplierStart</name>
+					<type>float</type>
+					<init>2.0</init>
+					<min value="0.00"/>
+					<max value="20.00"/>
+					<description>Start velocity where parameters begin to be ramped down to zero linearly</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velMultiplierEnd</name>
+					<type>float</type>
+					<init>8.0</init>
+					<min value="1.00"/>
+					<max value="40.00"/>
+					<description>End velocity of ramp where parameters are scaled to zero</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velForceStep</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.00"/>
+					<max value="20.00"/>
+					<description>Velocity above which a step is not forced</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velStepTurn</name>
+					<type>float</type>
+					<init>1.50</init>
+					<min value="0.00"/>
+					<max value="20.00"/>
+					<description>Velocity above which a stepTurn is not asked for</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>velScales</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Use the velocity scaling parameters.  Tune for standing still then use velocity scaling to make sure a running character stays balanced (the turning tends to make the character fall over more at speed)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureShotInjuredLeg</name>
+			<description>configureShotInjuredLeg:  This single message allows you to configure the injured leg reaction during shot</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>timeBeforeCollapseWoundLeg</name>
+					<type>float</type>
+					<init>0.15</init>
+					<min value="0.00"/>
+					<max value="10.00"/>
+					<description>time before a wounded leg is set to be weak and cause the character to collapse</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjuryTime</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.00"/>
+					<max value="2.00"/>
+					<description>Leg inury duration (reaction to being shot in leg)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legForceStep</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>force a step to be taken whether pushed out of balance or not</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legLimpBend</name>
+					<type>float</type>
+					<init>0.40</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Bend the legs via the balancer by this amount if stepping on the injured leg. 0.2 seems a good default</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legLiftTime</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.00"/>
+					<max value="2.00"/>
+					<description>Leg lift duration (reaction to being shot in leg) (lifting happens when not stepping with other leg)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjury</name>
+					<type>float</type>
+					<init>0.75</init>
+					<min value="0.00"/>
+					<max value="1.00"/>
+					<description>Leg injury - leg strength is reduced</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjuryHipPitch</name>
+					<type>float</type>
+					<init>0.35</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>Leg injury bend forwards amount when not lifting leg</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjuryLiftHipPitch</name>
+					<type>float</type>
+					<init>0.50</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>Leg injury bend forwards amount when lifting leg (lifting happens when not stepping with other leg)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjurySpineBend</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>Leg injury bend forwards amount when not lifting leg</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legInjuryLiftSpineBend</name>
+					<type>float</type>
+					<init>0.45</init>
+					<min value="-1.00"/>
+					<max value="1.00"/>
+					<description>Leg injury bend forwards amount when lifting leg (lifting happens when not stepping with other leg)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>defineAttachedObject</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>partIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<max value="21"/>
+					<description>index of part to attach to</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>objectMass</name>
+					<type>float</type>
+					<init>0.000</init>
+					<min value="0.0"/>
+					<description>mass of the attached object</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>worldPos</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>world position of attached object's centre of mass. must be updated each frame.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>forceToBodyPart</name>
+			<description>forceToBodyPart:  Apply an impulse to a named body part</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>partIndex</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="28"/>
+					<description>part or link or bound index</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>force</name>
+					<type>vector3</type>
+					<init>0.00, -80.00, 0.00</init>
+					<min value="-100000.0"/>
+					<max value="100000.0"/>
+					<description>force to apply</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>forceDefinedInPartSpace</name>
+					<type>bool</type>
+					<init>false</init>
+					<description></description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>leanInDirection</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>dir</name>
+					<type>vector3</type>
+					<init>0.00, 0.00, 1.00</init>
+					<min value="0.0"/>
+					<description>direction to lean in</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>leanRandom</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmountMin</name>
+					<type>float</type>
+					<init>0.300</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>minimum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAmountMax</name>
+					<type>float</type>
+					<init>0.450</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>maximum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMin</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>min time until changing direction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMax</name>
+					<type>float</type>
+					<init>0.80</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>maximum time until changing direction</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>leanToPosition</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>pos</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>position to head towards</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>leanTowardsObject</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>offset</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<min value="-100.0"/>
+					<max value="100.0"/>
+					<description>offset from instance position added when calculating position to lean to</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>instanceIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>levelIndex of object to lean towards</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>boundIndex</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<description>boundIndex of object to lean towards (0 = just use instance coordinates)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>hipsLeanInDirection</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>dir</name>
+					<type>vector3</type>
+					<init>0.00, 0.00, 1.00</init>
+					<min value="0.0"/>
+					<description>direction to lean in</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>hipsLeanRandom</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmountMin</name>
+					<type>float</type>
+					<init>0.400</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>minimum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAmountMax</name>
+					<type>float</type>
+					<init>0.600</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>maximum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMin</name>
+					<type>float</type>
+					<init>1.00</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>min time until changing direction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMax</name>
+					<type>float</type>
+					<init>2.50</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>maximum time until changing direction</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>hipsLeanToPosition</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>pos</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>position to head towards</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>hipsLeanTowardsObject</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>offset</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<min value="-100.0"/>
+					<max value="100.0"/>
+					<description>offset from instance position added when calculating position to lean to</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>instanceIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>levelIndex of object to lean hips towards</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>boundIndex</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<description>boundIndex of object to lean hips towards (0 = just use instance coordinates)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>forceLeanInDirection</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-1.0"/>
+					<max value="1.0"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>dir</name>
+					<type>vector3</type>
+					<init>0.00, 0.00, 1.00</init>
+					<min value="0.0"/>
+					<description>direction to lean in</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>bodyPart</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="21"/>
+					<description>body part that the force is applied to</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>forceLeanRandom</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmountMin</name>
+					<type>float</type>
+					<init>0.400</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>minimum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>leanAmountMax</name>
+					<type>float</type>
+					<init>0.600</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>maximum amount of lean</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMin</name>
+					<type>float</type>
+					<init>1.00</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>min time until changing direction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>changeTimeMax</name>
+					<type>float</type>
+					<init>2.50</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>maximum time until changing direction</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>bodyPart</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="21"/>
+					<description>body part that the force is applied to</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>forceLeanToPosition</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>pos</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>position to head towards</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>bodyPart</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="21"/>
+					<description>body part that the force is applied to</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>forceLeanTowardsObject</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>leanAmount</name>
+					<type>float</type>
+					<init>0.350</init>
+					<min value="-0.50"/>
+					<max value="0.50"/>
+					<description>amount of lean, 0 to about 0.5. -ve will move away from the target.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>offset</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<min value="-100.0"/>
+					<max value="100.0"/>
+					<description>offset from instance position added when calculating position to lean to</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>instanceIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>levelIndex of object to move towards</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>boundIndex</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<description>boundIndex of object to move towards (0 = just use instance coordinates)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>bodyPart</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="21"/>
+					<description>body part that the force is applied to</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>setStiffness</name>
+			<description>setStiffness:  Use this message to manually set the body stiffness values -before using Active Pose to drive to an animated pose, for example.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>bodyStiffness</name>
+					<type>float</type>
+					<init>8.000</init>
+					<min value="2.0"/>
+					<max value="20.0"/>
+					<description>stiffness of whole character</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>damping</name>
+					<type>float</type>
+					<init>0.850</init>
+					<min value="0.0"/>
+					<max value="3.0"/>
+					<description>damping amount, less is underdamped</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>mask</name>
+					<type>string</type>
+					<init>fb</init>
+					<description>Two character body-masking value, bitwise joint mask or bitwise logic string of two character body-masking value  (see Active Pose notes for possible values)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>setMuscleStiffness</name>
+			<description>setMuscleStiffness:  Use this message to manually set the muscle stiffness values -before using Active Pose to drive to an animated pose, for example.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>muscleStiffness</name>
+					<type>float</type>
+					<init>0.600</init>
+					<min value="0.0"/>
+					<max value="20.0"/>
+					<description>muscle stiffness of joint/s</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>mask</name>
+					<type>string</type>
+					<init>fb</init>
+					<description>Two character body-masking value, bitwise joint mask or bitwise logic string of two character body-masking value  (see Active Pose notes for possible values)</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>setWeaponMode</name>
+			<description>setWeaponMode:  Use this message to set the character's weapon mode.  This is an alternativeto the setWeaponMode public function.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>weaponMode</name>
+					<type>int</type>
+					<init>5</init>
+					<min value="-1"/>
+					<max value="6"/>
+					<description>Weapon mode. kNone = -1, kPistol = 0, kDual = 1, kRifle = 2, kSidearm = 3, kPistolLeft = 4, kPistolRight = 5. See WeaponMode enum in NmRsUtils.h and -1 from that.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>registerWeapon</name>
+			<description>registerWeapon:  Use this message to register weapon.  This is an alternativeto the registerWeapon public function.</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>hand</name>
+					<type>int</type>
+					<init>1</init>
+					<min value="0"/>
+					<max value="1"/>
+					<description>What hand the weapon is in. LeftHand = 0, RightHand = 1</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>levelIndex</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>Level index of the weapon</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>constraintHandle</name>
+					<type>int</type>
+					<init>-1</init>
+					<min value="-1"/>
+					<description>pointer to the hand-gun constraint handle</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToHandA</name>
+					<type>vector3</type>
+					<init>1.00, 0.00, 0.00</init>
+					<min value="0.00"/>
+					<description>A vector of the gunToHand matrix.  The gunToHandMatrix is the desired gunToHandMatrix in the aimingPose. (The gunToHandMatrix when pointGun starts can be different so will be blended to this desired one)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToHandB</name>
+					<type>vector3</type>
+					<init>0.00, 1.00, 0.00</init>
+					<min value="0.00"/>
+					<description>B vector of the gunToHand matrix</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToHandC</name>
+					<type>vector3</type>
+					<init>0.00, 0.00, 1.00</init>
+					<min value="0.00"/>
+					<description>C vector of the gunToHand matrix</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToHandD</name>
+					<type>vector3</type>
+					<init>0.00, 0.00, 0.00</init>
+					<min value="0.00"/>
+					<description>D vector of the gunToHand matrix</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToMuzzleInGun</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>Gun centre to muzzle expressed in gun co-ordinates.  To get the line of sight/barrel of the gun. Assumption: the muzzle direction is always along the same primary axis of the gun.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunToButtInGun</name>
+					<type>vector3</type>
+					<init>0, 0, 0</init>
+					<description>Gun centre to butt expressed in gun co-ordinates.  The gun pivots around this point when aiming</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>shotRelax</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>relaxPeriodUpper</name>
+					<type>float</type>
+					<init>3.500</init>
+					<min value="0.0"/>
+					<max value="40.0"/>
+					<description>time over which to relax to full relaxation for upper body</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>relaxPeriodLower</name>
+					<type>float</type>
+					<init>0.800</init>
+					<min value="0.0"/>
+					<max value="40.0"/>
+					<description>time over which to relax to full relaxation for lower body</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>fireWeapon</name>
+			<description>fireWeapon:  One shot message apply a force to the hand as we fire the gun that should be in this hand</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>firedWeaponStrength</name>
+					<type>float</type>
+					<init>1500.0</init>
+					<min value="0.0"/>
+					<max value="10000.0"/>
+					<description>The force of the gun.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>gunHandEnum</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="1"/>
+					<description>Which hand in the gun in, 0 = left, 1 = right.</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>applyFireGunForceAtClavicle</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>Should we apply some of the force at the shoulder. Force double handed weapons (Ak47 etc).</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>inhibitTime</name>
+					<type>float</type>
+					<init>0.25</init>
+					<min value="0.0"/>
+					<max value="10.0"/>
+					<description>Minimum time before next fire impulse</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>direction</name>
+					<vector3>0, 0, 0</vector3>
+					<description>direction of impulse in gun frame</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>split</name>
+					<type>float</type>
+					<init>0.30</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>Split force between hand and clavicle when applyFireGunForceAtClavicle is true. 1 = all hand, 0 = all clavicle.</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>configureConstraints</name>
+			<description>configureConstraints:  One shot to give state of constraints on character and response to constraints</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>handCuffs</name>
+					<type>bool</type>
+					<init>false</init>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>handCuffsBehindBack</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>not implemented</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>legCuffs</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>not implemented</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>rightDominant</name>
+					<type>bool</type>
+					<init>false</init>
+					<description></description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>passiveMode</name>
+					<type>int</type>
+					<init>0</init>
+					<min value="0"/>
+					<max value="5"/>
+					<description>0 setCurrent, 1= IK to dominant, (2=pointGunLikeIK //not implemented)</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>bespokeBehaviour</name>
+					<type>bool</type>
+					<init>false</init>
+					<description>not implemented</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>blend2ZeroPose</name>
+					<type>float</type>
+					<init>0</init>
+					<min value="0.0"/>
+					<max value="1.0"/>
+					<description>Blend Arms to zero pose</description>
+				</Item>
+			</params>
+		</Item>
+		<Item type="rage__NMBehavior">
+			<name>stayUpright</name>
+			<description>... (check docs)</description>
+			<params>
+				<Item type="rage__NMParam">
+					<name>useForces</name>
+					<type>bool</type>
+					<init>true</init>
+					<description>enable force based constraint</description>
+				</Item>
+				<Item type="rage__NMParam">
+					<name>useTorques</name>
+					<type>bool</type>
+					<init>true</init>
+				</Item>
+			</params>
+		</Item>
+	</behaviors>
+</rage__NMBehaviorPool>
