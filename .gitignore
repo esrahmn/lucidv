@@ -12,3 +12,13 @@ build/
 __pycache__/
 *.pyc
 .mangohud/
+
+# Local agent config (personal tooling paths)
+/.agents/
+/.freebuff/
+/bridge/
+/.vscode/
+# Local tooling and repository metadata
+/ghrepo.json
+/scripts/gtav_mcp.py
+/scripts/menyoo_capture.py
