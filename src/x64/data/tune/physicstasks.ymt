@@ -458,14 +458,14 @@
    </CamAttachPositionWeights>
    <SpActivationModifiers>
     <BumpedByCar value="1" />
-    <BumpedByCarFriendly value="1.0" />
+    <BumpedByCarFriendly value="1.2" />
     <PlayerBumpedByCar value="1" />
     <MinVehicleWarning value="3.5" />
     <BumpedByPedMinVel value="1.1" />
     <BumpedByPedMinDotVel value="0.7" />
-    <BumpedByPed value="3.0" />
+    <BumpedByPed value="5.0" />
     <BumpedByPlayerRagdoll value="1" />
-    <BumpedByPedRagdoll value="1.5" />
+    <BumpedByPedRagdoll value="2.0" />
     <BumpedByPedFriendly value="1" />
     <BumpedByPedIsQuadruped value="1.6" />
     <BumpedByObject value="1" />
@@ -3579,9 +3579,9 @@
    <ForceUnderVehicle value="false" />
    <ForceOverVehicle value="true" />
    <ChestForcePitch value="1" />
-   <AllowWarningActivations value="false" />
-   <LowVelocityReactionThreshold value="1.2" />
-   <FallingSpeedForHighFall value="10.0" />
+   <AllowWarningActivations value="true" />
+   <LowVelocityReactionThreshold value="2.2" />
+   <FallingSpeedForHighFall value="13.5" />
    <VehicleCollisionElasticityMult value="1.45" />
    <VehicleCollisionFrictionMult value="1.05" />
    <VehicleCollisionNormalPitchOverVehicle value="0" />
@@ -3650,7 +3650,7 @@
         <Name>braceOnImpact</Name>
         <Value value="true" />
        </Item>
-      <Item type="CNmParameterBool"><Name>newBrace</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>reachAbsorbtionTime</Name><Value value="0.35" /></Item><Item type="CNmParameterFloat"><Name>bodyStiffness</Name><Value value="9.5" /></Item><Item type="CNmParameterBool"><Name>grabDontLetGo</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>moveAway</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>moveAwayAmount</Name><Value value="0.5" /></Item><Item type="CNmParameterFloat"><Name>moveAwayLean</Name><Value value="-0.2" /></Item><Item type="CNmParameterInt"><Name>rollType</Name><Value value="0" /></Item><Item type="CNmParameterBool"><Name>snapImpacts</Name><Value value="true" /></Item></Params>
+      <Item type="CNmParameterBool"><Name>newBrace</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>reachAbsorbtionTime</Name><Value value="0.35" /></Item><Item type="CNmParameterFloat"><Name>bodyStiffness</Name><Value value="9.5" /></Item><Item type="CNmParameterBool"><Name>grabDontLetGo</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>moveAway</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>moveAwayAmount</Name><Value value="0.45" /></Item><Item type="CNmParameterFloat"><Name>moveAwayLean</Name><Value value="-0.25" /></Item><Item type="CNmParameterInt"><Name>rollType</Name><Value value="0" /></Item><Item type="CNmParameterBool"><Name>snapImpacts</Name><Value value="true" /></Item></Params>
       <ForceNewMessage value="false" />
       <TaskMessage value="false" />
      </Item>
@@ -3659,13 +3659,13 @@
       <Params>
        <Item type="CNmParameterBool">
         <Name>start</Name>
-        <Value value="true" />
+        <Value value="false" />
        </Item>
        <Item type="CNmParameterBool">
         <Name>upperBodyReaction</Name>
         <Value value="true" />
        </Item>
-      <Item type="CNmParameterInt"><Name>stepsTillStartEnd</Name><Value value="6" /></Item><Item type="CNmParameterFloat"><Name>lowerBodyStiffness</Name><Value value="9.5" /></Item></Params>
+      <Item type="CNmParameterInt"><Name>stepsTillStartEnd</Name><Value value="3" /></Item><Item type="CNmParameterFloat"><Name>lowerBodyStiffness</Name><Value value="10.5" /></Item></Params>
       <ForceNewMessage value="false" />
       <TaskMessage value="false" />
      </Item>
@@ -3879,12 +3879,12 @@
       <Params>
        <Item type="CNmParameterResetMessage">
         <Name>reset</Name>
-       <Value value="false" /></Item>
+       </Item>
        <Item type="CNmParameterBool">
         <Name>start</Name>
-        <Value value="true" />
+        <Value value="false" />
        </Item>
-      <Item type="CNmParameterBool"><Name>upperBodyReaction</Name><Value value="true" /></Item></Params>
+      </Params>
       <ForceNewMessage value="false" />
       <TaskMessage value="false" />
      </Item>
@@ -4679,7 +4679,7 @@
       <Params>
        <Item type="CNmParameterBool">
         <Name>start</Name>
-        <Value value="true" />
+        <Value value="false" />
        </Item>
        <Item type="CNmParameterBool">
         <Name>upperBodyReaction</Name>
@@ -7729,7 +7729,7 @@
         <Params>
          <Item type="CNmParameterFloat">
           <Name>snapMag</Name>
-          <Value value="1.0" />
+          <Value value="1.35" />
          </Item>
          <Item type="CNmParameterBool">
           <Name>start</Name>
@@ -7863,7 +7863,7 @@
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>
-      <Item type="CNmMessage"><Name>shotConfigureArms</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="0" /></Item><Item type="CNmParameterInt"><Name>releaseWound</Name><Value value="1" /></Item><Item type="CNmParameterFloat"><Name>alwaysReachTime</Name><Value value="1.3" /></Item></Params></Item><Item type="CNmMessage"><Name>shotShockSpin</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>addShockSpin</Name><Value value="false" /></Item></Params></Item></Messages>
+      <Item type="CNmMessage"><Name>shotConfigureArms</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="0" /></Item><Item type="CNmParameterInt"><Name>releaseWound</Name><Value value="1" /></Item><Item type="CNmParameterFloat"><Name>alwaysReachTime</Name><Value value="1.3" /></Item></Params></Item></Messages>
      </Item>
      <Item type="CNmTuningSet" key="BAT_SMASH">
       <Id>BAT_SMASH</Id>
@@ -11480,7 +11480,7 @@
    <iShotMaxTimeBetweenFireGun value="500" />
    <iShotMaxBlindFireTimeL value="500" />
    <iShotMaxBlindFireTimeH value="1000" />
-   <BlendOutDelayStanding value="120" />
+   <BlendOutDelayStanding value="50" />
    <BlendOutDelayBalanceFailed value="600" />
    <fShotBlindFireProbability value="0.3" />
    <fShotWeaponAngleToFireGun value="0.9" />
@@ -11522,8 +11522,8 @@
     <RapidFireBoostShotImpulseMult value="1" />
     <RapidFireBoostShotMinRandom value="3" />
     <RapidFireBoostShotMaxRandom value="3" />
-    <EqualizeAmount value="0.45" />
-    <COMImpulseScale value="0.9" />
+    <EqualizeAmount value="0.3" />
+    <COMImpulseScale value="0.52" />
     <COMImpulseComponent>RAGDOLL_SPINE0</COMImpulseComponent>
     <COMImpulseMaxRootVelocityMagnitude value="100" />
     <COMImpulseOnlyWhileBalancing value="true" />
@@ -11571,11 +11571,11 @@
     <BiasSideTime value="1000" />
    </HitRandomisationAutomatic>
    <StayUpright>
-    <HoldingWeaponBonus value="2.2" />
-    <UnarmedBonus value="2.2" />
-    <ArmouredBonus value="3.0" />
-    <MovingMultiplierBonus value="1.5" />
-    <HealthMultiplierBonus value="0.35" />
+    <HoldingWeaponBonus value="1.85" />
+    <UnarmedBonus value="1.85" />
+    <ArmouredBonus value="2.6" />
+    <MovingMultiplierBonus value="1.35" />
+    <HealthMultiplierBonus value="0.25" />
    </StayUpright>
    <ArmShot>
     <MinLookAtArmWoundTime value="25" />
@@ -11589,11 +11589,11 @@
    <FallingSpeedForHighFall value="45.0" />
    <ReduceDownedTimeByPerformanceTime value="true" />
    <MinimumDownedTime value="1800" />
-   <ChanceOfFallToKneesOnCollapse value="0.0" />
-   <ChanceOfFallToKneesAfterLastStand value="0.0" />
+   <ChanceOfFallToKneesOnCollapse value="0.2" />
+   <ChanceOfFallToKneesAfterLastStand value="0.45" />
    <ChanceForGutShotKnockdown value="0.0" />
-   <LastStandMaxTotalTime value="0.5" />
-   <LastStandMaxArmouredTotalTime value="0.5" />
+   <LastStandMaxTotalTime value="2.0" />
+   <LastStandMaxArmouredTotalTime value="2.6" />
    <RapidHitCount value="12" />
    <ArmouredRapidHitCount value="12" />
    <AllowArmouredLegShot value="true" />
@@ -11667,7 +11667,7 @@
          <Name>start</Name>
          <Value value="true" />
         </Item>
-       <Item type="CNmParameterBool"><Name>reachForWound</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredArm</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredLeg</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredLowerLegReach</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>allowInjuredThighReach</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>grabHoldTime</Name><Value value="8.0" /></Item><Item type="CNmParameterFloat"><Name>timeBeforeReachForWound</Name><Value value="0.04" /></Item><Item type="CNmParameterFloat"><Name>bodyStiffness</Name><Value value="10.2" /></Item><Item type="CNmParameterFloat"><Name>armStiffness</Name><Value value="9.5" /></Item><Item type="CNmParameterFloat"><Name>spineDamping</Name><Value value="1.0" /></Item><Item type="CNmParameterFloat"><Name>loosenessAmount</Name><Value value="0.4" /></Item><Item type="CNmParameterFloat"><Name>looseness4Stagger</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>looseness4Fall</Name><Value value="0.65" /></Item><Item type="CNmParameterFloat"><Name>exagDuration</Name><Value value="0.18" /></Item><Item type="CNmParameterFloat"><Name>exagMag</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>exagTwistMag</Name><Value value="0.55" /></Item><Item type="CNmParameterFloat"><Name>cpainDuration</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>cpainMag</Name><Value value="1.05" /></Item><Item type="CNmParameterFloat"><Name>cpainTwistMag</Name><Value value="0.45" /></Item><Item type="CNmParameterBool"><Name>useExtendedCatchFall</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>fling</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>spineBlendExagCPain</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>spineBlendZero</Name><Value value="0.4" /></Item><Item type="CNmParameterBool"><Name>stableHandsAndNeck</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>cpainSmooth2Time</Name><Value value="0.12" /></Item><Item type="CNmParameterFloat"><Name>cpainSmooth2Zero</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>exagSmooth2Zero</Name><Value value="0.2" /></Item><Item type="CNmParameterInt"><Name>fallingReaction</Name><Value value="1" /></Item><Item type="CNmParameterFloat"><Name>initialNeckStiffness</Name><Value value="10.0" /></Item><Item type="CNmParameterFloat"><Name>neckStiffness</Name><Value value="10.0" /></Item><Item type="CNmParameterFloat"><Name>kMult4Legs</Name><Value value="0.85" /></Item><Item type="CNmParameterFloat"><Name>minLegsLooseness</Name><Value value="0.45" /></Item><Item type="CNmParameterFloat"><Name>cStrUpperMin</Name><Value value="1.0" /></Item><Item type="CNmParameterFloat"><Name>cStrLowerMin</Name><Value value="1.0" /></Item></Params>
+       <Item type="CNmParameterBool"><Name>reachForWound</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredArm</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredLeg</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowInjuredLowerLegReach</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>allowInjuredThighReach</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>grabHoldTime</Name><Value value="1.8" /></Item><Item type="CNmParameterFloat"><Name>timeBeforeReachForWound</Name><Value value="0.04" /></Item><Item type="CNmParameterFloat"><Name>bodyStiffness</Name><Value value="10.2" /></Item><Item type="CNmParameterFloat"><Name>armStiffness</Name><Value value="9.5" /></Item><Item type="CNmParameterFloat"><Name>spineDamping</Name><Value value="1.0" /></Item><Item type="CNmParameterFloat"><Name>loosenessAmount</Name><Value value="0.4" /></Item><Item type="CNmParameterFloat"><Name>looseness4Stagger</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>looseness4Fall</Name><Value value="0.65" /></Item><Item type="CNmParameterFloat"><Name>exagDuration</Name><Value value="0.18" /></Item><Item type="CNmParameterFloat"><Name>exagMag</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>exagTwistMag</Name><Value value="0.55" /></Item><Item type="CNmParameterFloat"><Name>cpainDuration</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>cpainMag</Name><Value value="1.05" /></Item><Item type="CNmParameterFloat"><Name>cpainTwistMag</Name><Value value="0.45" /></Item><Item type="CNmParameterBool"><Name>useExtendedCatchFall</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>fling</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>spineBlendExagCPain</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>spineBlendZero</Name><Value value="0.4" /></Item><Item type="CNmParameterBool"><Name>stableHandsAndNeck</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>cpainSmooth2Time</Name><Value value="0.12" /></Item><Item type="CNmParameterFloat"><Name>cpainSmooth2Zero</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>exagSmooth2Zero</Name><Value value="0.2" /></Item><Item type="CNmParameterInt"><Name>fallingReaction</Name><Value value="1" /></Item><Item type="CNmParameterFloat"><Name>initialNeckStiffness</Name><Value value="10.0" /></Item><Item type="CNmParameterFloat"><Name>neckStiffness</Name><Value value="10.0" /></Item><Item type="CNmParameterFloat"><Name>kMult4Legs</Name><Value value="0.85" /></Item><Item type="CNmParameterFloat"><Name>minLegsLooseness</Name><Value value="0.45" /></Item><Item type="CNmParameterFloat"><Name>cStrUpperMin</Name><Value value="1.0" /></Item><Item type="CNmParameterFloat"><Name>cStrLowerMin</Name><Value value="1.0" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -11682,7 +11682,7 @@
          <Name>pointGun</Name>
          <Value value="true" />
         </Item>
-       <Item type="CNmParameterBool"><Name>brace</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>useArmsWindmill</Name><Value value="false" /></Item><Item type="CNmParameterInt"><Name>reachFalling</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachFallingWithOneHand</Name><Value value="3" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="1" /></Item><Item type="CNmParameterFloat"><Name>alwaysReachTime</Name><Value value="8.0" /></Item><Item type="CNmParameterInt"><Name>releaseWound</Name><Value value="0" /></Item><Item type="CNmParameterInt"><Name>reachWithOneHand</Name><Value value="0" /></Item><Item type="CNmParameterBool"><Name>allowLeftPistolRFW</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowRightPistolRFW</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rfwWithPistol</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>fling2</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rfwWithRifle</Name><Value value="false" /></Item></Params>
+       <Item type="CNmParameterBool"><Name>brace</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>useArmsWindmill</Name><Value value="false" /></Item><Item type="CNmParameterInt"><Name>reachFalling</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachFallingWithOneHand</Name><Value value="3" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="0" /></Item><Item type="CNmParameterFloat"><Name>alwaysReachTime</Name><Value value="1.3" /></Item><Item type="CNmParameterInt"><Name>releaseWound</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachWithOneHand</Name><Value value="0" /></Item><Item type="CNmParameterBool"><Name>allowLeftPistolRFW</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>allowRightPistolRFW</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rfwWithPistol</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>fling2</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rfwWithRifle</Name><Value value="false" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -11693,11 +11693,11 @@
          <Name>fallMult</Name>
          <Value value="2.2" />
         </Item>
-       <Item type="CNmParameterInt"><Name>maxSteps</Name><Value value="50" /></Item><Item type="CNmParameterFloat"><Name>maxBalanceTime</Name><Value value="20.0" /></Item><Item type="CNmParameterInt"><Name>extraSteps</Name><Value value="3" /></Item><Item type="CNmParameterBool"><Name>taperKneeStrength</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rampHipPitchOnFail</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>legStiffness</Name><Value value="10.8" /></Item><Item type="CNmParameterFloat"><Name>stepClampScale</Name><Value value="1.3" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeight</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThreshold</Name><Value value="0.92" /></Item><Item type="CNmParameterFloat"><Name>backwardsLeanCutoff</Name><Value value="0.9" /></Item><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>alwaysStepWithFarthest</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>stableLinSpeedThresh</Name><Value value="3.4" /></Item><Item type="CNmParameterFloat"><Name>stableRotSpeedThresh</Name><Value value="3.0" /></Item><Item type="CNmParameterFloat"><Name>useComDirTurnVelThresh</Name><Value value="1.9" /></Item><Item type="CNmParameterFloat"><Name>legsTogetherRestep</Name><Value value="0.1" /></Item><Item type="CNmParameterBool"><Name>balanceIndefinitely</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>failMustCollide</Name><Value value="false" /></Item><Item type="CNmParameterInt"><Name>fallType</Name><Value value="2" /></Item><Item type="CNmParameterFloat"><Name>dontStepTime</Name><Value value="0.0" /></Item><Item type="CNmParameterFloat"><Name>stepHeight</Name><Value value="0.24" /></Item><Item type="CNmParameterBool"><Name>stepIfInSupport</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>legsApartRestep</Name><Value value="0.22" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThresholdEnd</Name><Value value="0.92" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeightEnd</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>predictionTime</Name><Value value="0.15" /></Item><Item type="CNmParameterBool"><Name>ignoreFailure</Name><Value value="false" /></Item></Params>
+       <Item type="CNmParameterInt"><Name>maxSteps</Name><Value value="50" /></Item><Item type="CNmParameterFloat"><Name>maxBalanceTime</Name><Value value="20.0" /></Item><Item type="CNmParameterInt"><Name>extraSteps</Name><Value value="3" /></Item><Item type="CNmParameterBool"><Name>taperKneeStrength</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>rampHipPitchOnFail</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>legStiffness</Name><Value value="10.8" /></Item><Item type="CNmParameterFloat"><Name>stepClampScale</Name><Value value="1.2" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeight</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThreshold</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>backwardsLeanCutoff</Name><Value value="0.88" /></Item><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>alwaysStepWithFarthest</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>stableLinSpeedThresh</Name><Value value="3.4" /></Item><Item type="CNmParameterFloat"><Name>stableRotSpeedThresh</Name><Value value="3.0" /></Item><Item type="CNmParameterFloat"><Name>useComDirTurnVelThresh</Name><Value value="1.9" /></Item><Item type="CNmParameterFloat"><Name>legsTogetherRestep</Name><Value value="0.14" /></Item><Item type="CNmParameterBool"><Name>balanceIndefinitely</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>failMustCollide</Name><Value value="false" /></Item><Item type="CNmParameterInt"><Name>fallType</Name><Value value="2" /></Item><Item type="CNmParameterFloat"><Name>dontStepTime</Name><Value value="0.0" /></Item><Item type="CNmParameterFloat"><Name>stepHeight</Name><Value value="0.24" /></Item><Item type="CNmParameterBool"><Name>stepIfInSupport</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>legsApartRestep</Name><Value value="0.22" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThresholdEnd</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeightEnd</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>predictionTime</Name><Value value="0.15" /></Item><Item type="CNmParameterBool"><Name>ignoreFailure</Name><Value value="false" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
-     <Item type="CNmMessage"><Name>shotInGuts</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>shotInGuts</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>sigSpineAmount</Name><Value value="1.9" /></Item><Item type="CNmParameterFloat"><Name>sigNeckAmount</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>sigHipAmount</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>sigKneeAmount</Name><Value value="0.12" /></Item><Item type="CNmParameterFloat"><Name>sigPeriod</Name><Value value="2.4" /></Item><Item type="CNmParameterFloat"><Name>sigKneesOnset</Name><Value value="0.35" /></Item></Params></Item><Item type="CNmMessage"><Name>shotHeadLook</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>useHeadLook</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>headLookAtWoundMinTimer</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>headLookAtWoundMaxTimer</Name><Value value="3.5" /></Item></Params></Item><Item type="CNmMessage"><Name>highFall</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>bodyBalance</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>spineStiffness</Name><Value value="10.2" /></Item><Item type="CNmParameterFloat"><Name>armStiffness</Name><Value value="9.2" /></Item><Item type="CNmParameterFloat"><Name>elbow</Name><Value value="1.3" /></Item><Item type="CNmParameterFloat"><Name>braceDistance</Name><Value value="-1.0" /></Item><Item type="CNmParameterBool"><Name>moveWhenBracing</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>useBodyTurn</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>backwardsAutoTurn</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>stayUpright</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>useForces</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>forceStrength</Name><Value value="2.8" /></Item><Item type="CNmParameterFloat"><Name>forceFeetMult</Name><Value value="0.0" /></Item><Item type="CNmParameterBool"><Name>useTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>torqueStrength</Name><Value value="3.0" /></Item><Item type="CNmParameterBool"><Name>torqueOnlyInAir</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>velocityBased</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>torqueDamping</Name><Value value="3.4" /></Item><Item type="CNmParameterBool"><Name>turnTowardsBullets</Name><Value value="true" /></Item></Params></Item><Item type="CNmMessage"><Name>upperBodyFlinch</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>shotSnap</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snap</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>snapMag</Name><Value value="1.15" /></Item><Item type="CNmParameterInt"><Name>snapHipType</Name><Value value="1" /></Item><Item type="CNmParameterBool"><Name>snapSpine</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapNeck</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapHitPart</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapUseBulletDir</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapUseTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>snapMovingMult</Name><Value value="0.4" /></Item><Item type="CNmParameterBool"><Name>snapLeftLeg</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapRightLeg</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapPhasedLegs</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapLeftArm</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapRightArm</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>unSnapInterval</Name><Value value="0.06" /></Item><Item type="CNmParameterFloat"><Name>unSnapRatio</Name><Value value="0.5" /></Item></Params></Item><Item type="CNmMessage"><Name>shotShockSpin</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>addShockSpin</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>alwaysAddShockSpin</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>shockSpinMin</Name><Value value="45.0" /></Item><Item type="CNmParameterFloat"><Name>shockSpinMax</Name><Value value="75.0" /></Item><Item type="CNmParameterFloat"><Name>shockSpinDecayMult</Name><Value value="3.5" /></Item><Item type="CNmParameterFloat"><Name>shockSpinLiftForceMult</Name><Value value="0.0" /></Item></Params></Item><Item type="CNmMessage"><Name>configureBullets</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>impulseReductionPerShot</Name><Value value="0.05" /></Item><Item type="CNmParameterFloat"><Name>rbRatio</Name><Value value="0.2" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.05" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.12" /></Item><Item type="CNmParameterBool"><Name>impulseSpreadOverParts</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>impulsePeriod</Name><Value value="0.14" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.25" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.18" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item></Params></Item><Item type="CNmMessage"><Name>setFallingReaction</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>handsAndKnees</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>callRDS</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>antiPropWeak</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>grab</Name><Params><Item type="CNmParameterBool"><Name>dropWeaponIfNecessary</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>dropWeaponDistance</Name><Value value="0.0" /></Item></Params></Item></Messages>
+     <Item type="CNmMessage"><Name>shotInGuts</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>shotInGuts</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>sigSpineAmount</Name><Value value="1.9" /></Item><Item type="CNmParameterFloat"><Name>sigNeckAmount</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>sigHipAmount</Name><Value value="1.1" /></Item><Item type="CNmParameterFloat"><Name>sigKneeAmount</Name><Value value="0.12" /></Item><Item type="CNmParameterFloat"><Name>sigPeriod</Name><Value value="2.4" /></Item><Item type="CNmParameterFloat"><Name>sigKneesOnset</Name><Value value="0.35" /></Item></Params></Item><Item type="CNmMessage"><Name>shotHeadLook</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>useHeadLook</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>headLookAtWoundMinTimer</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>headLookAtWoundMaxTimer</Name><Value value="3.5" /></Item></Params></Item><Item type="CNmMessage"><Name>highFall</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>bodyBalance</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>spineStiffness</Name><Value value="10.2" /></Item><Item type="CNmParameterFloat"><Name>armStiffness</Name><Value value="9.2" /></Item><Item type="CNmParameterFloat"><Name>elbow</Name><Value value="1.3" /></Item><Item type="CNmParameterFloat"><Name>braceDistance</Name><Value value="-1.0" /></Item><Item type="CNmParameterBool"><Name>moveWhenBracing</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>useBodyTurn</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>backwardsAutoTurn</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>stayUpright</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>useForces</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>forceStrength</Name><Value value="2.5" /></Item><Item type="CNmParameterFloat"><Name>forceFeetMult</Name><Value value="0.0" /></Item><Item type="CNmParameterBool"><Name>useTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>torqueStrength</Name><Value value="2.6" /></Item><Item type="CNmParameterBool"><Name>torqueOnlyInAir</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>velocityBased</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>torqueDamping</Name><Value value="3.2" /></Item><Item type="CNmParameterBool"><Name>turnTowardsBullets</Name><Value value="true" /></Item></Params></Item><Item type="CNmMessage"><Name>upperBodyFlinch</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>shotSnap</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snap</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>snapMag</Name><Value value="1.15" /></Item><Item type="CNmParameterInt"><Name>snapHipType</Name><Value value="1" /></Item><Item type="CNmParameterBool"><Name>snapSpine</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapNeck</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapHitPart</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapUseBulletDir</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>snapUseTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>snapMovingMult</Name><Value value="0.4" /></Item><Item type="CNmParameterBool"><Name>snapLeftLeg</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapRightLeg</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapPhasedLegs</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapLeftArm</Name><Value value="false" /></Item><Item type="CNmParameterBool"><Name>snapRightArm</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>unSnapInterval</Name><Value value="0.06" /></Item><Item type="CNmParameterFloat"><Name>unSnapRatio</Name><Value value="0.5" /></Item></Params></Item><Item type="CNmMessage"><Name>shotShockSpin</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>addShockSpin</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>alwaysAddShockSpin</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>shockSpinMin</Name><Value value="22.0" /></Item><Item type="CNmParameterFloat"><Name>shockSpinMax</Name><Value value="42.0" /></Item><Item type="CNmParameterFloat"><Name>shockSpinDecayMult</Name><Value value="3.8" /></Item><Item type="CNmParameterFloat"><Name>shockSpinLiftForceMult</Name><Value value="0.0" /></Item></Params></Item><Item type="CNmMessage"><Name>configureBullets</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>impulseReductionPerShot</Name><Value value="0.05" /></Item><Item type="CNmParameterFloat"><Name>rbRatio</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.1" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.2" /></Item><Item type="CNmParameterBool"><Name>impulseSpreadOverParts</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>impulsePeriod</Name><Value value="0.14" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.35" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.25" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item></Params></Item><Item type="CNmMessage"><Name>setFallingReaction</Name><Params><Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>handsAndKnees</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>callRDS</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>antiPropWeak</Name><Value value="false" /></Item></Params></Item><Item type="CNmMessage"><Name>grab</Name><Params><Item type="CNmParameterBool"><Name>dropWeaponIfNecessary</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>dropWeaponDistance</Name><Value value="0.0" /></Item></Params></Item></Messages>
     </Base>
     <Melee>
      <Id>hash_60799945</Id>
@@ -13220,11 +13220,11 @@
         </Item>
         <Item type="CNmParameterInt">
          <Name>releaseWound</Name>
-         <Value value="0" />
+         <Value value="1" />
         </Item>
         <Item type="CNmParameterFloat">
          <Name>alwaysReachTime</Name>
-         <Value value="8.0" />
+         <Value value="1.4" />
         </Item>
         <Item type="CNmParameterFloat">
          <Name>AWSpeedMult</Name>
@@ -13254,7 +13254,7 @@
          <Name>rfwWithPistol</Name>
          <Value value="false" />
         </Item>
-       <Item type="CNmParameterInt"><Name>reachFalling</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachFallingWithOneHand</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="1" /></Item></Params>
+       <Item type="CNmParameterInt"><Name>reachFalling</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachFallingWithOneHand</Name><Value value="1" /></Item><Item type="CNmParameterInt"><Name>reachOnFloor</Name><Value value="0" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -13331,7 +13331,7 @@
         </Item>
         <Item type="CNmParameterFloat">
          <Name>grabHoldTime</Name>
-         <Value value="8.0" />
+         <Value value="1.6" />
         </Item>
         <Item type="CNmParameterBool">
          <Name>spineBlendExagCPain</Name>
@@ -13496,7 +13496,7 @@
          <Name>start</Name>
          <Value value="true" />
         </Item>
-       <Item type="CNmParameterBool"><Name>useForces</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>forceStrength</Name><Value value="2.6" /></Item><Item type="CNmParameterFloat"><Name>forceFeetMult</Name><Value value="0.0" /></Item><Item type="CNmParameterBool"><Name>useTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>torqueStrength</Name><Value value="2.8" /></Item><Item type="CNmParameterFloat"><Name>torqueDamping</Name><Value value="3.0" /></Item></Params>
+       <Item type="CNmParameterBool"><Name>useForces</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>forceStrength</Name><Value value="2.2" /></Item><Item type="CNmParameterFloat"><Name>forceFeetMult</Name><Value value="0.0" /></Item><Item type="CNmParameterBool"><Name>useTorques</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>torqueStrength</Name><Value value="2.4" /></Item><Item type="CNmParameterFloat"><Name>torqueDamping</Name><Value value="3.0" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -13513,9 +13513,9 @@
         </Item>
         <Item type="CNmParameterFloat">
          <Name>balanceAbortThreshold</Name>
-         <Value value="0.9" />
+         <Value value="0.88" />
         </Item>
-       <Item type="CNmParameterFloat"><Name>legStiffness</Name><Value value="10.6" /></Item><Item type="CNmParameterInt"><Name>maxSteps</Name><Value value="8" /></Item><Item type="CNmParameterFloat"><Name>maxBalanceTime</Name><Value value="4.5" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeight</Name><Value value="0.32" /></Item><Item type="CNmParameterBool"><Name>taperKneeStrength</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>dontStepTime</Name><Value value="0.0" /></Item><Item type="CNmParameterFloat"><Name>stepHeight</Name><Value value="0.22" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThresholdEnd</Name><Value value="0.9" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeightEnd</Name><Value value="0.32" /></Item><Item type="CNmParameterBool"><Name>ignoreFailure</Name><Value value="false" /></Item></Params>
+       <Item type="CNmParameterFloat"><Name>legStiffness</Name><Value value="10.6" /></Item><Item type="CNmParameterInt"><Name>maxSteps</Name><Value value="8" /></Item><Item type="CNmParameterFloat"><Name>maxBalanceTime</Name><Value value="4.5" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeight</Name><Value value="0.32" /></Item><Item type="CNmParameterBool"><Name>taperKneeStrength</Name><Value value="false" /></Item><Item type="CNmParameterFloat"><Name>dontStepTime</Name><Value value="0.0" /></Item><Item type="CNmParameterFloat"><Name>stepHeight</Name><Value value="0.22" /></Item><Item type="CNmParameterFloat"><Name>balanceAbortThresholdEnd</Name><Value value="0.88" /></Item><Item type="CNmParameterFloat"><Name>giveUpHeightEnd</Name><Value value="0.32" /></Item><Item type="CNmParameterBool"><Name>ignoreFailure</Name><Value value="false" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -16022,9 +16022,9 @@
        <Params>
         <Item type="CNmParameterFloat">
          <Name>rbRatio</Name>
-         <Value value="0.2" />
+         <Value value="0.32" />
         </Item>
-       <Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.25" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.18" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.05" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.12" /></Item></Params>
+       <Item type="CNmParameterBool"><Name>start</Name><Value value="true" /></Item><Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.35" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.25" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.1" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.2" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -16102,13 +16102,13 @@
        <Params>
         <Item type="CNmParameterFloat">
          <Name>rbRatio</Name>
-         <Value value="0.2" />
+         <Value value="0.32" />
         </Item>
         <Item type="CNmParameterBool">
          <Name>start</Name>
          <Value value="true" />
         </Item>
-       <Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.25" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.18" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.05" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.12" /></Item></Params>
+       <Item type="CNmParameterBool"><Name>loosenessFix</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.35" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.25" /></Item><Item type="CNmParameterBool"><Name>rbPivot</Name><Value value="true" /></Item><Item type="CNmParameterFloat"><Name>rbRatioAirborne</Name><Value value="0.1" /></Item><Item type="CNmParameterFloat"><Name>rbRatioOneLeg</Name><Value value="0.2" /></Item></Params>
        <ForceNewMessage value="false" />
        <TaskMessage value="false" />
       </Item>
@@ -16411,7 +16411,7 @@
      <Item type="CNmTuningSet" key="Mini">
       <Id>Mini</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -17085,7 +17085,7 @@
      <Item type="CNmTuningSet" key="normal">
       <Id>normal</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -17412,7 +17412,7 @@
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbRatio</Name>
-          <Value value="0.25" />
+          <Value value="0" />
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbMaxTwistMomentArm</Name>
@@ -17448,7 +17448,7 @@
          </Item>
          <Item type="CNmParameterBool">
           <Name>rbPivot</Name>
-          <Value value="true" />
+          <Value value="false" />
          </Item>
          <Item type="CNmParameterBool">
           <Name>start</Name>
@@ -17466,7 +17466,7 @@
           <Name>impulseAirMult</Name>
           <Value value="1" />
          </Item>
-        <Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.2" /></Item></Params>
+        </Params>
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>
@@ -17760,7 +17760,7 @@
      <Item type="CNmTuningSet" key="AutomaticSMG">
       <Id>AutomaticSMG</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -18103,7 +18103,7 @@
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbRatio</Name>
-          <Value value="0.25" />
+          <Value value="0" />
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbMaxTwistMomentArm</Name>
@@ -18139,7 +18139,7 @@
          </Item>
          <Item type="CNmParameterBool">
           <Name>rbPivot</Name>
-          <Value value="true" />
+          <Value value="false" />
          </Item>
          <Item type="CNmParameterBool">
           <Name>start</Name>
@@ -18153,7 +18153,7 @@
           <Name>liftGain</Name>
           <Value value="0" />
          </Item>
-        <Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.3" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.2" /></Item></Params>
+        </Params>
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>
@@ -18483,7 +18483,7 @@
      <Item type="CNmTuningSet" key="automatic">
       <Id>automatic</Id>
       <Priority value="20" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -18854,7 +18854,7 @@
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbRatio</Name>
-          <Value value="0.22" />
+          <Value value="0" />
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbMaxTwistMomentArm</Name>
@@ -18890,7 +18890,7 @@
          </Item>
          <Item type="CNmParameterBool">
           <Name>rbPivot</Name>
-          <Value value="true" />
+          <Value value="false" />
          </Item>
          <Item type="CNmParameterBool">
           <Name>start</Name>
@@ -18916,7 +18916,7 @@
           <Name>impulseAirMax</Name>
           <Value value="150" />
          </Item>
-        <Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.28" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.18" /></Item></Params>
+        </Params>
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>
@@ -19298,7 +19298,7 @@
      <Item type="CNmTuningSet" key="Sniper">
       <Id>Sniper</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -19794,7 +19794,7 @@
      <Item type="CNmTuningSet" key="Shotgun">
       <Id>Shotgun</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBullets</Name>
@@ -20248,7 +20248,7 @@
      <Item type="CNmTuningSet" key="AutomaticMG">
       <Id>AutomaticMG</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>shot</Name>
@@ -20516,7 +20516,7 @@
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbRatio</Name>
-          <Value value="0.2" />
+          <Value value="0" />
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbMaxTwistMomentArm</Name>
@@ -20566,7 +20566,7 @@
           <Name>liftGain</Name>
           <Value value="0" />
          </Item>
-        <Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.25" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.15" /></Item></Params>
+        </Params>
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>
@@ -21120,7 +21120,7 @@
      <Item type="CNmTuningSet" key="BurstFire">
       <Id>BurstFire</Id>
       <Priority value="5" />
-      <Enabled value="true" />
+      <Enabled value="false" />
       <Messages>
        <Item type="CNmMessage">
         <Name>configureBalance</Name>
@@ -21362,7 +21362,7 @@
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbRatio</Name>
-          <Value value="0.28" />
+          <Value value="0.5" />
          </Item>
          <Item type="CNmParameterFloat">
           <Name>rbMaxTwistMomentArm</Name>
@@ -21404,7 +21404,7 @@
           <Name>start</Name>
           <Value value="true" />
          </Item>
-        <Item type="CNmParameterFloat"><Name>rbLowerShare</Name><Value value="0.32" /></Item><Item type="CNmParameterFloat"><Name>rbMoment</Name><Value value="0.22" /></Item></Params>
+        </Params>
         <ForceNewMessage value="false" />
         <TaskMessage value="false" />
        </Item>

@@ -29,21 +29,15 @@ def main() -> int:
     print("-" * 110)
     for target in targets:
         src = lib.src_path(target)
-        is_new = target.get("new_file", False)
+        vanilla = lib.vanilla_path(target)
         if not src.exists():
             print(f"{target['path']:58} {'(missing)':14} {'-':14} ERROR src not built")
             failures += 1
             continue
         src_hash = lib.sha256_file(src)
-        if is_new:
-            # New file - no vanilla to compare with
-            vanilla_hash = None
-            src_tag = "src (new)"
-        else:
-            vanilla = lib.vanilla_path(target)
-            vanilla_hash = lib.sha256_file(vanilla)
-            src_tag = "src" if src_hash != vanilla_hash else "src=vanilla"
+        vanilla_hash = lib.sha256_file(vanilla)
         data, source_label, _msg = lib.extract_effective(target)
+        src_tag = "src" if src_hash != vanilla_hash else "src=vanilla"
         if data is None:
             print(f"{target['path']:58} {src_tag:14} {'-':14} MISSING ({source_label})")
             failures += 1
@@ -51,7 +45,7 @@ def main() -> int:
         installed_hash = lib.sha256_bytes(data)
         if installed_hash == src_hash:
             status = "OK (matches src)"
-        elif vanilla_hash is not None and installed_hash == vanilla_hash:
+        elif installed_hash == vanilla_hash:
             status = "VANILLA (src not installed)"
         else:
             status = "MISMATCH"

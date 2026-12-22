@@ -198,24 +198,6 @@
       "path": "common/data/action/definitions.meta",
       "archive": "update/update.rpf",
       "kind": "action_definitions_meta"
-    },
-    {
-      "path": "common/data/pediksettings.meta",
-      "archive": "common.rpf",
-      "kind": "pediksettings_meta",
-      "new_file": true
-    },
-    {
-      "path": "data/naturalmotion/behaviours.xml",
-      "archive": "common.rpf",
-      "kind": "nm_behaviours_xml",
-      "new_file": true
-    },
-    {
-      "path": "x64a/data/tune/iksolvers.ymt",
-      "archive": "x64a.rpf",
-      "kind": "iksolvers_ymt",
-      "new_file": true
     }
   ]
 }
