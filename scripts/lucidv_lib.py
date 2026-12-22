@@ -362,6 +362,85 @@ def apply_popcycle_edit(
             lines[idx] = new_line
 
 
+def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Remove acquaintance targets from one group in relationships.dat.
+
+    The group's relationship block starts after the `#` separator line.
+    ``op: remove_acquaintance`` removes the listed ``targets`` from the
+    group's ``relation`` line; a line with no remaining targets is deleted.
+    """
+    op = edit.get("op", "remove_acquaintance")
+    if op != "remove_acquaintance":
+        raise LucidVError(f"relationships: unsupported op {op!r}")
+    group = edit.get("group")
+    relation = edit.get("relation")
+    targets = edit.get("targets")
+    if not isinstance(group, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", group):
+        raise LucidVError(f"relationships: invalid 'group': {group!r}")
+    if relation not in ("Hate", "Dislike", "Like", "Respect"):
+        raise LucidVError(f"relationships: invalid 'relation': {relation!r}")
+    if not isinstance(targets, list) or not targets:
+        raise LucidVError("relationships: 'targets' must be a non-empty list")
+    normalized_targets: list[str] = []
+    for raw in targets:
+        if not isinstance(raw, str) or not re.fullmatch(r"[A-Z][A-Z0-9_]*", raw):
+            raise LucidVError(f"relationships: invalid target: {raw!r}")
+        if raw in normalized_targets:
+            raise LucidVError(f"relationships: duplicate target: {raw!r}")
+        normalized_targets.append(raw)
+
+    separator = next(
+        (i for i, line in enumerate(lines) if split_ending(line)[0].strip() == "#"),
+        None,
+    )
+    if separator is None:
+        raise LucidVError("relationships: missing '#' separator line")
+
+    group_matches: list[int] = []
+    for i in range(separator + 1, len(lines)):
+        body, _ending = split_ending(lines[i])
+        if body and not body[0].isspace() and body.rstrip() == group:
+            group_matches.append(i)
+    if len(group_matches) != 1:
+        raise LucidVError(
+            f"relationships: group {group!r} found {len(group_matches)} times, expected 1"
+        )
+    group_i = group_matches[0]
+    end = len(lines)
+    for j in range(group_i + 1, len(lines)):
+        body, _ending = split_ending(lines[j])
+        if body.strip() and not body[0].isspace():
+            end = j
+            break
+
+    relation_matches: list[int] = []
+    for j in range(group_i + 1, end):
+        body, _ending = split_ending(lines[j])
+        tokens = body.strip().split()
+        if tokens and tokens[0] == relation:
+            relation_matches.append(j)
+    if len(relation_matches) != 1:
+        raise LucidVError(
+            f"relationships: group {group!r} has {len(relation_matches)} "
+            f"{relation} lines, expected 1"
+        )
+    line_i = relation_matches[0]
+    body, ending = split_ending(lines[line_i])
+    indent = body[: len(body) - len(body.lstrip())]
+    tokens = body.strip().split()
+    remaining = tokens[1:]
+    for target in normalized_targets:
+        if target not in remaining:
+            raise LucidVError(
+                f"relationships: group {group!r} does not have {relation} target {target!r}"
+            )
+        remaining.remove(target)
+    if remaining:
+        lines[line_i] = f"{indent}{' '.join([relation] + remaining)}{ending}"
+    else:
+        del lines[line_i]
+
+
 def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:
     key = edit.get("key")
     if not key:
@@ -870,6 +949,8 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                     apply_visualsettings_edit(lines, edit)
                 elif target["kind"] == "popcycle":
                     apply_popcycle_edit(lines, edit, read_lines(base))
+                elif target["kind"] == "relationships":
+                    apply_relationships_edit(lines, edit)
                 else:
                     raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)

@@ -154,6 +154,13 @@ Edit rules:
     `max_scen_vehs`).
   - `op: restore` discards earlier popcycle edits and returns to the
     unmodified base snapshot.
+- **Ped relationships** (`common/data/relationships.dat`, `base: overlay`):
+  - The build starts from the saved overlay snapshot in `baseline/` (the
+    owner's pre-LucidV file) and keeps its formatting and line endings.
+  - `op: remove_acquaintance` with `group`, `relation` (`Hate`, `Dislike`,
+    `Like`, or `Respect`), and `targets`: removes those targets from the
+    group's relation line. Every target must be present, and the line is
+    deleted when no targets remain.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not

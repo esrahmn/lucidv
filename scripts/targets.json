@@ -142,6 +142,13 @@
       "archive": "update/update.rpf",
       "kind": "popcycle",
       "base": "overlay"
+    },
+    {
+      "path": "common/data/relationships.dat",
+      "archive": "update/update.rpf",
+      "kind": "relationships",
+      "base": "overlay",
+      "vanilla_from": "common.rpf/data/relationships.dat"
     }
   ]
 }

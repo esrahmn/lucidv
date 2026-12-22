@@ -1,0 +1,27 @@
+{
+  "id": "iter-096",
+  "description": "Bring the owner's pre-LucidV relationships.dat into the pipeline and remove FIREMAN's Hate toward all gangs so firefighters are neutral again.",
+  "edits": [
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "FIREMAN",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    }
+  ]
+}
