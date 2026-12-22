@@ -367,7 +367,7 @@ def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
 
     The group's relationship block starts after the `#` separator line.
     ``op: remove_acquaintance`` removes the listed ``targets`` from the
-    group's ``relation`` line; a line with no remaining targets is deleted.
+    group's ``relation`` lines; a line with no remaining targets is deleted.
     """
     op = edit.get("op", "remove_acquaintance")
     if op != "remove_acquaintance":
@@ -413,32 +413,36 @@ def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
             end = j
             break
 
-    relation_matches: list[int] = []
+    matched: list[dict[str, Any]] = []
     for j in range(group_i + 1, end):
-        body, _ending = split_ending(lines[j])
+        body, ending = split_ending(lines[j])
         tokens = body.strip().split()
         if tokens and tokens[0] == relation:
-            relation_matches.append(j)
-    if len(relation_matches) != 1:
+            indent = body[: len(body) - len(body.lstrip())]
+            matched.append(
+                {"index": j, "tokens": tokens, "indent": indent, "ending": ending}
+            )
+    if not matched:
         raise LucidVError(
-            f"relationships: group {group!r} has {len(relation_matches)} "
-            f"{relation} lines, expected 1"
+            f"relationships: group {group!r} has no {relation} line"
         )
-    line_i = relation_matches[0]
-    body, ending = split_ending(lines[line_i])
-    indent = body[: len(body) - len(body.lstrip())]
-    tokens = body.strip().split()
-    remaining = tokens[1:]
     for target in normalized_targets:
-        if target not in remaining:
+        for rec in matched:
+            if target in rec["tokens"][1:]:
+                rec["tokens"].remove(target)
+                break
+        else:
             raise LucidVError(
                 f"relationships: group {group!r} does not have {relation} target {target!r}"
             )
-        remaining.remove(target)
-    if remaining:
-        lines[line_i] = f"{indent}{' '.join([relation] + remaining)}{ending}"
-    else:
-        del lines[line_i]
+    for rec in matched:
+        if len(rec["tokens"]) > 1:
+            lines[rec["index"]] = (
+                f"{rec['indent']}{' '.join(rec['tokens'])}{rec['ending']}"
+            )
+    for rec in sorted(matched, key=lambda item: item["index"], reverse=True):
+        if len(rec["tokens"]) == 1:
+            del lines[rec["index"]]
 
 
 def apply_visualsettings_edit(lines: list[str], edit: dict[str, Any]) -> None:

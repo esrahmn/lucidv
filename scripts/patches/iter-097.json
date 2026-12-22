@@ -1,0 +1,111 @@
+{
+  "id": "iter-097",
+  "description": "Remove Hate toward all gang groups from COP, ARMY, SECURITY_GUARD, PRIVATE_SECURITY, and PRISONER so they stay neutral during gang wars; PRISONER keeps Hate PLAYER.",
+  "edits": [
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "COP",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "ARMY",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "SECURITY_GUARD",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "PRIVATE_SECURITY",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "PRISONER",
+      "relation": "Hate",
+      "targets": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    }
+  ]
+}
