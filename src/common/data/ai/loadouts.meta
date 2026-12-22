@@ -60,22 +60,16 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
               <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
+                <WeaponName>WEAPON_MICROSMG</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
+              <Chance value="0.100000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -84,11 +78,20 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
+              <Chance value="0.300000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_MICROSMG</WeaponName>
+                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.300000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -98,15 +101,6 @@
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -126,17 +120,20 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_MICROSMG</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.250000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SMG</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -154,7 +151,7 @@
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SMG</WeaponName>
+                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -168,16 +165,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.150000" />
             </Item>
           </Items>
         </Item>
@@ -824,26 +812,11 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_MICROSMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -861,25 +834,25 @@
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.300000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.150000" />
+              <Chance value="0.200000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.150000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -899,12 +872,6 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
@@ -914,7 +881,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.350000" />
+              <Chance value="0.500000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -932,7 +899,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -941,7 +908,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.100000" />
             </Item>
           </Items>
         </Item>
@@ -956,12 +923,6 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
@@ -971,7 +932,16 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
+              <Chance value="0.300000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -980,7 +950,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -998,16 +968,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.100000" />
+              <Chance value="0.150000" />
             </Item>
           </Items>
         </Item>
@@ -1022,101 +983,11 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
               <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.300000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.300000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_SMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-          </Items>
-        </Item>
-      </Items>
-    </Item>
-    <Item>
-      <Name>LOADOUT_MEXICAN</Name>
-      <Items>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_KNIFE</WeaponName>
-          <Ammo value="0" />
-          <Flags />
-          <ComponentNames />
-        </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
-        <Item type="CLoadOutRandom">
-          <Items>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_MICROSMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.300000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -1132,23 +1003,35 @@
               </Item>
               <Chance value="0.100000" />
             </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.350000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.350000" />
+            </Item>
           </Items>
         </Item>
       </Items>
     </Item>
     <Item>
-      <Name>LOADOUT_MEXICAN_L1</Name>
+      <Name>LOADOUT_MEXICAN</Name>
       <Items>
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_KNIFE</WeaponName>
           <Ammo value="0" />
           <Flags />
-          <ComponentNames />
-        </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1169,7 +1052,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1187,7 +1070,67 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
+              <Chance value="0.100000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
               <Chance value="0.200000" />
+            </Item>
+          </Items>
+        </Item>
+      </Items>
+    </Item>
+    <Item>
+      <Name>LOADOUT_MEXICAN_L1</Name>
+      <Items>
+        <Item type="CLoadOutWeapon">
+          <WeaponName>WEAPON_KNIFE</WeaponName>
+          <Ammo value="0" />
+          <Flags />
+          <ComponentNames />
+        </Item>
+        <Item type="CLoadOutRandom">
+          <Items>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_MICROSMG</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.500000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SMG</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.250000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.150000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.100000" />
             </Item>
           </Items>
         </Item>
@@ -1202,12 +1145,6 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
@@ -1217,7 +1154,16 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
+              <Chance value="0.300000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1226,7 +1172,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.150000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1244,16 +1190,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.100000" />
+              <Chance value="0.150000" />
             </Item>
           </Items>
         </Item>
@@ -1268,32 +1205,8 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.300000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.300000" />
-            </Item>
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_SMG</WeaponName>
@@ -1310,7 +1223,25 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.100000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.350000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.350000" />
             </Item>
           </Items>
         </Item>
@@ -1325,12 +1256,6 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
@@ -1340,7 +1265,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.300000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1358,7 +1283,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.150000" />
+              <Chance value="0.200000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1372,15 +1297,6 @@
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.150000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
@@ -1400,12 +1316,6 @@
           <Flags />
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutWeapon">
-          <WeaponName>WEAPON_PISTOL</WeaponName>
-          <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
-          <ComponentNames />
-        </Item>
         <Item type="CLoadOutRandom">
           <Items>
             <Item>
@@ -1415,7 +1325,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.150000" />
+              <Chance value="0.200000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1424,25 +1334,7 @@
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />
               </Item>
-              <Chance value="0.250000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
+              <Chance value="0.300000" />
             </Item>
             <Item>
               <Item type="CLoadOutWeapon">
@@ -1456,6 +1348,24 @@
             <Item>
               <Item type="CLoadOutWeapon">
                 <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.100000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_ASSAULTRIFLE</WeaponName>
+                <Ammo value="100" />
+                <Flags>InfiniteAmmo</Flags>
+                <ComponentNames />
+              </Item>
+              <Chance value="0.200000" />
+            </Item>
+            <Item>
+              <Item type="CLoadOutWeapon">
+                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
                 <Ammo value="100" />
                 <Flags>InfiniteAmmo</Flags>
                 <ComponentNames />

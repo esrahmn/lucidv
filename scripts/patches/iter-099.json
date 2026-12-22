@@ -1,0 +1,171 @@
+{
+  "id": "iter-099",
+  "description": "Rework gang loadouts to one firearm per member with no mandatory pistol. Base gangs now draw from a pool whose weakest option is WEAPON_MICROSMG (Uzi); elite L1-L3 tiers start at WEAPON_SMG. Uzi is the common street weapon, AK is less common for base members.",
+  "edits": [
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_FAMILY",
+      "items": [
+        {"weapon": "WEAPON_BAT", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.35},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_ASIAN",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_HILLBILLY",
+      "items": [
+        {"weapon": "WEAPON_BAT", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CULT",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L1",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.50},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L2",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L3",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.35},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.35}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L1",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_MICROSMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.50},
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L2",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.30},
+          {"weapon": "WEAPON_SAWNOFFSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.25},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.15}
+        ]}
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L3",
+      "items": [
+        {"weapon": "WEAPON_KNIFE", "ammo": 0, "flags": ""},
+        {"random": [
+          {"weapon": "WEAPON_SMG", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.20},
+          {"weapon": "WEAPON_PUMPSHOTGUN", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.10},
+          {"weapon": "WEAPON_ASSAULTRIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.35},
+          {"weapon": "WEAPON_CARBINERIFLE", "ammo": 100, "flags": "InfiniteAmmo", "chance": 0.35}
+        ]}
+      ]
+    }
+  ]
+}
