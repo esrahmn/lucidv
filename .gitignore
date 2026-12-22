@@ -12,9 +12,3 @@ build/
 __pycache__/
 *.pyc
 .mangohud/
-
-# Local agent config (personal tooling paths)
-/.agents/
-/.freebuff/
-/bridge/
-/.vscode/
