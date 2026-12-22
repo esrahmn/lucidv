@@ -1,0 +1,14 @@
+{
+  "id": "iter-100",
+  "description": "Add BF_AlwaysEquipBestWeapon to GANG so gang members draw their firearm at combat start instead of charging into melee; other flags, ranges, and loadouts unchanged.",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "add_flags": [
+        "BF_AlwaysEquipBestWeapon"
+      ],
+      "expected_count": 1
+    }
+  ]
+}
