@@ -1,0 +1,14 @@
+{
+  "id": "iter-101",
+  "description": "Remove BF_CanCharge from GANG so gang members stop charging into melee range and use their equipped firearm from a distance. Keep BF_AlwaysEquipBestWeapon from iter-100. No loadout or EquipThisWeapon changes.",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "remove_flags": [
+        "BF_CanCharge"
+      ],
+      "expected_count": 1
+    }
+  ]
+}
