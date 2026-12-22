@@ -27,64 +27,6 @@
           <Flags>InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
-        <Item type="CLoadOutRandom">
-          <Items>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_MICROSMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.250000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SAWNOFFSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_PUMPSHOTGUN</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.150000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_SMG</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.200000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_COMBATPISTOL</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.100000" />
-            </Item>
-            <Item>
-              <Item type="CLoadOutWeapon">
-                <WeaponName>WEAPON_CARBINERIFLE</WeaponName>
-                <Ammo value="100" />
-                <Flags>InfiniteAmmo</Flags>
-                <ComponentNames />
-              </Item>
-              <Chance value="0.100000" />
-            </Item>
-          </Items>
-        </Item>
       </Items>
     </Item>
     <Item>

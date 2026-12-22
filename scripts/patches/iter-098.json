@@ -1,0 +1,22 @@
+{
+  "id": "iter-098",
+  "description": "Reduce LOADOUT_CIVILIAN to melee plus one firearm: keep WEAPON_BAT and WEAPON_PISTOL only, remove the random SMG/shotgun/rifle primary so ordinary civilians no longer escalate traffic disputes into heavy gunfights. Gang loadouts unchanged.",
+  "edits": [
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CIVILIAN",
+      "items": [
+        {
+          "weapon": "WEAPON_BAT",
+          "ammo": 0,
+          "flags": ""
+        },
+        {
+          "weapon": "WEAPON_PISTOL",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        }
+      ]
+    }
+  ]
+}
