@@ -313,9 +313,20 @@ def apply_tcmods_edit(lines: list[str], edit: dict[str, Any]) -> None:
     lines[i] = f"{m.group(1)}{m.group(2)}{new_value}{m.group(4)}{m.group(5)}{m.group(6)}{ending}"
 
 
-def apply_popcycle_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Clamp numeric population columns in popcycle.dat schedule rows."""
+def apply_popcycle_edit(
+    lines: list[str], edit: dict[str, Any], base_lines: list[str] | None = None
+) -> None:
+    """Edit numeric population columns in popcycle.dat schedule rows.
+
+    Supported ops: ``clamp_max`` (cap columns) and ``restore`` (discard earlier
+    edits and return to the unmodified base lines).
+    """
     op = edit.get("op", "clamp_max")
+    if op == "restore":
+        if base_lines is None:
+            raise LucidVError("popcycle: 'restore' requires base_lines")
+        lines[:] = list(base_lines)
+        return
     if op != "clamp_max":
         raise LucidVError(f"popcycle: unsupported op {op!r}")
     col_map = {
@@ -858,7 +869,7 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 elif target["kind"] == "visualsettings":
                     apply_visualsettings_edit(lines, edit)
                 elif target["kind"] == "popcycle":
-                    apply_popcycle_edit(lines, edit)
+                    apply_popcycle_edit(lines, edit, read_lines(base))
                 else:
                     raise LucidVError(f"Unknown target kind: {target['kind']}")
             write_lines(out, lines)

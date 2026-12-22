@@ -1,0 +1,10 @@
+{
+  "id": "iter-095",
+  "description": "Restore popcycle.dat to the pre-iter-071 baseline (undo the peds<=26, scenario<=62, max_scen_peds<=10 caps that left streets too empty).",
+  "edits": [
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "restore"
+    }
+  ]
+}

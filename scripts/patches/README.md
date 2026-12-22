@@ -146,6 +146,14 @@ Edit rules:
     loadout. Only the matched loadout block is rewritten; other blocks, the
     UTF-8 BOM, CRLF line endings, and XML formatting are preserved. The build
     validates the resulting XML.
+- **Population schedule** (`common/data/levels/gta5/popcycle.dat`, `base: overlay`):
+  - The build starts from the saved overlay snapshot in `baseline/` so the
+    owner's pre-existing population edits are preserved.
+  - `op: clamp_max` with `caps`: caps numeric columns of schedule rows
+    (`peds`, `scenario`, `cars`, `parked`, `low_parked`, `max_scen_peds`,
+    `max_scen_vehs`).
+  - `op: restore` discards earlier popcycle edits and returns to the
+    unmodified base snapshot.
 - Patches are applied in order; if two iterations touch the same parameter, the
   later iteration wins.
 - Superseded patches are moved to `scripts/patches/superseded/` and are not
