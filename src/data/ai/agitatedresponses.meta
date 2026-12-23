@@ -1492,7 +1492,7 @@
 										<Condition type="CAgitatedConditionIsUsingScenario" />
 										<Action type="CAgitatedScenarioExit" />
 									</Action>
-									<Action type="CAgitatedActionFace" />
+									<Action type="CAgitatedActionFight" />
 									<Action type="CAgitatedActionSetHash">
 										<Value>HasStartedFighting</Value>
 									</Action>
