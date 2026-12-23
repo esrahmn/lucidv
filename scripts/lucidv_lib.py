@@ -561,7 +561,10 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
             raise LucidVError(f"Invalid combatbehaviour field value for {tag!r}: {value!r}")
         normalized_fields[str(tag)] = text
     field_res = {
-        tag: re.compile(rf"^(\s*<{tag}>)([^<]*)(</{tag}>\s*)$")
+        tag: (
+            re.compile(rf"^(\s*<{tag}>)([^<]*)(</{tag}>\s*)$"),
+            re.compile(rf'^(\s*<{tag}\s+value=")([^"]*)("\s*/>\s*)$'),
+        )
         for tag in normalized_fields
     }
 
@@ -605,8 +608,8 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
             fm = flags_re.match(body)
             if fm:
                 flag_matches.append((i, fm))
-        for tag, field_re in field_res.items():
-            fdm = field_re.match(body)
+        for tag, (text_re, value_re) in field_res.items():
+            fdm = text_re.match(body) or value_re.match(body)
             if fdm:
                 field_matches[tag].append((i, fdm))
 
@@ -707,8 +710,16 @@ def _normalize_loadout_weapon(spec: dict[str, Any], where: str) -> dict[str, Any
     if not isinstance(flags, str):
         raise LucidVError(f"Loadout flags must be a string at {where}: {flags!r}")
     flags = flags.strip()
-    if flags not in ("", "InfiniteAmmo"):
-        raise LucidVError(f"Unsupported loadout flags at {where}: {flags!r}")
+    supported_flags = ("EquipThisWeapon", "InfiniteAmmo")
+    tokens = flags.split()
+    if any(token not in supported_flags for token in tokens):
+        raise LucidVError(
+            f"Unsupported loadout flags at {where}: {flags!r} "
+            "(supported: EquipThisWeapon, InfiniteAmmo)"
+        )
+    if len(tokens) != len(set(tokens)):
+        raise LucidVError(f"Duplicate loadout flags at {where}: {flags!r}")
+    flags = " ".join(token for token in supported_flags if token in tokens)
     return {"weapon": weapon, "ammo": ammo, "flags": flags}
 
 

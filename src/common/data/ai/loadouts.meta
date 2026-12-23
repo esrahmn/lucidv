@@ -57,7 +57,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -117,7 +117,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -800,7 +800,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -851,7 +851,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -893,7 +893,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -953,7 +953,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1013,7 +1013,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1064,7 +1064,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1106,7 +1106,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1166,7 +1166,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1226,7 +1226,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">
@@ -1277,7 +1277,7 @@
         <Item type="CLoadOutWeapon">
           <WeaponName>WEAPON_MICROSMG</WeaponName>
           <Ammo value="100" />
-          <Flags>InfiniteAmmo</Flags>
+          <Flags>EquipThisWeapon InfiniteAmmo</Flags>
           <ComponentNames />
         </Item>
         <Item type="CLoadOutRandom">

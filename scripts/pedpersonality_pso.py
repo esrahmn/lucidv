@@ -27,16 +27,20 @@ import cameras_pso as pso
 TYPE_HASH = 0x0B
 TYPE_FLAGS = 0x0F
 
-# Verified against vanilla/overlay pedpersonality.ymt flag bitmasks.
-# Ambiguous bits shared by BF_WATCH_ON_CAR_STOLEN / BF_INTERVENE_ON_MELEE_ACTION /
-# BF_ARGUMENTATIVE are intentionally omitted.
+# Verified against the pedpersonality.ymt schema (eBraveryFlags) and
+# vanilla/overlay flag bitmasks. The same 32-bit field kind is also used by
+# CriminalityTypes (CF_*), so those names coexist here by name.
 FLAG_BITS = {
+    "BF_INTERVENE_ON_MELEE_ACTION": 0,
     "BF_DONT_RUN_ON_MELEE_ATTACK": 1,
+    "BF_WATCH_ON_CAR_STOLEN": 2,
     "BF_INTIMIDATE_PLAYER": 3,
     "BF_GET_PISSED_WHEN_HIT_BY_CAR": 4,
+    "BF_DONT_SCREAM_ON_FLEE": 5,
     "BF_DONT_SAY_PANIC_ON_FLEE": 6,
     "BF_REACT_ON_COMBAT": 7,
     "BF_PLAY_CAR_HORN": 8,
+    "BF_ARGUMENTATIVE": 9,
     "BF_CONFRONTATIONAL": 10,
     "BF_LIMIT_COMBATANTS": 11,
     "BF_PURSUE_WHEN_HIT_BY_CAR": 12,

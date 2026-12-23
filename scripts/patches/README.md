@@ -108,7 +108,9 @@ Edit rules:
     `fields`.
   - `fields`: object mapping scalar child tags to replacement values, for
     example `{"CombatMovement": "CM_Defensive", "AttackRanges": "CR_Far"}`.
-    Only the matched item's tag lines are rewritten.
+    Both text elements (`<Tag>value</Tag>`) and `value="..."` numeric elements
+    (`<Tag value="10.0" />`) are supported. Only the matched item's tag lines
+    are rewritten.
   - Optional `expected_count` (default `1`): required number of matching
     `<BehaviourFlags>` / field lines.
 - **Ped perception metadata** (`common/data/pedperception.meta`,
@@ -142,8 +144,9 @@ Edit rules:
     to insert a new entry after an existing one instead.
   - `items`: ordered list of entries:
     - direct weapon: `{"weapon": "WEAPON_PISTOL", "ammo": 100, "flags": "InfiniteAmmo"}`
-      (`ammo` defaults to `0`, `flags` defaults to empty; only empty or
-      `InfiniteAmmo` is accepted).
+      (`ammo` defaults to `0`, `flags` defaults to empty; supported flag tokens
+      are `EquipThisWeapon` and `InfiniteAmmo`, and combined flags are written
+      as `EquipThisWeapon InfiniteAmmo`).
     - random group: `{"random": [{"weapon": "WEAPON_MICROSMG", "ammo": 100,
       "flags": "InfiniteAmmo", "chance": 0.25}, ...]}`.
   - Patches must not contain `WEAPON_UNARMED` and must not repeat a weapon

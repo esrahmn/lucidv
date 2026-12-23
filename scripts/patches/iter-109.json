@@ -1,0 +1,1007 @@
+{
+  "id": "iter-109",
+  "description": "Ensure all gang personalities, CULT, and Streamed_Male_Gang use one of the 12 firearm-only LucidV gang loadouts; set gang/cult TakedownProbability=0.0, remove BF_INTERVENE_ON_MELEE_ACTION, and use Keep=0/MatchTarget=0/EquipBest=1/DrawWhenLosing=1.0; add EquipThisWeapon to the direct MicroSMG in all 12 gang loadouts; remove BF_CanFightArmedPedsWhenNotArmed and BF_Aggressive from GANG, set GANG charge timers to 10/20, and remove BF_CanFightArmedPedsWhenNotArmed from DEFAULT.",
+  "edits": [
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "biker"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_lost",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_57579C4D"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_lost",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "mp_f_freemode"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_lost",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "vagos"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_mexican",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_35367B83"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_mexican",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "family"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_7859AD04"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "marabunte"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_6C4387F0"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "ballas"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_A1829D05"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_A86FAFDF"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_asian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hash_1CC7D655"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_asian",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "hillbilly"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_hillbilly",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "cult"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_cult",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "PedPersonalities",
+      "where": {
+        "PersonalityName": "streamed_male_gang"
+      },
+      "field": "DefaultWeaponLoadout",
+      "op": "set",
+      "value": "loadout_family",
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "TakedownProbability",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_INTERVENE_ON_MELEE_ACTION"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "TakedownProbability",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_INTERVENE_ON_MELEE_ACTION"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseUnarmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseArmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_FAMILY",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.04
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_ASIAN",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_HILLBILLY",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CULT",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "EquipThisWeapon InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "remove_flags": [
+        "BF_CanFightArmedPedsWhenNotArmed",
+        "BF_Aggressive"
+      ],
+      "fields": {
+        "TriggerChargeTime_Near": "10.0",
+        "TriggerChargeTime_Far": "20.0"
+      },
+      "expected_count": 1
+    },
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "DEFAULT",
+      "remove_flags": [
+        "BF_CanFightArmedPedsWhenNotArmed"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

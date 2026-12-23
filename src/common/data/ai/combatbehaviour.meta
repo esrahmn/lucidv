@@ -5,7 +5,7 @@
 		<Item type="CCombatInfo">
 			<Name>DEFAULT</Name>
 			<CombatMovement>CM_WillAdvance</CombatMovement>
-			<BehaviourFlags>BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase BF_CanFightArmedPedsWhenNotArmed</BehaviourFlags>
+			<BehaviourFlags>BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase</BehaviourFlags>
 			<CombatAbility>CA_Average</CombatAbility>
 			<AttackRanges>CR_Medium</AttackRanges>
 			<TargetLossResponse>TLR_SearchForTarget</TargetLossResponse>
@@ -91,7 +91,7 @@
 		<Item type="CCombatInfo">
 			<Name>GANG</Name>
 			<CombatMovement>CM_Defensive</CombatMovement>
-			<BehaviourFlags>BF_Aggressive BF_CanFightArmedPedsWhenNotArmed BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_CanUseFrustratedAdvance BF_CanFlank BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase BF_WillScanForDeadPeds BF_AlwaysEquipBestWeapon</BehaviourFlags>
+			<BehaviourFlags>BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_CanUseFrustratedAdvance BF_CanFlank BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase BF_WillScanForDeadPeds BF_AlwaysEquipBestWeapon</BehaviourFlags>
 			<CombatAbility>CA_Average</CombatAbility>
 			<AttackRanges>CR_Far</AttackRanges>
 			<TargetLossResponse>TLR_SearchForTarget</TargetLossResponse>
@@ -107,8 +107,8 @@
 			<WalkWhenStrafingChance value="0.0"/>
 			<AttackWindowDistanceForCover value="55.0"/>
 			<TimeToInvalidateInjuredTarget value="9.0"/>
-			<TriggerChargeTime_Near value="1.0"/>
-			<TriggerChargeTime_Far value="3.0"/>
+			<TriggerChargeTime_Near value="10.0"/>
+			<TriggerChargeTime_Far value="20.0"/>
 			<FiringPatternHash>FIRING_PATTERN_BURST_FIRE</FiringPatternHash>
 		</Item>
 		<Item type="CCombatInfo">
