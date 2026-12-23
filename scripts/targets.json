@@ -125,6 +125,11 @@
       "kind": "loadouts_meta"
     },
     {
+      "path": "data/ai/agitatedresponses.meta",
+      "archive": "common.rpf",
+      "kind": "agitated_responses"
+    },
+    {
       "path": "x64/levels/gta5/scenario/davis.ymt",
       "archive": "update/update.rpf",
       "kind": "scenario_ymt",

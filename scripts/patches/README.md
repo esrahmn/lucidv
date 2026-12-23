@@ -81,7 +81,8 @@ Edit rules:
     preserved. The file is patched in place as binary PSO by
     `scripts/pedpersonality_pso.py`; size and sections stay unchanged and the
     `CHKS` checksum is recomputed.
-  - `array`: root array field name, for example `BraveryTypes`.
+  - `array`: root array field name, for example `BraveryTypes` or
+    `CriminalityTypes`.
   - `where`: object mapping item field names (or nested paths) to expected
     values. Name-hash fields accept `hash_XXXXXXXX`, `0x...`, 8-digit hex, or a
     plain name hashed with joaat.
@@ -103,9 +104,13 @@ Edit rules:
     formatting, and line endings are untouched.
   - `remove_flags`: list of behaviour flags to remove from that item's
     `<BehaviourFlags>` line; every listed flag must be present or the build
-    fails. An edit needs a non-empty `add_flags` and/or `remove_flags`.
+    fails. An edit needs a non-empty `add_flags`, `remove_flags`, and/or
+    `fields`.
+  - `fields`: object mapping scalar child tags to replacement values, for
+    example `{"CombatMovement": "CM_Defensive", "AttackRanges": "CR_Far"}`.
+    Only the matched item's tag lines are rewritten.
   - Optional `expected_count` (default `1`): required number of matching
-    `<BehaviourFlags>` lines.
+    `<BehaviourFlags>` / field lines.
 - **Ped perception metadata** (`common/data/pedperception.meta`,
   `base: overlay`):
   - The build starts from the saved overlay snapshot in `baseline/` so
@@ -141,11 +146,24 @@ Edit rules:
       `InfiniteAmmo` is accepted).
     - random group: `{"random": [{"weapon": "WEAPON_MICROSMG", "ammo": 100,
       "flags": "InfiniteAmmo", "chance": 0.25}, ...]}`.
-  - Patches must not contain `WEAPON_UNARMED`, must include
-    `WEAPON_KNIFE` or `WEAPON_BAT`, and must not repeat a weapon name in one
+  - Patches must not contain `WEAPON_UNARMED` and must not repeat a weapon
+    name in one
     loadout. Only the matched loadout block is rewritten; other blocks, the
     UTF-8 BOM, CRLF line endings, and XML formatting are preserved. The build
     validates the resulting XML.
+- **Agitated responses** (`data/ai/agitatedresponses.meta`, archive
+  `common.rpf`):
+  - The build starts from the vanilla root `common.rpf` file. The pre-existing
+    overlay `agitatedtriggers.meta` is not a target and is left untouched.
+  - `op`: `"replace_action"` (default).
+  - `response` and `state`: keyed `<Item>` names selecting the response and
+    its state, for example `Confront` / `Fight`.
+  - `from` / `to`: action type names (`CAgitated...`) to replace within that
+    state's `<Action type="...">` lines. Optional `expected_count` (default
+    `1`): required number of matching action lines.
+  - Only the matched action line is rewritten; XML formatting, CRLF line
+    endings, and all other responses/states are preserved. The build validates
+    the resulting XML.
 - **Population schedule** (`common/data/levels/gta5/popcycle.dat`, `base: overlay`):
   - The build starts from the saved overlay snapshot in `baseline/` so the
     owner's pre-existing population edits are preserved.

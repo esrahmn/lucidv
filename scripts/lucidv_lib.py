@@ -524,27 +524,46 @@ def build_scenario_ymt(base: Path, edits: list[dict[str, Any]], out: Path) -> No
 
 
 def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Add and/or remove behaviour flags on one CCombatInfo item.
+    """Edit one CCombatInfo item in ``combatbehaviour.meta``.
 
-    Edits only the ``<BehaviourFlags>`` line of the matched ``<Name>`` item,
-    preserving the rest of the owner overlay XML, formatting, and line endings.
+    Supports adding/removing ``<BehaviourFlags>`` tokens and replacing scalar
+    fields such as ``<CombatMovement>`` and ``<AttackRanges>``. Only the
+    matched ``<Name>`` item is touched; the rest of the owner overlay XML,
+    formatting, and line endings are preserved.
     """
     info_name = edit.get("combat_info")
     add_flags = edit.get("add_flags", [])
     remove_flags = edit.get("remove_flags", [])
+    fields = edit.get("fields", {})
     if (
         not info_name
         or not isinstance(add_flags, list)
         or not isinstance(remove_flags, list)
-        or (not add_flags and not remove_flags)
+        or not isinstance(fields, dict)
+        or (not add_flags and not remove_flags and not fields)
     ):
         raise LucidVError(
             "combatbehaviour edit requires 'combat_info' and a non-empty "
-            f"'add_flags' or 'remove_flags': {edit}"
+            f"'add_flags', 'remove_flags', or 'fields': {edit}"
         )
     expected = edit.get("expected_count", 1)
     if not isinstance(expected, int) or expected < 1:
         raise LucidVError(f"combatbehaviour expected_count must be positive: {edit}")
+
+    normalized_fields: dict[str, str] = {}
+    for tag, value in fields.items():
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(tag)):
+            raise LucidVError(f"Invalid combatbehaviour field name: {tag!r}")
+        if tag in ("Name", "BehaviourFlags"):
+            raise LucidVError(f"combatbehaviour field cannot be edited via fields: {tag!r}")
+        text = str(value).strip()
+        if not text or "<" in text or ">" in text:
+            raise LucidVError(f"Invalid combatbehaviour field value for {tag!r}: {value!r}")
+        normalized_fields[str(tag)] = text
+    field_res = {
+        tag: re.compile(rf"^(\s*<{tag}>)([^<]*)(</{tag}>\s*)$")
+        for tag in normalized_fields
+    }
 
     def normalize_flags(raw_flags: list[Any], operation: str) -> list[str]:
         flags: list[str] = []
@@ -570,7 +589,10 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
     name_re = re.compile(r"^\s*<Name>([^<]*)</Name>\s*$")
     flags_re = re.compile(r"^(\s*<BehaviourFlags>)(.*?)(</BehaviourFlags>\s*)$")
     current_name: str | None = None
-    matches: list[tuple[int, re.Match[str]]] = []
+    flag_matches: list[tuple[int, re.Match[str]]] = []
+    field_matches: dict[str, list[tuple[int, re.Match[str]]]] = {
+        tag: [] for tag in normalized_fields
+    }
     for i, line in enumerate(lines):
         body, _ending = split_ending(line)
         nm = name_re.match(body)
@@ -579,28 +601,44 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
             continue
         if current_name != info_name:
             continue
-        fm = flags_re.match(body)
-        if fm:
-            matches.append((i, fm))
+        if flags_to_add or flags_to_remove:
+            fm = flags_re.match(body)
+            if fm:
+                flag_matches.append((i, fm))
+        for tag, field_re in field_res.items():
+            fdm = field_re.match(body)
+            if fdm:
+                field_matches[tag].append((i, fdm))
 
-    if len(matches) != expected:
-        raise LucidVError(
-            f"CombatInfo {info_name!r}: found {len(matches)} BehaviourFlags lines, "
-            f"expected {expected}"
-        )
-    for i, fm in matches:
-        _body, ending = split_ending(lines[i])
-        tokens = fm.group(2).split()
-        for flag in flags_to_remove:
-            if flag not in tokens:
-                raise LucidVError(
-                    f"CombatInfo {info_name!r}: flag {flag!r} is not present"
-                )
-            tokens = [token for token in tokens if token != flag]
-        for flag in flags_to_add:
-            if flag not in tokens:
-                tokens.append(flag)
-        lines[i] = f"{fm.group(1)}{' '.join(tokens)}{fm.group(3)}{ending}"
+    if flags_to_add or flags_to_remove:
+        if len(flag_matches) != expected:
+            raise LucidVError(
+                f"CombatInfo {info_name!r}: found {len(flag_matches)} BehaviourFlags lines, "
+                f"expected {expected}"
+            )
+        for i, fm in flag_matches:
+            _body, ending = split_ending(lines[i])
+            tokens = fm.group(2).split()
+            for flag in flags_to_remove:
+                if flag not in tokens:
+                    raise LucidVError(
+                        f"CombatInfo {info_name!r}: flag {flag!r} is not present"
+                    )
+                tokens = [token for token in tokens if token != flag]
+            for flag in flags_to_add:
+                if flag not in tokens:
+                    tokens.append(flag)
+            lines[i] = f"{fm.group(1)}{' '.join(tokens)}{fm.group(3)}{ending}"
+
+    for tag, matches in field_matches.items():
+        if len(matches) != expected:
+            raise LucidVError(
+                f"CombatInfo {info_name!r}: found {len(matches)} <{tag}> lines, "
+                f"expected {expected}"
+            )
+        for i, fdm in matches:
+            _body, ending = split_ending(lines[i])
+            lines[i] = f"{fdm.group(1)}{normalized_fields[tag]}{fdm.group(3)}{ending}"
 
 
 def apply_pedperception_edit(lines: list[str], edit: dict[str, Any]) -> None:
@@ -721,8 +759,6 @@ def _normalize_loadout_items(items: Any) -> list[tuple[str, Any]]:
             normalized.append(("random", group))
     if "WEAPON_UNARMED" in weapons:
         raise LucidVError("loadout edits must not include WEAPON_UNARMED")
-    if not any(weapon in ("WEAPON_KNIFE", "WEAPON_BAT") for weapon in weapons):
-        raise LucidVError("loadout edits must include WEAPON_KNIFE or WEAPON_BAT")
     if len(weapons) != len(set(weapons)):
         raise LucidVError(f"loadout edits contain duplicate weapons: {weapons}")
     return normalized
@@ -845,6 +881,123 @@ def apply_loadouts_edit(lines: list[str], edit: dict[str, Any]) -> None:
     lines[after_end + 1 : after_end + 1] = block
 
 
+def _item_block_span(lines: list[str], open_index: int) -> tuple[int, int, str]:
+    body, _ending = split_ending(lines[open_index])
+    if body.rstrip().endswith("/>"):
+        raise LucidVError(f"line {open_index + 1} is a self-closing <Item> tag")
+    match = re.match(r"^(\s*)<Item(?:\s[^>]*)?>\s*$", body)
+    if not match:
+        raise LucidVError(f"line {open_index + 1} is not an opening <Item> tag")
+    indent = match.group(1)
+    close = indent + "</Item>"
+    for j in range(open_index + 1, len(lines)):
+        line_body, _ending = split_ending(lines[j])
+        if line_body.rstrip() == close:
+            return open_index, j, indent
+    raise LucidVError(f"unterminated <Item> at line {open_index + 1}")
+
+
+def _keyed_item_indices(
+    lines: list[str], start: int, end: int, key: str
+) -> list[tuple[int, str]]:
+    pattern = re.compile(r'^(\s*)<Item key="([^"]+)">\s*$')
+    matches: list[tuple[int, str]] = []
+    for i in range(start, end + 1):
+        body, _ending = split_ending(lines[i])
+        match = pattern.match(body)
+        if match and match.group(2) == key:
+            matches.append((i, match.group(1)))
+    return matches
+
+
+def _find_direct_keyed_item(
+    lines: list[str], start: int, end: int, key: str, where: str
+) -> tuple[int, int, str]:
+    matches = _keyed_item_indices(lines, start, end, key)
+    if not matches:
+        raise LucidVError(f"agitatedresponses: {where} item {key!r} not found")
+    min_indent = min(len(indent) for _index, indent in matches)
+    direct = [index for index, indent in matches if len(indent) == min_indent]
+    if len(direct) != 1:
+        raise LucidVError(
+            f"agitatedresponses: {where} item {key!r} found {len(direct)} times, expected 1"
+        )
+    return _item_block_span(lines, direct[0])
+
+
+def apply_agitated_responses_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Replace one CAgitated action inside a response state.
+
+    Only the matched action line inside the named response/state block is
+    rewritten; formatting, line endings, and every other response stay intact.
+    """
+    op = edit.get("op", "replace_action")
+    if op != "replace_action":
+        raise LucidVError(f"agitatedresponses: unsupported op {op!r}")
+    response = edit.get("response")
+    state = edit.get("state")
+    old_action = edit.get("from")
+    new_action = edit.get("to")
+    action_re_name = re.compile(r"CAgitated[A-Za-z0-9_]+")
+    if not isinstance(response, str) or not response:
+        raise LucidVError(f"agitatedresponses edit requires 'response': {edit}")
+    if not isinstance(state, str) or not state:
+        raise LucidVError(f"agitatedresponses edit requires 'state': {edit}")
+    if not isinstance(old_action, str) or not action_re_name.fullmatch(old_action):
+        raise LucidVError(f"agitatedresponses edit has invalid 'from' action: {edit}")
+    if not isinstance(new_action, str) or not action_re_name.fullmatch(new_action):
+        raise LucidVError(f"agitatedresponses edit has invalid 'to' action: {edit}")
+    expected = edit.get("expected_count", 1)
+    if not isinstance(expected, int) or expected < 1:
+        raise LucidVError(f"agitatedresponses expected_count must be positive: {edit}")
+
+    resp_start, resp_end, _resp_indent = _find_direct_keyed_item(
+        lines, 0, len(lines) - 1, response, "response"
+    )
+    states_lines = [
+        i
+        for i in range(resp_start, resp_end + 1)
+        if split_ending(lines[i])[0].strip() == "<States>"
+    ]
+    if len(states_lines) != 1:
+        raise LucidVError(
+            f"agitatedresponses: response {response!r} has {len(states_lines)} "
+            "<States> blocks, expected 1"
+        )
+    states_start = states_lines[0]
+    states_body, _ending = split_ending(lines[states_start])
+    states_indent = states_body[: len(states_body) - len(states_body.lstrip())]
+    states_close = states_indent + "</States>"
+    states_end = None
+    for j in range(states_start + 1, resp_end + 1):
+        body, _ending = split_ending(lines[j])
+        if body.rstrip() == states_close:
+            states_end = j
+            break
+    if states_end is None:
+        raise LucidVError(
+            f"agitatedresponses: response {response!r} has unterminated <States>"
+        )
+    state_start, state_end, _state_indent = _find_direct_keyed_item(
+        lines, states_start + 1, states_end - 1, state, f"response {response!r} state"
+    )
+
+    action_re = re.compile(r'^(\s*<Action type=")([^"]+)("(?:\s*/>|>).*)$')
+    matches: list[tuple[int, re.Match[str], str]] = []
+    for i in range(state_start, state_end + 1):
+        body, ending = split_ending(lines[i])
+        match = action_re.match(body)
+        if match and match.group(2) == old_action:
+            matches.append((i, match, ending))
+    if len(matches) != expected:
+        raise LucidVError(
+            f"agitatedresponses: response {response!r} state {state!r} action "
+            f"{old_action!r} found {len(matches)} times, expected {expected}"
+        )
+    for i, match, ending in matches:
+        lines[i] = f"{match.group(1)}{new_action}{match.group(3)}{ending}"
+
+
 def load_patches(through: str | None = None) -> list[tuple[Path, dict[str, Any]]]:
     if not PATCH_DIR.exists():
         patches: list[tuple[Path, dict[str, Any]]] = []
@@ -941,6 +1094,18 @@ def build_all(through: str | None = None, *, quiet: bool = False) -> dict[str, d
                 ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
             except ET.ParseError as exc:
                 raise LucidVError(f"loadouts.meta: invalid XML after edits: {exc}") from exc
+            write_lines(out, lines)
+        elif target["kind"] == "agitated_responses":
+            lines = read_lines(base)
+            for edit in edits:
+                apply_agitated_responses_edit(lines, edit)
+            text = "".join(lines)
+            try:
+                ET.fromstring(text[1:] if text.startswith("\ufeff") else text)
+            except ET.ParseError as exc:
+                raise LucidVError(
+                    f"agitatedresponses.meta: invalid XML after edits: {exc}"
+                ) from exc
             write_lines(out, lines)
         else:
             lines = read_lines(base)

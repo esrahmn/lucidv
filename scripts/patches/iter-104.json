@@ -1,0 +1,14 @@
+{
+  "id": "iter-104",
+  "description": "Remove BF_AlwaysFight from GANG combat behaviour so gang members no longer force close-quarters brawling. Keep BF_Aggressive, BF_AlwaysEquipBestWeapon, CM_Defensive, CR_Far, firearm-only gang loadouts, and all civilian flags unchanged.",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "remove_flags": [
+        "BF_AlwaysFight"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

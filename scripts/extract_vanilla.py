@@ -41,6 +41,7 @@ COMMON_PATTERNS = [
     "data/timecycle/timecycle_mods_*.xml",
     "data/pedperception.meta",
     "data/relationships.dat",
+    "data/ai/agitatedresponses.meta",
 ]
 
 

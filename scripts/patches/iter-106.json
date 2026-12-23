@@ -1,0 +1,516 @@
+{
+  "id": "iter-106",
+  "description": "Revert GANG combat movement to CM_Defensive/CR_Far, add a guaranteed WEAPON_MICROSMG fallback plus remaining random firearms to every gang loadout, and replace the Confront response Fight action CAgitatedActionFight with CAgitatedActionFace so the human agitated path no longer invokes that action. Keep BF_CONFRONTATIONAL, DEFAULT flags, CULT identity, and pre-existing agitatedtriggers untouched.",
+  "edits": [
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "fields": {
+        "CombatMovement": "CM_Defensive",
+        "AttackRanges": "CR_Far"
+      },
+      "expected_count": 1
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_FAMILY",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.04
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_ASIAN",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_HILLBILLY",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.05
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_CULT",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_LOST_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L1",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L2",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.03
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/loadouts.meta",
+      "loadout": "LOADOUT_MEXICAN_L3",
+      "items": [
+        {
+          "weapon": "WEAPON_MICROSMG",
+          "ammo": 100,
+          "flags": "InfiniteAmmo"
+        },
+        {
+          "random": [
+            {
+              "weapon": "WEAPON_SMG",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.1
+            },
+            {
+              "weapon": "WEAPON_SAWNOFFSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.02
+            },
+            {
+              "weapon": "WEAPON_PUMPSHOTGUN",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.01
+            },
+            {
+              "weapon": "WEAPON_ASSAULTRIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            },
+            {
+              "weapon": "WEAPON_CARBINERIFLE",
+              "ammo": 100,
+              "flags": "InfiniteAmmo",
+              "chance": 0.035
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "replace_action",
+      "response": "Confront",
+      "state": "Fight",
+      "from": "CAgitatedActionFight",
+      "to": "CAgitatedActionFace",
+      "expected_count": 1
+    }
+  ]
+}

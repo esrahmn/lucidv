@@ -5,7 +5,7 @@ LucidV is a lightweight visual, AI, camera, and world overhaul mod for **GTA V L
 ## What's included
 
 - **24-hour lighting & weather overhaul:** unified color, sky, and exposure balance across all 10 daily weathers (`w_*.xml`, `timecycle_mods_*.xml`, `visualsettings.dat`) — crisp cool-neutral mornings, clean cool-white midday with controlled bloom bleed, pink golden hour with glossy vehicle reflections and smooth sun aura, and deep navy-blue nights with brighter street and vehicle lamp coronas.
-- **AI & NPC behavior:** rebalanced civilian and gang bravery (`pedpersonality.ymt`), combat behavior (`combatbehaviour.meta`), weapon loadouts (`loadouts.meta`), and widened human perception ranges (`pedperception.meta`).
+- **AI & NPC behavior:** rebalanced civilian and gang bravery (`pedpersonality.ymt`), combat behavior (`combatbehaviour.meta`), weapon loadouts (`loadouts.meta`), agitated confront responses (`agitatedresponses.meta`), and widened human perception ranges (`pedperception.meta`).
 - **World activity & population:** 24-hour Davis Ballas scenario points (`davis.ymt`) and the original gang-zone population values (`popcycle.dat`).
 - **First-person vehicle camera:** raised eye height (`+0.03 m`) and `-3°` pitch across 125 standard vehicles (`cameras.ymt`) for cleaner road visibility.
 
@@ -51,7 +51,7 @@ python3 scripts/install.py --through iter-024     # test an earlier iteration st
 python3 scripts/install.py                        # return to the latest state
 ```
 
-`install.py` and `rollback.py` automatically create a checkpoint under `~/gtav-checkpoints/` before writing. Only targets listed in `scripts/targets.json` are modified. The existing overlay archive `mods/update/update.rpf` is updated in place through `openrage-cli put` and is never replaced wholesale.
+`install.py` and `rollback.py` automatically create a checkpoint under `~/gtav-checkpoints/` before writing. Only targets listed in `scripts/targets.json` are modified. Existing overlay archives (`mods/update/update.rpf`, `mods/common.rpf`) are updated in place through `openrage-cli put` and are never replaced wholesale.
 
 ## Screenshot analysis
 
@@ -66,7 +66,7 @@ python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
 
 - LucidV targets GTA V Legacy build `1.0.3788.0`. Other game builds are not confirmed.
 - Changes are delivered as an overlay under `mods/`. Only targets listed in `scripts/targets.json` are modified.
-- Existing overlay files are used as the base for selected gameplay targets so compatible pre-existing changes can be preserved. The `loadouts.meta` patch is built from the vanilla root update file; conflicting third-party loadout edits may need to be removed or reapplied.
+- Existing overlay files are used as the base for selected gameplay targets so compatible pre-existing changes can be preserved. The `loadouts.meta` and `agitatedresponses.meta` patches are built from vanilla root archive files; conflicting third-party edits may need to be removed or reapplied.
 - The current tooling edits existing game data. It does not add shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render passes.
 - Ambient gang reaction to dead peds is bounded by the game's AI trigger behavior. `BF_WillScanForDeadPeds` and wider human perception make gang peds scan and notice dead peds more readily, but in testing they still require a trigger (such as being shot at or drawn into combat) before reacting to nearby bodies; this was not solved with metadata alone.
 - Results and compatibility can vary. The project is a work in progress, and changes may have bugs or unintended effects. Back up the game files and review the patch notes before installing.

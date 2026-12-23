@@ -56,8 +56,17 @@ def main() -> int:
         )
 
     if not args.skip_archive_verify:
-        rpf = lib.game_dir() / "mods" / "update" / "update.rpf"
-        if rpf.exists():
+        archives: list[str] = []
+        for target in targets:
+            if target["archive"] not in archives:
+                archives.append(target["archive"])
+        checked = 0
+        for archive in archives:
+            rpf = lib.game_dir() / "mods" / archive
+            if not rpf.exists():
+                print(f"Archive verification skipped: {rpf} not found")
+                continue
+            checked += 1
             proc = lib.run(
                 ["openrage-cli", "verify", str(rpf)],
                 check=False,
@@ -66,13 +75,13 @@ def main() -> int:
             tail = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()]
             if proc.returncode != 0:
                 failures += 1
-                print("Archive verification FAILED:")
+                print(f"Archive verification FAILED ({archive}):")
                 print("\n".join(tail[-5:]))
                 print((proc.stderr or "").strip())
             else:
-                print("Archive verification: " + (tail[-1] if tail else "OK"))
-        else:
-            print(f"Archive verification skipped: {rpf} not found")
+                print(f"Archive verification ({archive}): " + (tail[-1] if tail else "OK"))
+        if not checked:
+            print("Archive verification skipped: no target archives found under mods/")
 
     changes = lib.list_deep_changes()
     print("Visual content changes in mods (--changes --deep):")

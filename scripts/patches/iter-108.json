@@ -1,0 +1,32 @@
+{
+  "id": "iter-108",
+  "description": "Restore BF_CONFRONTATIONAL to the gang bravery flags and remove BF_CAN_FLEE_WHEN_HIT_BY_CAR after owner feedback that gangs fled while the owner was in a car even when BF_CONFRONTATIONAL was present. Keep all other gang flags and DEFAULT/CULT untouched.",
+  "edits": [
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_CONFRONTATIONAL"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "Flags",
+      "op": "clear_flags",
+      "value": [
+        "BF_CAN_FLEE_WHEN_HIT_BY_CAR"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

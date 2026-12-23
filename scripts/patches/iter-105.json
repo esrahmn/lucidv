@@ -1,0 +1,657 @@
+{
+  "id": "iter-105",
+  "description": "Tune civilian bravery to Fight=0.8/Flee=0.2; make gangs more alive (BF_CONFRONTATIONAL, always EquipBestWeapon, DrawWhenLosing=0.9, CM_WillAdvance/CR_Medium, CF_JACKING); align CULT melee weapon choice with firearm-only loadout.",
+  "edits": [
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_045ACA65"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_2F420533"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_BE32B83A"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_6AA2F27E"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_EDD00339"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_13F0F83B"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseUnarmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseMelee.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Fight",
+      "op": "set",
+      "value": 0.8,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "hash_8EB12976"
+      },
+      "field": "ThreatResponseArmed.Action.Weights.Flee",
+      "op": "set",
+      "value": 0.2,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "BF_CONFRONTATIONAL"
+      ],
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseUnarmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 0.9,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseMelee.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 0.9,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.KeepWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "gang"
+      },
+      "field": "ThreatResponseArmed.Fight.ProbabilityDrawWeaponWhenLosing",
+      "op": "set",
+      "value": 0.9,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.MatchTargetWeapon",
+      "op": "set",
+      "value": 0.0,
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "BraveryTypes",
+      "where": {
+        "Name": "cult"
+      },
+      "field": "ThreatResponseMelee.Fight.Weights.EquipBestWeapon",
+      "op": "set",
+      "value": 1.0,
+      "expected_count": 1
+    },
+    {
+      "file": "common/data/ai/combatbehaviour.meta",
+      "combat_info": "GANG",
+      "fields": {
+        "CombatMovement": "CM_WillAdvance",
+        "AttackRanges": "CR_Medium"
+      },
+      "expected_count": 1
+    },
+    {
+      "file": "x64/data/metadata/pedpersonality.ymt",
+      "array": "CriminalityTypes",
+      "where": {
+        "Name": "hash_958D8BA5"
+      },
+      "field": "Flags",
+      "op": "set_flags",
+      "value": [
+        "CF_JACKING"
+      ],
+      "expected_count": 1
+    }
+  ]
+}

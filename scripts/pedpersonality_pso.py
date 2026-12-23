@@ -48,6 +48,9 @@ FLAG_BITS = {
     "BF_CAN_FLEE_WHEN_HIT_BY_CAR": 18,
     "BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS": 19,
     "BF_DONT_FORCE_FLEE_COMBAT": 20,
+    # CriminalityTypes Flags (different enum, shares the 32-bit field kind).
+    "CF_JACKING": 0,
+    "CF_ALLOWED_COP_PURSUIT": 1,
 }
 
 PsoPatchError = pso.PsoPatchError

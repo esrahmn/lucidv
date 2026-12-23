@@ -90,10 +90,10 @@
 		</Item>
 		<Item type="CCombatInfo">
 			<Name>GANG</Name>
-			<CombatMovement>CM_WillAdvance</CombatMovement>
-			<BehaviourFlags>BF_AlwaysFight BF_Aggressive BF_CanFightArmedPedsWhenNotArmed BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_CanUseFrustratedAdvance BF_CanFlank BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase BF_WillScanForDeadPeds BF_AlwaysEquipBestWeapon</BehaviourFlags>
+			<CombatMovement>CM_Defensive</CombatMovement>
+			<BehaviourFlags>BF_Aggressive BF_CanFightArmedPedsWhenNotArmed BF_CanUseCover BF_CanUseVehicles BF_CanDoDrivebys BF_CanLeaveVehicle BF_UseProximityFiringRate BF_CanTauntInVehicle BF_CanUsePeekingVariations BF_CanCommandeerVehicles BF_CanUseFrustratedAdvance BF_CanFlank BF_MaintainMinDistanceToTarget BF_CanUseDynamicStrafeDecisions BF_DisableBlockFromPursueDuringVehicleChase BF_DisableSpinOutDuringVehicleChase BF_DisableCruiseInFrontDuringBlockDuringVehicleChase BF_WillScanForDeadPeds BF_AlwaysEquipBestWeapon</BehaviourFlags>
 			<CombatAbility>CA_Average</CombatAbility>
-			<AttackRanges>CR_Medium</AttackRanges>
+			<AttackRanges>CR_Far</AttackRanges>
 			<TargetLossResponse>TLR_SearchForTarget</TargetLossResponse>
 			<TargetInjuredReaction>TIR_TreatAsDead</TargetInjuredReaction>
 			<BlindFireChance value="0.1"/>
