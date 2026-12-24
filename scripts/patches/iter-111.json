@@ -1,0 +1,557 @@
+{
+  "id": "iter-111",
+  "description": "EXTRASUNNY full daytime standardization (07:00-18:00, visualsettings untouched): crisp cool-white sunlight and reflections without white-car/beach blowout, 300-350m+ sky-blue distant horizon haze, and clean per-hour + GLOBAL/URBAN transitions.",
+  "edits": [
+{
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_dir_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 18.0,
+        "4": 35.0,
+        "5": 37.5,
+        "6": 38.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.85,
+        "4": 2.2,
+        "5": 2.9,
+        "6": 2.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.82
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.85
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_directional_amb_bounce_enabled",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.0,
+        "5": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.2,
+        "4": 2.6,
+        "5": 3.0,
+        "6": 2.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.44,
+        "6": 0.44
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "6": 0.64
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_down_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "6": 0.98
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_natural_amb_up_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.85,
+        "5": 2.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "light_amb_down_wrap",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.34,
+        "4": 0.42,
+        "5": 0.42,
+        "6": 0.42
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "cloud_shadow_density",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 0.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "cloud_shadow_opacity",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "5": 0.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 11.5,
+        "5": 11.5,
+        "6": 11.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_cloud_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 3.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_azimuth_east_col_inten",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "5": 0.85,
+        "6": 0.85,
+        "8": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_scatter_inten",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 36.0,
+        "4": 18.0,
+        "5": 16.0,
+        "6": 18.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_miescatter",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.4,
+        "4": 1.4,
+        "5": 1.3,
+        "6": 1.5
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_mie_intensity_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.3,
+        "4": 0.32,
+        "5": 0.28,
+        "6": 0.32
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "sky_sun_miephase",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.92,
+        "5": 0.92,
+        "6": 0.9
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_tweak_directional",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.25,
+        "4": 1.55,
+        "5": 1.55,
+        "6": 1.55,
+        "7": 1.2,
+        "8": 1.2
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "reflection_hdr_mult",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.45,
+        "5": 1.45,
+        "6": 1.45,
+        "7": 1.28,
+        "8": 1.28
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.21,
+        "4": 0.18,
+        "5": 0.16,
+        "6": 0.16
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.6,
+        "5": 1.68,
+        "6": 1.6
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_bright_pass_thresh_width",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.95,
+        "5": 0.95,
+        "6": 0.95
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_intensity_bloom",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.105,
+        "5": 0.105,
+        "6": 0.105
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "postfx_desaturation",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.25,
+        "5": 1.25,
+        "6": 1.25
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "lens_artefacts_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.2,
+        "4": 0.24,
+        "5": 0.24,
+        "6": 0.24,
+        "7": 0.22,
+        "8": 0.22
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "Lensflare_visibility",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_start",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 300.0,
+        "4": 350.0,
+        "5": 350.0,
+        "6": 350.0,
+        "7": 300.0,
+        "8": 300.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_falloff",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 10.0,
+        "5": 10.0,
+        "6": 9.0,
+        "7": 12.0,
+        "8": 12.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_horizon_tint_scale",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 2.2,
+        "5": 2.2,
+        "6": 2.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_shadow_amount",
+      "region": "URBAN",
+      "op": "set",
+      "samples": {
+        "8": 0.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_density",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.45,
+        "4": 0.55,
+        "5": 0.55,
+        "6": 0.55,
+        "7": 0.5,
+        "8": 0.45
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_alpha",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.85,
+        "4": 0.85,
+        "5": 0.85,
+        "6": 0.85,
+        "7": 0.85,
+        "8": 0.85
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.3,
+        "4": 1.6,
+        "5": 1.6,
+        "6": 1.6,
+        "7": 1.4,
+        "8": 1.3
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_start",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 400.0,
+        "4": 450.0,
+        "5": 450.0,
+        "6": 450.0,
+        "7": 400.0,
+        "8": 400.0
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_density",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.35,
+        "4": 0.4,
+        "5": 0.4,
+        "6": 0.4,
+        "7": 0.35,
+        "8": 0.3
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_alpha",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 0.75,
+        "4": 0.75,
+        "5": 0.75,
+        "6": 0.75,
+        "7": 0.75,
+        "8": 0.75
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_hdr",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "3": 1.1,
+        "4": 1.25,
+        "5": 1.25,
+        "6": 1.25,
+        "7": 1.15,
+        "8": 1.1
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.48,
+        "5": 0.48,
+        "6": 0.46
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.68,
+        "5": 0.7,
+        "6": 0.66
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_haze_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.94,
+        "5": 0.96,
+        "6": 0.94
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_col_r",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.72,
+        "5": 0.76,
+        "6": 0.74
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_col_g",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.84,
+        "5": 0.86,
+        "6": 0.84
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fog_col_b",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.96,
+        "5": 0.98,
+        "6": 0.96
+      }
+    },
+    {
+      "file": "common/data/timecycle/w_extrasunny.xml",
+      "tag": "fogray_intensity",
+      "region": "BOTH",
+      "op": "set",
+      "samples": {
+        "4": 0.08,
+        "5": 0.06,
+        "6": 0.08
+      }
+    }
+  ]
+}
