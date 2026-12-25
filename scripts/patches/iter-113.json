@@ -1,0 +1,900 @@
+{
+  "id": "iter-113",
+  "description": "timecycle_mods stage 1 (outdoor & global): disable nextgen chromatic aberration and lens distortion while aligning filmic A to 0.300; soften heathaze shimmer (~70% lighter, starting at 25m); clear polluted industrial smog/DOF blur and Forest near-fog into distant cool haze; shift regional nightlights and light pollution to cool-crisp white LED; tame lightning bloom/blur into sharp electric cool-white flashes.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "postfx_tonemap_filmic_a",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "lens_dist_coeff",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "lens_dist_cube_coeff",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "chrom_aberration_coeff",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "chrom_aberration_coeff2",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_startRange",
+      "value": 25.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_farRange",
+      "value": 110.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_minIntensity",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_maxIntensity",
+      "value": 0.32
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_displacementU",
+      "value": 7.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_displacementV",
+      "value": 1.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_tex1UAmplitude",
+      "value": 1.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "heathaze",
+      "tag": "hh_tex2UAmplitude",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_start",
+      "value": 320.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_density",
+      "value": 0.65
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_falloff",
+      "value": 10.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_near_col_r",
+      "value": 0.62
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_near_col_g",
+      "value": 0.74
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_near_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_east_col_r",
+      "value": 0.66
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_east_col_g",
+      "value": 0.78
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "fog_east_col_b",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "polluted",
+      "tag": "light_ray_mult",
+      "value": 2.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_start",
+      "value": 180.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_density",
+      "value": 1.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_falloff",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_near_col_r",
+      "value": 0.68
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_near_col_g",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_near_col_b",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_col_r",
+      "value": 0.74
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_col_g",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_col_b",
+      "value": 0.98
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_east_col_r",
+      "value": 0.64
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_east_col_g",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "fog_east_col_b",
+      "value": 0.98
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Forest",
+      "tag": "light_ray_mult",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_down_col_r",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_down_col_g",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_up_col_r",
+      "value": 0.78
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_near_col_r",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_near_col_g",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_near_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_col_r",
+      "value": 0.68
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_col_g",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightpolution",
+      "tag": "fog_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_down_col_r",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_down_col_g",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_up_col_r",
+      "value": 0.78
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_up_col_g",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "light_natural_amb_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_near_col_r",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_near_col_g",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_near_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_col_r",
+      "value": 0.68
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_col_g",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills",
+      "tag": "fog_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.78
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "LightPollutionHills_mp2025_02",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "whitenightlighting",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "powerplant_nightlight",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "militarybase_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "paleto_nightlight",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "sandyshore_nightlight",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "prison_nightlight",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "services_nightlight",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_weak",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_weak",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_weak",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.28
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_weak",
+      "tag": "environmental_blur_size",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_weak",
+      "tag": "sky_hdr",
+      "value": 85.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "light_dir_col_r",
+      "value": 0.72
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "light_dir_col_g",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "light_dir_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "environmental_blur_size",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "sky_hdr",
+      "value": 110.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "fog_hdr",
+      "value": 12.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_strong",
+      "tag": "fogray_intensity",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "light_ray_col_r",
+      "value": 0.62
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "light_ray_col_g",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "light_ray_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "lightning_cloud",
+      "tag": "fog_hdr",
+      "value": 10.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "light_dir_col_r",
+      "value": 0.76
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "light_dir_col_g",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "light_dir_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "sky_hdr",
+      "value": 110.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "fog_hdr",
+      "value": 12.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "light_ray_mult",
+      "value": 1.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "lightning",
+      "tag": "reflection_tweak_directional",
+      "value": 1.15
+    }
+  ]
+}

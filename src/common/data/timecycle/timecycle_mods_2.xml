@@ -2,24 +2,24 @@
 
 <timecycle_modifier_data version="1.000000">
   <modifier name="polluted" numMods="14" userFlags="0">
-    <light_ray_mult>8.000 0.480</light_ray_mult>
+    <light_ray_mult>2.200 0.480</light_ray_mult>
     <dof_far>400.000 0.000</dof_far>
-    <dof_blur_far>0.500 0.000</dof_blur_far>
-    <fog_start>-1000.000 150.000</fog_start>
-    <fog_near_col_r>0.137 0.100</fog_near_col_r>
-    <fog_near_col_g>0.102 0.100</fog_near_col_g>
-    <fog_near_col_b>0.016 0.100</fog_near_col_b>
+    <dof_blur_far>0.000 0.000</dof_blur_far>
+    <fog_start>320.000 150.000</fog_start>
+    <fog_near_col_r>0.620 0.100</fog_near_col_r>
+    <fog_near_col_g>0.740 0.100</fog_near_col_g>
+    <fog_near_col_b>0.880 0.100</fog_near_col_b>
     <fog_near_col_a>1.000 0.100</fog_near_col_a>
-    <fog_east_col_r>0.137 0.100</fog_east_col_r>
-    <fog_east_col_g>0.102 0.100</fog_east_col_g>
-    <fog_east_col_b>0.016 0.100</fog_east_col_b>
+    <fog_east_col_r>0.660 0.100</fog_east_col_r>
+    <fog_east_col_g>0.780 0.100</fog_east_col_g>
+    <fog_east_col_b>0.920 0.100</fog_east_col_b>
     <fog_east_col_a>1.000 0.100</fog_east_col_a>
-    <fog_density>5.000 1000.000</fog_density>
-    <fog_falloff>0.000 7.000</fog_falloff>
+    <fog_density>0.650 1000.000</fog_density>
+    <fog_falloff>10.000 7.000</fog_falloff>
   </modifier>
   <modifier name="lightning" numMods="31" userFlags="0">
-    <light_dir_col_r>0.518 1.000</light_dir_col_r>
-    <light_dir_col_g>0.584 1.000</light_dir_col_g>
+    <light_dir_col_r>0.760 1.000</light_dir_col_r>
+    <light_dir_col_g>0.870 1.000</light_dir_col_g>
     <light_dir_col_b>1.000 1.000</light_dir_col_b>
     <light_dir_mult>16.000 1.000</light_dir_mult>
     <light_directional_amb_col_r>0.773 1.000</light_directional_amb_col_r>
@@ -32,11 +32,11 @@
     <light_ray_col_r>0.302 1.000</light_ray_col_r>
     <light_ray_col_g>0.424 1.000</light_ray_col_g>
     <light_ray_col_b>1.000 1.000</light_ray_col_b>
-    <light_ray_mult>3.808 1.000</light_ray_mult>
+    <light_ray_mult>1.800 1.000</light_ray_mult>
     <light_ray_blit_size>10.000 0.000</light_ray_blit_size>
     <light_ray_length>8.000 0.000</light_ray_length>
-    <postfx_intensity_bloom>2.000 0.000</postfx_intensity_bloom>
-    <sky_hdr>255.000 0.000</sky_hdr>
+    <postfx_intensity_bloom>0.350 0.000</postfx_intensity_bloom>
+    <sky_hdr>110.000 0.000</sky_hdr>
     <fog_start>0.000 0.000</fog_start>
     <fog_near_col_r>0.078 0.950</fog_near_col_r>
     <fog_near_col_g>0.145 0.950</fog_near_col_g>
@@ -46,8 +46,8 @@
     <fog_col_g>0.718 0.100</fog_col_g>
     <fog_col_b>1.000 0.100</fog_col_b>
     <fog_col_a>1.000 0.100</fog_col_a>
-    <fog_hdr>32.000 0.001</fog_hdr>
-    <reflection_tweak_directional>0.302 0.000</reflection_tweak_directional>
+    <fog_hdr>12.000 0.001</fog_hdr>
+    <reflection_tweak_directional>1.150 0.000</reflection_tweak_directional>
     <particle_light_intensity_mult>0.600 1.000</particle_light_intensity_mult>
   </modifier>
   <modifier name="torpedo" numMods="12" userFlags="0">
@@ -182,21 +182,21 @@
   </modifier>
   <modifier name="New_sewers" numMods="55" userFlags="0">
     <light_amb_down_wrap>0.200 0.000</light_amb_down_wrap>
-    <light_artificial_int_down_col_r>0.922 1.000</light_artificial_int_down_col_r>
-    <light_artificial_int_down_col_g>0.824 1.000</light_artificial_int_down_col_g>
-    <light_artificial_int_down_col_b>0.431 1.000</light_artificial_int_down_col_b>
-    <light_artificial_int_down_intensity>1.000 0.000</light_artificial_int_down_intensity>
-    <light_artificial_int_up_col_r>0.925 1.000</light_artificial_int_up_col_r>
-    <light_artificial_int_up_col_g>0.667 1.000</light_artificial_int_up_col_g>
-    <light_artificial_int_up_col_b>0.224 1.000</light_artificial_int_up_col_b>
+    <light_artificial_int_down_col_r>0.920 1.000</light_artificial_int_down_col_r>
+    <light_artificial_int_down_col_g>0.960 1.000</light_artificial_int_down_col_g>
+    <light_artificial_int_down_col_b>1.000 1.000</light_artificial_int_down_col_b>
+    <light_artificial_int_down_intensity>0.750 0.000</light_artificial_int_down_intensity>
+    <light_artificial_int_up_col_r>0.880 1.000</light_artificial_int_up_col_r>
+    <light_artificial_int_up_col_g>0.930 1.000</light_artificial_int_up_col_g>
+    <light_artificial_int_up_col_b>1.000 1.000</light_artificial_int_up_col_b>
     <light_artificial_int_up_intensity>0.200 0.000</light_artificial_int_up_intensity>
-    <ped_light_col_r>0.733 1.000</ped_light_col_r>
-    <ped_light_col_g>1.000 1.000</ped_light_col_g>
-    <ped_light_col_b>0.502 1.000</ped_light_col_b>
+    <ped_light_col_r>0.920 1.000</ped_light_col_r>
+    <ped_light_col_g>0.960 1.000</ped_light_col_g>
+    <ped_light_col_b>1.000 1.000</ped_light_col_b>
     <ped_light_mult>0.100 1.000</ped_light_mult>
-    <postfx_bright_pass_thresh_width>0.700 0.000</postfx_bright_pass_thresh_width>
-    <postfx_bright_pass_thresh>0.700 0.000</postfx_bright_pass_thresh>
-    <postfx_intensity_bloom>1.000 0.000</postfx_intensity_bloom>
+    <postfx_bright_pass_thresh_width>0.850 0.000</postfx_bright_pass_thresh_width>
+    <postfx_bright_pass_thresh>1.350 0.000</postfx_bright_pass_thresh>
+    <postfx_intensity_bloom>0.150 0.000</postfx_intensity_bloom>
     <sky_hdr>0.000 0.000</sky_hdr>
     <water_interior>1.000 0.000</water_interior>
     <fog_start>10.000 10.000</fog_start>
@@ -212,7 +212,7 @@
     <fog_east_col_g>0.573 1.000</fog_east_col_g>
     <fog_east_col_b>0.773 1.000</fog_east_col_b>
     <fog_east_col_a>0.000 1.000</fog_east_col_a>
-    <fog_density>100.000 100.000</fog_density>
+    <fog_density>15.000 100.000</fog_density>
     <fog_falloff>0.500 0.500</fog_falloff>
     <fog_base_height>0.000 0.000</fog_base_height>
     <fog_alpha>1.000 1.000</fog_alpha>
@@ -221,7 +221,7 @@
     <fog_haze_col_r>0.004 1.000</fog_haze_col_r>
     <fog_haze_col_g>0.012 1.000</fog_haze_col_g>
     <fog_haze_col_b>0.012 1.000</fog_haze_col_b>
-    <fog_haze_density>0.500 0.500</fog_haze_density>
+    <fog_haze_density>0.150 0.500</fog_haze_density>
     <fog_haze_alpha>1.000 1.000</fog_haze_alpha>
     <fog_haze_hdr>1.000 1.000</fog_haze_hdr>
     <fog_haze_start>0.000 0.000</fog_haze_start>

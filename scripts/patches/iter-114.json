@@ -1,0 +1,2664 @@
+{
+  "id": "iter-114",
+  "description": "timecycle_mods stage 2 (tunnels, underpasses, carparks & metro + nextgen lens smoothing): restore nextgen lens_dist (-0.04/-0.02) for free bilinear dither softening while keeping chromatic aberration disabled; shift yellow, orange, and neon-green tunnels to clean neutral/cool-white LED; tame tunnel/metro bloom (0.14-0.15, bright-pass 1.35), zero far DOF blur, soften SSAO to 2.8, and clear dense metro/sewer fog.",
+  "edits": [
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "lens_dist_coeff",
+      "value": -0.04
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "nextgen",
+      "tag": "lens_dist_cube_coeff",
+      "value": -0.02
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Tunnel",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "fog_density",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "fog_haze_density",
+      "value": 0.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_yellowtunnels",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_yellow_ext",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "light_artificial_int_up_intensity",
+      "value": 0.3
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "yell_tunnel_nodirect",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.7
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_tunnels_entrance",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "ped_light_col_r",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_orange_exterior",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "hillstunnel",
+      "tag": "light_artificial_ext_up_intensity",
+      "value": 0.65
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "fog_density",
+      "value": 15.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "fog_haze_density",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_2.xml",
+      "modifier": "New_sewers",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green",
+      "tag": "light_artificial_int_up_intensity",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.82
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_green_ext",
+      "tag": "light_artificial_int_up_intensity",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.84
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_4.xml",
+      "modifier": "Tunnel_green1",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "ped_light_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "ped_light_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "ped_light_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "ped_light_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_hole",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "ped_light_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "ped_light_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "NEW_tunnels_ditch",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "TUNNEL_white",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "dof_blur_far",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "KT_underpass",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "light_artificial_int_up_intensity",
+      "value": 0.7
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carMOD_underpass",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.84
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "venice_canal_tunnel",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "tunnel_id1_11",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "ped_light_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "id1_11_tunnel",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.75
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "ped_light_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "ped_light_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS3_rail_tunnel",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "ped_light_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "ped_light_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "CS1_railwayB_tunnel",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "ch2_tunnel_whitelight",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_tunnel_none_dark",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_02",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "carpark_dt1_03",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.14
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.86
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.84
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "ped_light_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "plaza_carpark",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "fog_density",
+      "value": 12.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "ped_light_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "ped_light_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_Tunnels_entrance",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "ped_light_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "ped_light_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "METRO_platform",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "postfx_exposure",
+      "value": 0.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro_station",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 1.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "v_metro",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 1.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "V_Metro2",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.15
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "ssao_inten",
+      "value": 2.8
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.92
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 1.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "metro",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    }
+  ]
+}
