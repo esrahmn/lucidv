@@ -124,21 +124,18 @@
       "path": "x64/data/metadata/pedpersonality.ymt",
       "archive": "update/update.rpf",
       "kind": "pedpersonality_meta",
-      "base": "overlay",
       "domains": ["npc", "gangs"]
     },
     {
       "path": "common/data/ai/combatbehaviour.meta",
       "archive": "update/update.rpf",
       "kind": "combatbehaviour_meta",
-      "base": "overlay",
       "domains": ["npc", "gangs"]
     },
     {
       "path": "common/data/pedperception.meta",
       "archive": "update/update.rpf",
       "kind": "pedperception_meta",
-      "base": "overlay",
       "vanilla_from": "common.rpf/data/pedperception.meta",
       "domains": ["npc", "gangs", "police"]
     },
@@ -186,14 +183,12 @@
       "path": "common/data/levels/gta5/popcycle.dat",
       "archive": "update/update.rpf",
       "kind": "popcycle",
-      "base": "overlay",
       "domains": ["population", "gangs", "traffic", "activities"]
     },
     {
       "path": "common/data/relationships.dat",
       "archive": "update/update.rpf",
       "kind": "relationships",
-      "base": "overlay",
       "vanilla_from": "common.rpf/data/relationships.dat",
       "domains": ["gangs", "police", "npc"]
     }

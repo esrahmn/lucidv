@@ -1,0 +1,1209 @@
+{
+  "id": "iter-122",
+  "description": "Rebuild popcycle.dat cleanly from vanilla update/update.rpf with LucidV's 11-zone gang-district pedestrian, scenario, and faction-share schedules (Chamberlain, Davis, El Burro, East Vinewood, Little Seoul, Los Puerta, Murrieta Heights, Rancho, Slab, South Los Santos, Strawberry).",
+  "edits": [
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "Chamberlain",
+      "rows": [
+        {
+          "slots": [
+            0,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 20,
+            "Chamberlain_Tramps": 5,
+            "Chamberlain_Gang": 75,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 20,
+            "Chamberlain_Tramps": 5,
+            "Chamberlain_Gang": 75,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 34,
+            "scenario": 60,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 33,
+            "Chamberlain_Tramps": 11,
+            "Chamberlain_Gang": 50,
+            "Birds_City": 6
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 27,
+            "Chamberlain_Tramps": 9,
+            "Chamberlain_Gang": 60,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 23,
+            "Chamberlain_Tramps": 8,
+            "Chamberlain_Gang": 65,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 85,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Chamberlain_SC": 20,
+            "Chamberlain_Tramps": 5,
+            "Chamberlain_Gang": 70,
+            "Birds_City": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "DAVIS",
+      "rows": [
+        {
+          "slots": [
+            0,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 20,
+            "Davis_Gang": 75,
+            "Davis_Tramps": 5,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 20,
+            "Davis_Gang": 75,
+            "Davis_Tramps": 5,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 34,
+            "scenario": 60,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 33,
+            "Davis_Gang": 50,
+            "Davis_Tramps": 11,
+            "Birds_City": 6
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 27,
+            "Davis_Gang": 60,
+            "Davis_Tramps": 9,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 23,
+            "Davis_Gang": 65,
+            "Davis_Tramps": 8,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 85,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Davis_SC": 20,
+            "Davis_Gang": 70,
+            "Davis_Tramps": 5,
+            "Birds_City": 5
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "EL_BURRO",
+      "rows": [
+        {
+          "slots": [
+            0,
+            1,
+            11
+          ],
+          "cols": {
+            "peds": 20,
+            "scenario": 50,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 70,
+            "Birds_Ground_City": 0,
+            "InCar_General": 8,
+            "GANG_VAGOS": 18,
+            "Gang_South_LA": 4
+          }
+        },
+        {
+          "slots": [
+            2
+          ],
+          "cols": {
+            "peds": 20,
+            "scenario": 50,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 39,
+            "Birds_Ground_City": 31,
+            "InCar_General": 8,
+            "GANG_VAGOS": 18,
+            "Gang_South_LA": 4
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 28,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 43,
+            "Birds_Ground_City": 34,
+            "InCar_General": 9,
+            "GANG_VAGOS": 11,
+            "Gang_South_LA": 3
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 28,
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 42,
+            "Birds_Ground_City": 33,
+            "InCar_General": 8,
+            "GANG_VAGOS": 14,
+            "Gang_South_LA": 3
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 28,
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 41,
+            "Birds_Ground_City": 32,
+            "InCar_General": 8,
+            "GANG_VAGOS": 15,
+            "Gang_South_LA": 4
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 20,
+            "scenario": 55,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "El_Burro_General": 39,
+            "Birds_Ground_City": 32,
+            "InCar_General": 8,
+            "GANG_VAGOS": 17,
+            "Gang_South_LA": 4
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "EAST_VINEWOOD",
+      "rows": [
+        {
+          "slots": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "cols": {
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "East_Vinewood_Local": 48,
+            "East_Vinewood_Hipster": 16,
+            "East_Vinewood_StreetGeneral": 16,
+            "GANG_BIKER": 20
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "scenario": 35,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "East_Vinewood_Local": 52,
+            "East_Vinewood_Hipster": 18,
+            "East_Vinewood_StreetGeneral": 17,
+            "GANG_BIKER": 13
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "East_Vinewood_Local": 50,
+            "East_Vinewood_Hipster": 17,
+            "East_Vinewood_StreetGeneral": 17,
+            "GANG_BIKER": 16
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "East_Vinewood_Local": 49,
+            "East_Vinewood_Hipster": 17,
+            "East_Vinewood_StreetGeneral": 16,
+            "GANG_BIKER": 18
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "East_Vinewood_Local": 49,
+            "East_Vinewood_Hipster": 16,
+            "East_Vinewood_StreetGeneral": 16,
+            "GANG_BIKER": 19
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "LITTLE_SEOUL",
+      "rows": [
+        {
+          "slots": [
+            0,
+            1
+          ],
+          "cols": {
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 32,
+            "Little_Seoul_StreetGeneral": 48,
+            "RESTAURANT_NIGHT": 0,
+            "GANG_KOREAN": 20
+          }
+        },
+        {
+          "slots": [
+            2
+          ],
+          "cols": {
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 40,
+            "Little_Seoul_StreetGeneral": 40,
+            "RESTAURANT_NIGHT": 0,
+            "GANG_KOREAN": 20
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "scenario": 35,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 52,
+            "Little_Seoul_StreetGeneral": 35,
+            "RESTAURANT_NIGHT": 0,
+            "GANG_KOREAN": 13
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 50,
+            "Little_Seoul_StreetGeneral": 34,
+            "RESTAURANT_NIGHT": 0,
+            "GANG_KOREAN": 16
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "cols": {
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 49,
+            "Little_Seoul_StreetGeneral": 33,
+            "RESTAURANT_NIGHT": 0,
+            "GANG_KOREAN": 18
+          }
+        },
+        {
+          "slots": [
+            9
+          ],
+          "cols": {
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 17,
+            "Little_Seoul_StreetGeneral": 16,
+            "RESTAURANT_NIGHT": 49,
+            "GANG_KOREAN": 18
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 16,
+            "Little_Seoul_StreetGeneral": 16,
+            "RESTAURANT_NIGHT": 49,
+            "GANG_KOREAN": 19
+          }
+        },
+        {
+          "slots": [
+            11
+          ],
+          "cols": {
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "Little_Seoul_Koreatown": 24,
+            "Little_Seoul_StreetGeneral": 8,
+            "RESTAURANT_NIGHT": 48,
+            "GANG_KOREAN": 20
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "LOS_PUERTA",
+      "rows": [
+        {
+          "slots": [
+            0,
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 60,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 37,
+            "Los_Puerta_StreetGeneral": 18,
+            "Los_Puerta_Armenian": 45
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 45,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 44,
+            "Los_Puerta_StreetGeneral": 22,
+            "Los_Puerta_Armenian": 34
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 55,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 41,
+            "Los_Puerta_StreetGeneral": 21,
+            "Los_Puerta_Armenian": 38
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 55,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 39,
+            "Los_Puerta_StreetGeneral": 19,
+            "Los_Puerta_Armenian": 42
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 65,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 37,
+            "Los_Puerta_StreetGeneral": 19,
+            "Los_Puerta_Armenian": 44
+          }
+        },
+        {
+          "slots": [
+            11
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 60,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Stadium_StreetGeneral": 37,
+            "Los_Puerta_StreetGeneral": 18,
+            "Los_Puerta_Armenian": 45
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "MURRIETA_HEIGHTS",
+      "rows": [
+        {
+          "slots": [
+            0
+          ],
+          "cols": {
+            "peds": 20,
+            "scenario": 65,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 0,
+            "Murrieta_Tramps": 23,
+            "Murrieta_Gang": 60,
+            "InCar_General": 17
+          }
+        },
+        {
+          "slots": [
+            1
+          ],
+          "cols": {
+            "peds": 16,
+            "scenario": 65,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 0,
+            "Murrieta_Tramps": 23,
+            "Murrieta_Gang": 60,
+            "InCar_General": 17
+          }
+        },
+        {
+          "slots": [
+            2,
+            11
+          ],
+          "cols": {
+            "peds": 18,
+            "scenario": 65,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 0,
+            "Murrieta_Tramps": 23,
+            "Murrieta_Gang": 60,
+            "InCar_General": 17
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 28,
+            "scenario": 50,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 36,
+            "Murrieta_Tramps": 6,
+            "Murrieta_Gang": 40,
+            "InCar_General": 18
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 28,
+            "scenario": 60,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 31,
+            "Murrieta_Tramps": 5,
+            "Murrieta_Gang": 48,
+            "InCar_General": 16
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 28,
+            "scenario": 60,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 29,
+            "Murrieta_Tramps": 5,
+            "Murrieta_Gang": 52,
+            "InCar_General": 14
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 24,
+            "scenario": 70,
+            "max_scen_peds": 11
+          },
+          "peds": {
+            "Murrieta_General": 0,
+            "Murrieta_Tramps": 25,
+            "Murrieta_Gang": 56,
+            "InCar_General": 19
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "RANCHO",
+      "rows": [
+        {
+          "slots": [
+            0,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 24,
+            "Rancho_Gang": 43,
+            "Rancho_Gang_2": 27,
+            "Rancho_Tramps": 6,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 24,
+            "Rancho_Gang": 43,
+            "Rancho_Gang_2": 27,
+            "Rancho_Tramps": 6,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 34,
+            "scenario": 60,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 37,
+            "Rancho_Gang": 28,
+            "Rancho_Gang_2": 17,
+            "Rancho_Tramps": 12,
+            "Birds_City": 6
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 30,
+            "Rancho_Gang": 34,
+            "Rancho_Gang_2": 21,
+            "Rancho_Tramps": 10,
+            "Birds_City": 5
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 27,
+            "Rancho_Gang": 37,
+            "Rancho_Gang_2": 23,
+            "Rancho_Tramps": 9,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 85,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Rancho_SC": 23,
+            "Rancho_Gang": 40,
+            "Rancho_Gang_2": 25,
+            "Rancho_Tramps": 6,
+            "Birds_City": 6
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "SLAB",
+      "rows": [
+        {
+          "slots": [
+            0,
+            1,
+            2,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 75,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "FREEWAY_COUNTRYSIDE": 6,
+            "GANG_BIKER": 55,
+            "Birds_Countryside": 39
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 55,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "FREEWAY_COUNTRYSIDE": 9,
+            "GANG_BIKER": 38,
+            "Birds_Countryside": 53
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 65,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "FREEWAY_COUNTRYSIDE": 8,
+            "GANG_BIKER": 45,
+            "Birds_Countryside": 47
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 65,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "FREEWAY_COUNTRYSIDE": 7,
+            "GANG_BIKER": 50,
+            "Birds_Countryside": 43
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "FREEWAY_COUNTRYSIDE": 7,
+            "GANG_BIKER": 52,
+            "Birds_Countryside": 41
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "SOUTH_LOS_SANTOS",
+      "rows": [
+        {
+          "slots": [
+            0,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 68,
+            "InCar_General": 7,
+            "Birds_City": 0,
+            "GANG_BALLAS": 15,
+            "GANG_FAMILY": 10
+          }
+        },
+        {
+          "slots": [
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 20,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 68,
+            "InCar_General": 7,
+            "Birds_City": 0,
+            "GANG_BALLAS": 15,
+            "GANG_FAMILY": 10
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 40,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 67,
+            "InCar_General": 8,
+            "Birds_City": 8,
+            "GANG_BALLAS": 10,
+            "GANG_FAMILY": 7
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 64,
+            "InCar_General": 8,
+            "Birds_City": 8,
+            "GANG_BALLAS": 12,
+            "GANG_FAMILY": 8
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 45,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 61,
+            "InCar_General": 8,
+            "Birds_City": 8,
+            "GANG_BALLAS": 14,
+            "GANG_FAMILY": 9
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 55,
+            "max_scen_peds": 10
+          },
+          "peds": {
+            "S_CENTRAL": 61,
+            "InCar_General": 8,
+            "Birds_City": 7,
+            "GANG_BALLAS": 14,
+            "GANG_FAMILY": 10
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "STRAWBERRY",
+      "rows": [
+        {
+          "slots": [
+            0,
+            11
+          ],
+          "cols": {
+            "peds": 36,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 20,
+            "Strawberry_Tramps": 5,
+            "Strawberry_Gang": 75,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            1,
+            2
+          ],
+          "cols": {
+            "peds": 30,
+            "scenario": 80,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 20,
+            "Strawberry_Tramps": 5,
+            "Strawberry_Gang": 75,
+            "Birds_City": 0
+          }
+        },
+        {
+          "slots": [
+            3
+          ],
+          "cols": {
+            "peds": 34,
+            "scenario": 60,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 33,
+            "Strawberry_Tramps": 11,
+            "Strawberry_Gang": 50,
+            "Birds_City": 6
+          }
+        },
+        {
+          "slots": [
+            4
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 27,
+            "Strawberry_Tramps": 9,
+            "Strawberry_Gang": 60,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 70,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 23,
+            "Strawberry_Tramps": 8,
+            "Strawberry_Gang": 65,
+            "Birds_City": 4
+          }
+        },
+        {
+          "slots": [
+            10
+          ],
+          "cols": {
+            "peds": 40,
+            "scenario": 85,
+            "max_scen_peds": 12
+          },
+          "peds": {
+            "Strawberry_SC": 20,
+            "Strawberry_Tramps": 5,
+            "Strawberry_Gang": 70,
+            "Birds_City": 5
+          }
+        }
+      ]
+    }
+  ]
+}

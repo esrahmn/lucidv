@@ -8,11 +8,11 @@ Balances ordinary civilian threat responses, defensive self-protection loadouts,
 
 | Archive | Internal Path | Kind | Base | Shared With |
 |---|---|---|---|---|
-| `update/update.rpf` | `x64/data/metadata/pedpersonality.ymt` | `pedpersonality_meta` (PSO) | `overlay` | `gangs` |
-| `update/update.rpf` | `common/data/ai/combatbehaviour.meta` | `combatbehaviour_meta` | `overlay` | `gangs` |
+| `update/update.rpf` | `x64/data/metadata/pedpersonality.ymt` | `pedpersonality_meta` (PSO) | `vanilla` | `gangs` |
+| `update/update.rpf` | `common/data/ai/combatbehaviour.meta` | `combatbehaviour_meta` | `vanilla` | `gangs` |
 | `update/update.rpf` | `common/data/ai/loadouts.meta` | `loadouts_meta` | `vanilla` | `gangs` |
 | `update/update.rpf` | `common/data/ai/weapons.meta` | `weapons_meta` | `vanilla` | `gangs`, `police` |
-| `update/update.rpf` | `common/data/pedperception.meta` | `pedperception_meta` | `overlay` | `gangs`, `police` |
+| `update/update.rpf` | `common/data/pedperception.meta` | `pedperception_meta` | `vanilla` (`common.rpf`) | `gangs`, `police` |
 | `common.rpf` | `data/ai/agitatedresponses.meta` | `agitated_responses` | `vanilla` | `gangs` |
 | `update/update.rpf` | `common/data/ai/agitatedtriggers.meta` | `agitated_triggers` | `vanilla` (`common.rpf`) | `gangs`, `police` |
 

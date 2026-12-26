@@ -106,6 +106,7 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
                 field_matches[tag].append((i, fdm))
 
     if flags_to_add or flags_to_remove:
+        allow_missing_remove = bool(edit.get("allow_missing_remove", False))
         if len(flag_matches) != expected:
             raise LucidVError(
                 f"CombatInfo {info_name!r}: found {len(flag_matches)} BehaviourFlags lines, "
@@ -116,6 +117,8 @@ def apply_combatbehaviour_edit(lines: list[str], edit: dict[str, Any]) -> None:
             tokens = fm.group(2).split()
             for flag in flags_to_remove:
                 if flag not in tokens:
+                    if allow_missing_remove:
+                        continue
                     raise LucidVError(
                         f"CombatInfo {info_name!r}: flag {flag!r} is not present"
                     )

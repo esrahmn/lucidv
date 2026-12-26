@@ -8,6 +8,7 @@
       "remove_flags": [
         "BF_AlwaysFight"
       ],
+      "allow_missing_remove": true,
       "expected_count": 1
     }
   ]

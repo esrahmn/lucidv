@@ -8,14 +8,14 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 
 | Archive | Internal Path | Kind | Base | Shared With |
 |---|---|---|---|---|
-| `update/update.rpf` | `x64/data/metadata/pedpersonality.ymt` | `pedpersonality_meta` (PSO) | `overlay` | `npc` |
-| `update/update.rpf` | `common/data/ai/combatbehaviour.meta` | `combatbehaviour_meta` | `overlay` | `npc` |
+| `update/update.rpf` | `x64/data/metadata/pedpersonality.ymt` | `pedpersonality_meta` (PSO) | `vanilla` | `npc` |
+| `update/update.rpf` | `common/data/ai/combatbehaviour.meta` | `combatbehaviour_meta` | `vanilla` | `npc` |
 | `update/update.rpf` | `common/data/ai/loadouts.meta` | `loadouts_meta` | `vanilla` | `npc` |
 | `update/update.rpf` | `common/data/ai/weapons.meta` | `weapons_meta` | `vanilla` | `npc`, `police` |
-| `update/update.rpf` | `common/data/pedperception.meta` | `pedperception_meta` | `overlay` | `npc`, `police` |
+| `update/update.rpf` | `common/data/pedperception.meta` | `pedperception_meta` | `vanilla` (`common.rpf`) | `npc`, `police` |
 | `common.rpf` | `data/ai/agitatedresponses.meta` | `agitated_responses` | `vanilla` | `npc` |
 | `update/update.rpf` | `common/data/ai/agitatedtriggers.meta` | `agitated_triggers` | `vanilla` (`common.rpf`) | `npc`, `police` |
-| `update/update.rpf` | `common/data/relationships.dat` | `relationships` | `overlay` | `police`, `npc` |
+| `update/update.rpf` | `common/data/relationships.dat` | `relationships` | `vanilla` (`common.rpf`) | `police`, `npc` |
 | `update/update.rpf` | `x64/levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 | `x64a.rpf` | `levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 

@@ -309,6 +309,19 @@ class TestTextAndXmlPatchers(unittest.TestCase):
         self.assertIn('<WeaponAccuracy value="0.50" />', lines[6])
         lib._validate_xml_lines(lines, "combatbehaviour.meta")
 
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_combatbehaviour_edit(
+                lines, {"combat_info": "GANG", "remove_flags": ["BF_NotPresent"]}
+            )
+        lib.apply_combatbehaviour_edit(
+            lines,
+            {
+                "combat_info": "GANG",
+                "remove_flags": ["BF_NotPresent"],
+                "allow_missing_remove": True,
+            },
+        )
+
     def test_pedperception_formats_float_suffix(self) -> None:
         lines = [
             "<CPedPerceptionInfoManager>\n",
@@ -483,33 +496,133 @@ class TestTextAndXmlPatchers(unittest.TestCase):
         self.assertIn('<Damage value="26.000000" />', lines[10])
         lib._validate_xml_lines(lines, "weapons.meta")
 
-    def test_popcycle_clamp_and_restore(self) -> None:
+    def test_popcycle_clamp_restore_and_zone_schedule(self) -> None:
         base_lines = [
-            "// header\n",
-            "  40   85   20   10    5    0    0   12    8    0   Davis_Gang 75\n",
+            "POP_SCHEDULE:\r\n",
+            "Chamberlain\r\n",
+            "// Weekday\r\n",
+        ] + [
+            "      16     50        80      30         50           2           0           8          5                   4           peds  Chamberlain_SC 40  Chamberlain_Gang 60  cars  VEH_POOR 70  VEH_MID 30\r\n"
+            for _ in range(12)
+        ] + [
+            "END_POP_SCHEDULE\r\n",
         ]
         lines = list(base_lines)
-        lib.apply_popcycle_edit(lines, {"op": "clamp_max", "caps": {"peds": 26, "scenario": 62, "max_scen_peds": 10}})
-        self.assertIn("  26   62 ", lines[1])
-        self.assertIn("   10 ", lines[1])
+        lib.apply_popcycle_edit(
+            lines,
+            {
+                "op": "set_zone_schedule",
+                "zone": "Chamberlain",
+                "rows": [
+                    {
+                        "slots": [0, 11],
+                        "cols": {"peds": 36, "scenario": 80, "max_scen_peds": 12},
+                        "peds": {"Chamberlain_SC": 25, "Chamberlain_Gang": 75},
+                    }
+                ],
+            },
+        )
+        # Slot 0 and slot 11 updated, cars untouched, slot 1 unchanged
+        self.assertIn("36", lines[3].split()[:1])
+        self.assertIn("80", lines[3].split()[1:2])
+        self.assertIn("12", lines[3].split()[7:8])
+        self.assertIn("Chamberlain_Gang 75", lines[3])
+        self.assertIn("cars  VEH_POOR 70  VEH_MID 30\r\n", lines[3])
+        self.assertEqual(lines[4], base_lines[4])
+        self.assertIn("Chamberlain_Gang 75", lines[14])
+
+        # Invalid ped weight sum must fail loudly
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_popcycle_edit(
+                lines,
+                {
+                    "op": "set_zone_schedule",
+                    "zone": "Chamberlain",
+                    "rows": [{"slots": [0], "peds": {"Chamberlain_SC": 50}}],
+                },
+            )
+
+        lib.apply_popcycle_edit(
+            lines, {"op": "clamp_max", "caps": {"peds": 26, "scenario": 62, "max_scen_peds": 10}}
+        )
+        self.assertEqual(lines[3].split()[0], "26")
+        self.assertEqual(lines[3].split()[1], "62")
+        self.assertEqual(lines[3].split()[7], "10")
         lib.apply_popcycle_edit(lines, {"op": "restore"}, base_lines)
         self.assertEqual(lines, base_lines)
 
-    def test_relationships_remove_across_lines_and_prune_empty(self) -> None:
+    def test_relationships_remove_add_and_mutual(self) -> None:
         lines = [
-            "COP\n",
-            "PRISONER\n",
-            "#\n",
-            "PRISONER\n",
-            "  Like PRISONER\n",
-            "  Hate PLAYER\n",
-            "  Hate GANG_1 GANG_2\n",
+            "CIVMALE\r\n",
+            "GANG_1\r\n",
+            "GANG_2\r\n",
+            "PRISONER\r\n",
+            "#\r\n",
+            "CIVMALE\t\r\n",
+            "#   Respect CIVMALE\r\n",
+            "GANG_1\r\n",
+            "\tRespect GANG_1\r\n",
+            "GANG_2\r\n",
+            "\tRespect GANG_2\r\n",
+            "PRISONER\r\n",
+            "  Like PRISONER\r\n",
+            "  Hate PLAYER\r\n",
+            "  Hate GANG_1 GANG_2\r\n",
         ]
         lib.apply_relationships_edit(
             lines, {"group": "PRISONER", "relation": "Hate", "targets": ["GANG_1", "GANG_2"]}
         )
-        self.assertEqual(len(lines), 6)
-        self.assertIn("  Hate PLAYER\n", lines)
+        self.assertIn("  Hate PLAYER\r\n", lines)
+        self.assertNotIn("GANG_1", "".join(lines[11:]))
+
+        # Missing target fails strictly unless allow_missing_remove is true
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_relationships_edit(
+                lines, {"group": "PRISONER", "relation": "Hate", "targets": ["GANG_1"]}
+            )
+        lib.apply_relationships_edit(
+            lines,
+            {
+                "group": "PRISONER",
+                "relation": "Hate",
+                "targets": ["GANG_1"],
+                "allow_missing_remove": True,
+            },
+        )
+
+        # add_acquaintance into comment-only block + idempotency
+        lib.apply_relationships_edit(
+            lines,
+            {
+                "op": "add_acquaintance",
+                "group": "CIVMALE",
+                "relation": "Respect",
+                "targets": ["PLAYER", "CIVFEMALE"],
+            },
+        )
+        lib.apply_relationships_edit(
+            lines,
+            {
+                "op": "add_acquaintance",
+                "group": "CIVMALE",
+                "relation": "Respect",
+                "targets": ["PLAYER"],
+            },
+        )
+        self.assertIn("\tRespect PLAYER CIVFEMALE\r\n", lines)
+
+        # add_mutual_acquaintance
+        lib.apply_relationships_edit(
+            lines,
+            {
+                "op": "add_mutual_acquaintance",
+                "relation": "Hate",
+                "groups": ["GANG_1", "GANG_2"],
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn("GANG_1\r\n\tRespect GANG_1\r\n\tHate GANG_2\r\n", joined)
+        self.assertIn("GANG_2\r\n\tRespect GANG_2\r\n\tHate GANG_1\r\n", joined)
 
 
 class TestBinaryPatchers(unittest.TestCase):

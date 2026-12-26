@@ -989,6 +989,7 @@
         "BF_CanFightArmedPedsWhenNotArmed",
         "BF_Aggressive"
       ],
+      "allow_missing_remove": true,
       "fields": {
         "TriggerChargeTime_Near": "10.0",
         "TriggerChargeTime_Far": "20.0"

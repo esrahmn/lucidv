@@ -1,0 +1,73 @@
+{
+  "id": "iter-121",
+  "description": "Rebuild relationships.dat cleanly from vanilla common.rpf: set mutual Hate across all 13 gang factions for organic territory wars, keep civilians and Families respectful toward the player, and keep police/fire/security/prisoners neutral toward gangs.",
+  "edits": [
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "CIVMALE",
+      "relation": "Respect",
+      "targets": [
+        "PLAYER",
+        "CIVFEMALE"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "CIVFEMALE",
+      "relation": "Respect",
+      "targets": [
+        "PLAYER",
+        "CIVMALE"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_FAMILY",
+      "relation": "Respect",
+      "targets": [
+        "PLAYER"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_acquaintance",
+      "group": "HEN",
+      "relation": "Dislike",
+      "targets": [
+        "PLAYER"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "HEN",
+      "relation": "Like",
+      "targets": [
+        "PLAYER"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_mutual_acquaintance",
+      "relation": "Hate",
+      "groups": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    }
+  ]
+}

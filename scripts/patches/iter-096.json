@@ -7,6 +7,7 @@
       "op": "remove_acquaintance",
       "group": "FIREMAN",
       "relation": "Hate",
+      "allow_missing_remove": true,
       "targets": [
         "GANG_1",
         "GANG_2",
