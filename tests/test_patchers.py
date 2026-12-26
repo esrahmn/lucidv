@@ -374,6 +374,11 @@ class TestTextAndXmlPatchers(unittest.TestCase):
             '          <Action type="CAgitatedActionFight" />\n',
             "        </Item>\n",
             "      </States>\n",
+            "      <Reactions>\n",
+            '        <Item key="FightDueToInactivity">\n',
+            '          <Time value="1.5" />\n',
+            "        </Item>\n",
+            "      </Reactions>\n",
             "    </Item>\n",
             "  </Responses>\n",
             "</CAgitatedManager>\n",
@@ -387,8 +392,96 @@ class TestTextAndXmlPatchers(unittest.TestCase):
                 "to": "CAgitatedActionFace",
             },
         )
+        lib.apply_agitated_responses_edit(
+            lines,
+            {
+                "op": "set_reaction_field",
+                "response": "Confront",
+                "reaction": "FightDueToInactivity",
+                "field": "Time",
+                "value": 3.0,
+            },
+        )
         self.assertIn('type="CAgitatedActionFace"', lines[5])
+        self.assertIn('<Time value="3.0" />', lines[10])
         lib._validate_xml_lines(lines, "agitatedresponses.meta")
+
+    def test_agitated_triggers_reaction_timer_and_set_fields(self) -> None:
+        lines = [
+            "<CAgitatedTriggers>\n",
+            "\t<Reactions>\n",
+            '\t\t<Item key="Intimidate">\n',
+            "\t\t\t<TimeBeforeInitialReaction>\n",
+            '\t\t\t\t<Min value="0.3" />\n',
+            '\t\t\t\t<Max value="1.0" />\n',
+            "\t\t\t</TimeBeforeInitialReaction>\n",
+            "\t\t</Item>\n",
+            "\t</Reactions>\n",
+            "\t<Sets>\n",
+            '\t\t<Item key="Gang">\n',
+            "\t\t\t<Triggers>\n",
+            "\t\t\t\t<Item>\n",
+            '\t\t\t\t\t<Chances value="0.25" />\n',
+            '\t\t\t\t\t<Distance value="10.0" />\n',
+            "\t\t\t\t\t<Reaction>Intimidate</Reaction>\n",
+            "\t\t\t\t</Item>\n",
+            "\t\t\t</Triggers>\n",
+            "\t\t</Item>\n",
+            "\t</Sets>\n",
+            "</CAgitatedTriggers>\n",
+        ]
+        lib.apply_agitated_triggers_edit(
+            lines,
+            {
+                "reaction": "Intimidate",
+                "timer": "TimeBeforeInitialReaction",
+                "min": 1.2,
+                "max": 2.5,
+            },
+        )
+        lib.apply_agitated_triggers_edit(
+            lines,
+            {
+                "set": "Gang",
+                "reaction": "Intimidate",
+                "fields": {"Chances": 0.22, "Distance": 8.5},
+            },
+        )
+        self.assertIn('<Min value="1.2" />', lines[4])
+        self.assertIn('<Max value="2.5" />', lines[5])
+        self.assertIn('<Chances value="0.22" />', lines[13])
+        self.assertIn('<Distance value="8.5" />', lines[14])
+        lib._validate_xml_lines(lines, "agitatedtriggers.meta")
+
+    def test_weapons_meta_edits_target_cweaponinfo_only(self) -> None:
+        lines = [
+            "<CWeaponInfoBlob>\n",
+            "  <Infos>\n",
+            '    <Item type="CWeaponInfo">\n',
+            "      <Name>WEAPON_ASSAULTRIFLE</Name>\n",
+            '      <Damage value="30.000000" />\n',
+            '      <AccuracySpread value="3.500000" />\n',
+            '      <WeaponRange value="120.000000" />\n',
+            "    </Item>\n",
+            '    <Item type="CWeaponInfo">\n',
+            "      <Name>WEAPON_PISTOL</Name>\n",
+            '      <Damage value="26.000000" />\n',
+            "    </Item>\n",
+            "  </Infos>\n",
+            "</CWeaponInfoBlob>\n",
+        ]
+        lib.apply_weapons_edit(
+            lines,
+            {
+                "weapon": "WEAPON_ASSAULTRIFLE",
+                "fields": {"Damage": 32.0, "AccuracySpread": 2.4, "WeaponRange": 180.0},
+            },
+        )
+        self.assertIn('<Damage value="32.000000" />', lines[4])
+        self.assertIn('<AccuracySpread value="2.400000" />', lines[5])
+        self.assertIn('<WeaponRange value="180.000000" />', lines[6])
+        self.assertIn('<Damage value="26.000000" />', lines[10])
+        lib._validate_xml_lines(lines, "weapons.meta")
 
     def test_popcycle_clamp_and_restore(self) -> None:
         base_lines = [

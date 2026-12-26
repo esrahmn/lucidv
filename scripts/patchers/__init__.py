@@ -2,9 +2,11 @@
 
 from .ai_xml import (
     apply_agitated_responses_edit,
+    apply_agitated_triggers_edit,
     apply_combatbehaviour_edit,
     apply_loadouts_edit,
     apply_pedperception_edit,
+    apply_weapons_edit,
 )
 from .common import LucidVError, split_ending, value_to_str
 from .text_tables import apply_popcycle_edit, apply_relationships_edit
@@ -22,6 +24,8 @@ __all__ = [
     "apply_pedperception_edit",
     "apply_loadouts_edit",
     "apply_agitated_responses_edit",
+    "apply_agitated_triggers_edit",
+    "apply_weapons_edit",
     "apply_popcycle_edit",
     "apply_relationships_edit",
 ]

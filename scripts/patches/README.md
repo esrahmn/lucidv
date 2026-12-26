@@ -163,17 +163,32 @@ Edit rules:
     validates the resulting XML.
 - **Agitated responses** (`data/ai/agitatedresponses.meta`, archive
   `common.rpf`):
-  - The build starts from the vanilla root `common.rpf` file. The pre-existing
-    overlay `agitatedtriggers.meta` is not a target and is left untouched.
-  - `op`: `"replace_action"` (default).
-  - `response` and `state`: keyed `<Item>` names selecting the response and
-    its state, for example `Confront` / `Fight`.
-  - `from` / `to`: action type names (`CAgitated...`) to replace within that
-    state's `<Action type="...">` lines. Optional `expected_count` (default
-    `1`): required number of matching action lines.
-  - Only the matched action line is rewritten; XML formatting, CRLF line
-    endings, and all other responses/states are preserved. The build validates
-    the resulting XML.
+  - The build starts from the vanilla root `common.rpf` file.
+  - `op: "replace_action"` (default): `response`, `state`, `from`, `to`
+    (`CAgitated*` action names), plus optional `expected_count` (default `1`).
+  - `op: "set_reaction_field"`: `response`, `reaction` (keyed `<Item>` inside
+    the response's `<Reactions>`), `field` (e.g. `Time`, `Chances`), numeric
+    `value`, plus optional `expected_count` (default `1`).
+  - Only the matched line is rewritten; XML formatting, line endings, and all
+    other responses/states are preserved. The build validates the resulting XML.
+- **Agitated triggers** (`common/data/ai/agitatedtriggers.meta`, archive
+  `update/update.rpf`, `vanilla_from: common.rpf/data/ai/agitatedtriggers.meta`):
+  - The build starts from the vanilla root `common.rpf` file and installs as an
+    overlay in `update/update.rpf`.
+  - Reaction timer edit: `reaction` (keyed `<Item>` inside `<Reactions>`),
+    `timer` (child element such as `TimeBeforeInitialReaction`), and numeric
+    `min` and/or `max`.
+  - Set trigger edit: `set` (keyed `<Item>` inside `<Sets>`), `reaction`
+    (matching `<Reaction>...</Reaction>`), and `fields` (e.g. `{"Chances": 0.22,
+    "Distance": 8.5}`). Optional `expected_count` (default `1`).
+  - Formatting and line endings are preserved, and the resulting XML is validated.
+- **Weapon tuning** (`common/data/ai/weapons.meta`, archive `update/update.rpf`):
+  - The build starts from the vanilla root `update/update.rpf` file.
+  - `weapon`: `WEAPON_*` name matching a `<Item type="CWeaponInfo">` entry.
+  - `fields`: object mapping direct child field names to replacement values
+    (e.g. `{"Damage": 32.0, "AccuracySpread": 2.4, "WeaponRange": 180.0}`).
+    Existing numeric decimal precision and XML formatting are preserved, and
+    the resulting XML is validated.
 - **Population schedule** (`common/data/levels/gta5/popcycle.dat`, `base: overlay`):
   - The build starts from the saved overlay snapshot in `baseline/` so the
     owner's pre-existing population edits are preserved.

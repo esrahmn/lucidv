@@ -634,7 +634,7 @@
 					<Condition type="CAgitatedConditionAnd">
 						<Conditions>
 							<Condition type="CAgitatedConditionTimeout">
-								<Time value="2.0" />
+								<Time value="3.0" />
 							</Condition>
 							<Condition type="CAgitatedConditionNot">
 								<Condition type="CAgitatedConditionIsWandering" />
@@ -664,7 +664,7 @@
 							</Condition>
 							<Condition type="CAgitatedConditionCanCallPolice" />
 							<Condition type="CAgitatedConditionRandom">
-								<Chances value="0.15" />
+								<Chances value="0.35" />
 							</Condition>
 							<Condition type="CAgitatedConditionNot">
 								<Condition type="CAgitatedConditionIsHash">
@@ -1733,7 +1733,7 @@
 					<Condition type="CAgitatedConditionAnd">
 						<Conditions>
 							<Condition type="CAgitatedConditionTimeout">
-								<Time value="2.0" />
+								<Time value="3.5" />
 							</Condition>
 							<Condition type="CAgitatedConditionNot">
 								<Condition type="CAgitatedConditionIsAgitatorMovingAway" />
@@ -1823,7 +1823,7 @@
 					<Condition type="CAgitatedConditionAnd">
 						<Conditions>
 							<Condition type="CAgitatedConditionTimeout">
-								<Time value="1.5" />
+								<Time value="3.0" />
 							</Condition>
 							<Condition type="CAgitatedConditionNot">
 								<Condition type="CAgitatedConditionIsAgitatorMovingAway" />
@@ -2582,7 +2582,7 @@
 								<Condition type="CAgitatedConditionIsTargetDoingAMeleeMove" />
 							</Condition>
 							<Condition type="CAgitatedConditionTimeout">
-								<Time value="3.0" />
+								<Time value="5.0" />
 							</Condition>
 						</Conditions>
 					</Condition>

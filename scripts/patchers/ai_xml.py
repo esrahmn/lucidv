@@ -429,27 +429,19 @@ def _find_direct_keyed_item(
 
 
 def apply_agitated_responses_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Replace one CAgitated action inside a response state.
+    """Edit one response state action or reaction parameter in ``agitatedresponses.meta``.
 
-    Only the matched action line inside the named response/state block is
-    rewritten; formatting, line endings, and every other response stay intact.
+    Supported ops:
+    - ``replace_action`` (default): replace one ``CAgitated*`` action inside a response state.
+    - ``set_reaction_field``: update a numeric ``<Field value="..." />`` inside a named
+      ``<Reactions>/<Item key="...">`` block of a response (e.g. ``Time`` or ``Chances``).
     """
     op = edit.get("op", "replace_action")
-    if op != "replace_action":
+    if op not in ("replace_action", "set_reaction_field"):
         raise LucidVError(f"agitatedresponses: unsupported op {op!r}")
     response = edit.get("response")
-    state = edit.get("state")
-    old_action = edit.get("from")
-    new_action = edit.get("to")
-    action_re_name = re.compile(r"CAgitated[A-Za-z0-9_]+")
     if not isinstance(response, str) or not response:
         raise LucidVError(f"agitatedresponses edit requires 'response': {edit}")
-    if not isinstance(state, str) or not state:
-        raise LucidVError(f"agitatedresponses edit requires 'state': {edit}")
-    if not isinstance(old_action, str) or not action_re_name.fullmatch(old_action):
-        raise LucidVError(f"agitatedresponses edit has invalid 'from' action: {edit}")
-    if not isinstance(new_action, str) or not action_re_name.fullmatch(new_action):
-        raise LucidVError(f"agitatedresponses edit has invalid 'to' action: {edit}")
     expected = edit.get("expected_count", 1)
     if not isinstance(expected, int) or expected < 1:
         raise LucidVError(f"agitatedresponses expected_count must be positive: {edit}")
@@ -457,6 +449,75 @@ def apply_agitated_responses_edit(lines: list[str], edit: dict[str, Any]) -> Non
     resp_start, resp_end, _resp_indent = _find_direct_keyed_item(
         lines, 0, len(lines) - 1, response, "response"
     )
+
+    if op == "set_reaction_field":
+        reaction = edit.get("reaction")
+        field = edit.get("field")
+        if not isinstance(reaction, str) or not reaction:
+            raise LucidVError(f"agitatedresponses set_reaction_field requires 'reaction': {edit}")
+        if not isinstance(field, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", field):
+            raise LucidVError(f"agitatedresponses set_reaction_field has invalid 'field': {edit}")
+        if "value" not in edit or isinstance(edit["value"], bool) or not isinstance(edit["value"], (int, float)):
+            raise LucidVError(f"agitatedresponses set_reaction_field requires numeric 'value': {edit}")
+
+        # Find the top-level <Reactions> block belonging directly to this response (min indent)
+        cand_starts = [
+            (i, len(split_ending(lines[i])[0]) - len(split_ending(lines[i])[0].lstrip()))
+            for i in range(resp_start + 1, resp_end)
+            if split_ending(lines[i])[0].strip() == "<Reactions>"
+        ]
+        if not cand_starts:
+            raise LucidVError(f"agitatedresponses: response {response!r} has no <Reactions> block")
+        min_indent = min(ind for _idx, ind in cand_starts)
+        direct_starts = [idx for idx, ind in cand_starts if ind == min_indent]
+        if len(direct_starts) != 1:
+            raise LucidVError(
+                f"agitatedresponses: response {response!r} has {len(direct_starts)} direct <Reactions> blocks"
+            )
+        r_start = direct_starts[0]
+        r_body, _ = split_ending(lines[r_start])
+        r_close = r_body[: len(r_body) - len(r_body.lstrip())] + "</Reactions>"
+        r_end = next(
+            (j for j in range(r_start + 1, resp_end) if split_ending(lines[j])[0].rstrip() == r_close),
+            None,
+        )
+        if r_end is None:
+            raise LucidVError(f"agitatedresponses: response {response!r} has unterminated <Reactions>")
+
+        item_start, item_end, _ = _find_direct_keyed_item(
+            lines, r_start + 1, r_end - 1, reaction, f"response {response!r} reaction"
+        )
+        field_re = re.compile(rf'^(\s*<{field}\s+value=")([^"]*)("\s*/>\s*)$')
+        hits: list[tuple[int, re.Match[str], str]] = []
+        for i in range(item_start + 1, item_end):
+            body, ending = split_ending(lines[i])
+            m = field_re.match(body)
+            if m:
+                hits.append((i, m, ending))
+        if len(hits) != expected:
+            raise LucidVError(
+                f"agitatedresponses: {response}.{reaction}.{field} found {len(hits)} times, expected {expected}"
+            )
+        for i, m, ending in hits:
+            existing = m.group(2)
+            has_f = existing.endswith("f")
+            core = existing[:-1] if has_f else existing
+            decimals = len(core.split(".", 1)[1]) if "." in core else 1
+            rendered = f"{float(edit['value']):.{decimals}f}" + ("f" if has_f else "")
+            lines[i] = f"{m.group(1)}{rendered}{m.group(3)}{ending}"
+        return
+
+    state = edit.get("state")
+    old_action = edit.get("from")
+    new_action = edit.get("to")
+    action_re_name = re.compile(r"CAgitated[A-Za-z0-9_]+")
+    if not isinstance(state, str) or not state:
+        raise LucidVError(f"agitatedresponses edit requires 'state': {edit}")
+    if not isinstance(old_action, str) or not action_re_name.fullmatch(old_action):
+        raise LucidVError(f"agitatedresponses edit has invalid 'from' action: {edit}")
+    if not isinstance(new_action, str) or not action_re_name.fullmatch(new_action):
+        raise LucidVError(f"agitatedresponses edit has invalid 'to' action: {edit}")
+
     states_lines = [
         i
         for i in range(resp_start, resp_end + 1)
@@ -499,3 +560,209 @@ def apply_agitated_responses_edit(lines: list[str], edit: dict[str, Any]) -> Non
         )
     for i, match, ending in matches:
         lines[i] = f"{match.group(1)}{new_action}{match.group(3)}{ending}"
+
+
+def _section_span(lines: list[str], tag: str, start: int = 0, end: int | None = None) -> tuple[int, int]:
+    hi = len(lines) - 1 if end is None else end
+    open_tag = f"<{tag}>"
+    close_tag = f"</{tag}>"
+    starts = [i for i in range(start, hi + 1) if split_ending(lines[i])[0].strip() == open_tag]
+    if len(starts) != 1:
+        raise LucidVError(f"agitatedtriggers: <{tag}> found {len(starts)} times, expected 1")
+    s_i = starts[0]
+    body, _ending = split_ending(lines[s_i])
+    indent = body[: len(body) - len(body.lstrip())]
+    close = indent + close_tag
+    for j in range(s_i + 1, hi + 1):
+        if split_ending(lines[j])[0].rstrip() == close:
+            return s_i, j
+    raise LucidVError(f"agitatedtriggers: unterminated <{tag}>")
+
+
+def _format_trigger_value(raw: Any, existing: str, label: str) -> str:
+    if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+        raise LucidVError(f"agitatedtriggers: {label} must be numeric: {raw!r}")
+    if "." in existing:
+        decimals = len(existing.split(".", 1)[1])
+        return f"{float(raw):.{decimals}f}"
+    return f"{float(raw):.1f}"
+
+
+def apply_agitated_triggers_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit reaction timers or set trigger fields in ``agitatedtriggers.meta``.
+
+    Two forms are supported:
+    - Reaction timer: ``{"reaction": "Intimidate", "timer": "TimeBeforeInitialReaction", "min": 1.2, "max": 2.5}``
+    - Set trigger fields: ``{"set": "Gang", "reaction": "Intimidate", "fields": {"Chances": 0.22, "Distance": 8.5}}``
+    """
+    set_name = edit.get("set")
+    reaction = edit.get("reaction")
+    if not isinstance(reaction, str) or not reaction:
+        raise LucidVError(f"agitatedtriggers edit requires 'reaction': {edit}")
+
+    if set_name is None:
+        timer = edit.get("timer")
+        if not isinstance(timer, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", timer):
+            raise LucidVError(f"agitatedtriggers reaction edit requires valid 'timer': {edit}")
+        if "min" not in edit and "max" not in edit:
+            raise LucidVError(f"agitatedtriggers timer edit requires 'min' and/or 'max': {edit}")
+        r_start, r_end = _section_span(lines, "Reactions")
+        item_start, item_end, _ = _find_direct_keyed_item(
+            lines, r_start + 1, r_end - 1, reaction, "reaction"
+        )
+        t_start, t_end = _section_span(lines, timer, item_start + 1, item_end - 1)
+        for bound_key, xml_tag in (("min", "Min"), ("max", "Max")):
+            if bound_key not in edit:
+                continue
+            pat = re.compile(rf'^(\s*<{xml_tag}\s+value=")([^"]*)("\s*/>\s*)$')
+            matches = []
+            for i in range(t_start + 1, t_end):
+                body, ending = split_ending(lines[i])
+                m = pat.match(body)
+                if m:
+                    matches.append((i, m, ending))
+            if len(matches) != 1:
+                raise LucidVError(
+                    f"agitatedtriggers: {reaction}.{timer}.{xml_tag} found {len(matches)} times, expected 1"
+                )
+            i, m, ending = matches[0]
+            formatted = _format_trigger_value(edit[bound_key], m.group(2), f"{reaction}.{timer}.{xml_tag}")
+            lines[i] = f"{m.group(1)}{formatted}{m.group(3)}{ending}"
+        return
+
+    if not isinstance(set_name, str) or not set_name:
+        raise LucidVError(f"agitatedtriggers edit has invalid 'set': {set_name!r}")
+    fields = edit.get("fields")
+    if not isinstance(fields, dict) or not fields:
+        raise LucidVError(f"agitatedtriggers set edit requires non-empty 'fields': {edit}")
+    for tag in fields:
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(tag)):
+            raise LucidVError(f"agitatedtriggers: invalid field name {tag!r}")
+
+    s_start, s_end = _section_span(lines, "Sets")
+    set_start, set_end, _ = _find_direct_keyed_item(lines, s_start + 1, s_end - 1, set_name, "set")
+    tr_start, tr_end = _section_span(lines, "Triggers", set_start + 1, set_end - 1)
+
+    matched_blocks: list[tuple[int, int]] = []
+    i = tr_start + 1
+    while i < tr_end:
+        body, _ending = split_ending(lines[i])
+        if body.strip() == "<Item>":
+            b_start, b_end, _ = _item_block_span(lines, i)
+            if any(
+                split_ending(lines[k])[0].strip() == f"<Reaction>{reaction}</Reaction>"
+                for k in range(b_start + 1, b_end)
+            ):
+                matched_blocks.append((b_start, b_end))
+            i = b_end + 1
+        else:
+            i += 1
+
+    expected = edit.get("expected_count", 1)
+    if not isinstance(expected, int) or expected < 1:
+        raise LucidVError(f"agitatedtriggers expected_count must be positive: {edit}")
+    if len(matched_blocks) != expected:
+        raise LucidVError(
+            f"agitatedtriggers: set {set_name!r} reaction {reaction!r} found "
+            f"{len(matched_blocks)} triggers, expected {expected}"
+        )
+
+    for b_start, b_end in matched_blocks:
+        for tag, val in fields.items():
+            pat = re.compile(rf'^(\s*<{tag}\s+value=")([^"]*)("\s*/>\s*)$')
+            hits = []
+            for k in range(b_start + 1, b_end):
+                body, ending = split_ending(lines[k])
+                m = pat.match(body)
+                if m:
+                    hits.append((k, m, ending))
+            if len(hits) != 1:
+                raise LucidVError(
+                    f"agitatedtriggers: set {set_name!r} reaction {reaction!r} field {tag!r} "
+                    f"found {len(hits)} times, expected 1"
+                )
+            k, m, ending = hits[0]
+            formatted = _format_trigger_value(val, m.group(2), f"{set_name}.{reaction}.{tag}")
+            lines[k] = f"{m.group(1)}{formatted}{m.group(3)}{ending}"
+
+
+def apply_weapons_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit fields on one ``<Item type="CWeaponInfo">`` block in ``weapons.meta``.
+
+    Supports replacing numeric/scalar child elements (``<Tag value="..." />`` or
+    ``<Tag>value</Tag>``) while preserving formatting, precision, and line endings.
+    """
+    weapon = edit.get("weapon")
+    fields = edit.get("fields")
+    if not isinstance(weapon, str) or not re.fullmatch(r"WEAPON_[A-Z0-9_]+", weapon):
+        raise LucidVError(f"weapons edit requires valid 'weapon': {edit}")
+    if not isinstance(fields, dict) or not fields:
+        raise LucidVError(f"weapons edit requires non-empty 'fields': {edit}")
+    expected = edit.get("expected_count", 1)
+    if not isinstance(expected, int) or expected < 1:
+        raise LucidVError(f"weapons expected_count must be positive: {edit}")
+
+    for tag in fields:
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", str(tag)):
+            raise LucidVError(f"weapons: invalid field name {tag!r}")
+        if tag == "Name":
+            raise LucidVError("weapons: 'Name' cannot be edited via fields")
+
+    open_re = re.compile(r'^(\s*)<Item type="CWeaponInfo">\s*$')
+    name_line = f"<Name>{weapon}</Name>"
+    matched_blocks: list[tuple[int, int, str]] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        body, _ending = split_ending(lines[i])
+        if open_re.match(body):
+            b_start, b_end, indent = _item_block_span(lines, i)
+            field_indent = indent + "  "
+            found_name = False
+            for k in range(b_start + 1, min(b_start + 8, b_end)):
+                kb, _ = split_ending(lines[k])
+                if kb.strip() == name_line:
+                    found_name = True
+                    break
+            if found_name:
+                matched_blocks.append((b_start, b_end, field_indent))
+            i = b_end + 1
+        else:
+            i += 1
+
+    if len(matched_blocks) != expected:
+        raise LucidVError(
+            f"weapons: CWeaponInfo {weapon!r} found {len(matched_blocks)} times, expected {expected}"
+        )
+
+    for b_start, b_end, _field_indent in matched_blocks:
+        for tag, raw_val in fields.items():
+            val_re = re.compile(rf'^(\s*<{tag}\s+value=")([^"]*)("\s*/>\s*)$')
+            txt_re = re.compile(rf"^(\s*<{tag}>)([^<]*)(</{tag}>\s*)$")
+            hits: list[tuple[int, re.Match[str], bool, str]] = []
+            for k in range(b_start + 1, b_end):
+                kb, ending = split_ending(lines[k])
+                m = val_re.match(kb)
+                if m:
+                    hits.append((k, m, True, ending))
+                    continue
+                m = txt_re.match(kb)
+                if m:
+                    hits.append((k, m, False, ending))
+            if len(hits) != 1:
+                raise LucidVError(
+                    f"weapons: {weapon}.{tag} found {len(hits)} times, expected 1"
+                )
+            k, m, is_attr, ending = hits[0]
+            if is_attr and isinstance(raw_val, (int, float)) and not isinstance(raw_val, bool):
+                existing = m.group(2)
+                if "." in existing:
+                    decimals = len(existing.split(".", 1)[1])
+                    rendered = f"{float(raw_val):.{decimals}f}"
+                else:
+                    rendered = str(int(raw_val)) if isinstance(raw_val, int) else f"{float(raw_val):.6f}"
+            else:
+                rendered = str(raw_val).strip()
+                if not rendered or "<" in rendered or ">" in rendered:
+                    raise LucidVError(f"weapons: invalid value for {weapon}.{tag}: {raw_val!r}")
+            lines[k] = f"{m.group(1)}{rendered}{m.group(3)}{ending}"

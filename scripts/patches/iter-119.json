@@ -1,0 +1,160 @@
+{
+  "id": "iter-119",
+  "description": "Bring weapons.meta into the LucidV pipeline from vanilla update.rpf with balanced Cinematic Realism tuning across 13 core firearms: sharper burst accuracy, livelier recoil feel, realistic shotgun/rifle effective ranges, and fairer limb modifiers without inflating base damage so gunfights remain prolonged and tactical.",
+  "edits": [
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_PISTOL",
+      "fields": {
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 1.25,
+        "RecoilAccuracyMax": 1.15
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_COMBATPISTOL",
+      "fields": {
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 1.15,
+        "RecoilAccuracyMax": 1.10
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_APPISTOL",
+      "fields": {
+        "HitLimbsDamageModifier": 0.60,
+        "AccuracySpread": 2.60,
+        "RecoilAccuracyMax": 1.25
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_PISTOL50",
+      "fields": {
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 0.90,
+        "RecoilAccuracyMax": 1.35
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_MICROSMG",
+      "fields": {
+        "HitLimbsDamageModifier": 0.60,
+        "AccuracySpread": 3.20,
+        "RecoilAccuracyMax": 0.85,
+        "DamageFallOffRangeMin": 32.0,
+        "DamageFallOffRangeMax": 95.0
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_SMG",
+      "fields": {
+        "HitLimbsDamageModifier": 0.62,
+        "AccuracySpread": 2.60,
+        "RecoilAccuracyMax": 0.80,
+        "DamageFallOffRangeMin": 38.0,
+        "DamageFallOffRangeMax": 110.0
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_ASSAULTSMG",
+      "fields": {
+        "HitLimbsDamageModifier": 0.62,
+        "AccuracySpread": 2.30,
+        "RecoilAccuracyMax": 0.80,
+        "DamageFallOffRangeMin": 40.0,
+        "DamageFallOffRangeMax": 115.0,
+        "DamageFallOffModifier": 0.35
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_PUMPSHOTGUN",
+      "fields": {
+        "WeaponRange": 65.0,
+        "DamageFallOffRangeMin": 12.0,
+        "DamageFallOffRangeMax": 65.0,
+        "DamageFallOffModifier": 0.22
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_SAWNOFFSHOTGUN",
+      "fields": {
+        "HitLimbsDamageModifier": 0.70,
+        "WeaponRange": 50.0,
+        "DamageFallOffRangeMin": 8.0,
+        "DamageFallOffRangeMax": 50.0,
+        "DamageFallOffModifier": 0.20
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_ASSAULTSHOTGUN",
+      "fields": {
+        "HitLimbsDamageModifier": 0.65,
+        "WeaponRange": 60.0,
+        "DamageFallOffRangeMin": 10.0,
+        "DamageFallOffRangeMax": 60.0,
+        "DamageFallOffModifier": 0.22
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_ASSAULTRIFLE",
+      "fields": {
+        "Damage": 32.0,
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 2.40,
+        "RecoilAccuracyMax": 0.95,
+        "WeaponRange": 180.0,
+        "DamageFallOffRangeMin": 55.0,
+        "DamageFallOffRangeMax": 180.0
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_CARBINERIFLE",
+      "fields": {
+        "Damage": 34.0,
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 2.00,
+        "RecoilAccuracyMax": 0.85,
+        "WeaponRange": 185.0,
+        "DamageFallOffRangeMin": 60.0,
+        "DamageFallOffRangeMax": 185.0
+      }
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/weapons.meta",
+      "weapon": "WEAPON_ADVANCEDRIFLE",
+      "fields": {
+        "Damage": 36.0,
+        "HitLimbsDamageModifier": 0.65,
+        "AccuracySpread": 1.80,
+        "RecoilAccuracyMax": 0.85,
+        "WeaponRange": 185.0,
+        "DamageFallOffRangeMin": 60.0,
+        "DamageFallOffRangeMax": 185.0
+      }
+    }
+  ]
+}

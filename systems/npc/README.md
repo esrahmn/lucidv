@@ -11,15 +11,18 @@ Balances ordinary civilian threat responses, defensive self-protection loadouts,
 | `update/update.rpf` | `x64/data/metadata/pedpersonality.ymt` | `pedpersonality_meta` (PSO) | `overlay` | `gangs` |
 | `update/update.rpf` | `common/data/ai/combatbehaviour.meta` | `combatbehaviour_meta` | `overlay` | `gangs` |
 | `update/update.rpf` | `common/data/ai/loadouts.meta` | `loadouts_meta` | `vanilla` | `gangs` |
+| `update/update.rpf` | `common/data/ai/weapons.meta` | `weapons_meta` | `vanilla` | `gangs`, `police` |
 | `update/update.rpf` | `common/data/pedperception.meta` | `pedperception_meta` | `overlay` | `gangs`, `police` |
 | `common.rpf` | `data/ai/agitatedresponses.meta` | `agitated_responses` | `vanilla` | `gangs` |
+| `update/update.rpf` | `common/data/ai/agitatedtriggers.meta` | `agitated_triggers` | `vanilla` (`common.rpf`) | `gangs`, `police` |
 
 ## Current Implementation Summary
 
 - **7 civilian bravery types (`iter-037`, `044`, `105`):** `Fight=0.8 / Flee=0.2` across unarmed, melee, and armed threats; `BF_REACT_ON_COMBAT`, `BF_BOOST_BRAVERY_IN_GROUP`, and `BF_ALLOW_CONFRONT_FOR_TERRITORY_REACTIONS` cleared so civilians do not pile into unrelated gang fights.
 - **`DEFAULT` combat behaviour (`iter-038`, `041`, `042`, `109`):** Restored back to vanilla flags (`BF_AlwaysFight`, `BF_Aggressive`, and `BF_CanFightArmedPedsWhenNotArmed` removed).
 - **`LOADOUT_CIVILIAN` (`iter-039`, `098`):** Assigned to 44 ordinary civilian personalities; capped at `WEAPON_BAT` + `WEAPON_PISTOL` (`InfiniteAmmo`) so street disputes stay proportional.
-- **`agitatedresponses.meta` (`iter-106`, `110`):** Restored to vanilla `CAgitatedActionFight` once `iter-109` resolved gang brawling.
+- **`agitatedtriggers.meta` & `agitatedresponses.meta` (`iter-118`, `iter-120`):** Built cleanly from vanilla `common.rpf` with natural-realistic trigger timers, territorial distances, 3.5s/3.0s `Confront` escalation pauses, 35% civilian `ThreatenToCallPolice` chance, and 5.0s territorial pursuit persistence.
+- **`weapons.meta` (`iter-119`):** Built cleanly from vanilla `update/update.rpf` with balanced Cinematic Realism spread, recoil, effective range, and limb modifiers across 13 core firearms without inflating base damage.
 
 ## Known Boundaries & Separate Work
 
@@ -28,4 +31,6 @@ Balances ordinary civilian threat responses, defensive self-protection loadouts,
 
 ## Current Feature Status
 
+- Natural-realistic agitation triggers & social escalation (`iter-118`, `iter-120`): **`VERIFIED`** *(confirmed in-game 2026-12-27)*
+- Balanced Cinematic Realism firearm feel (`iter-119`): **`VERIFIED`** *(confirmed in-game 2026-12-27)*
 - Civilian bravery `0.8/0.2` & `LOADOUT_CIVILIAN` bat+pistol (`iter-098`, `105`, `109`): **`IMPLEMENTATION`** *(installed; awaiting final in-game confirmation)*

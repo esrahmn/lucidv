@@ -26,6 +26,7 @@ import scenario_ymt
 from patchers import (
     LucidVError,
     apply_agitated_responses_edit,
+    apply_agitated_triggers_edit,
     apply_combatbehaviour_edit,
     apply_loadouts_edit,
     apply_pedperception_edit,
@@ -34,6 +35,7 @@ from patchers import (
     apply_tcmods_edit,
     apply_timecycle_edit,
     apply_visualsettings_edit,
+    apply_weapons_edit,
     split_ending,
     value_to_str,
 )
@@ -75,6 +77,8 @@ XML_TARGET_KINDS = frozenset(
         "pedperception_meta",
         "loadouts_meta",
         "agitated_responses",
+        "agitated_triggers",
+        "weapons_meta",
     }
 )
 
@@ -86,6 +90,8 @@ TEXT_PATCHERS = {
     "pedperception_meta": apply_pedperception_edit,
     "loadouts_meta": apply_loadouts_edit,
     "agitated_responses": apply_agitated_responses_edit,
+    "agitated_triggers": apply_agitated_triggers_edit,
+    "weapons_meta": apply_weapons_edit,
     "relationships": apply_relationships_edit,
 }
 
@@ -100,6 +106,8 @@ __all__ = [
     "apply_pedperception_edit",
     "apply_loadouts_edit",
     "apply_agitated_responses_edit",
+    "apply_agitated_triggers_edit",
+    "apply_weapons_edit",
     "apply_popcycle_edit",
     "apply_relationships_edit",
 ]

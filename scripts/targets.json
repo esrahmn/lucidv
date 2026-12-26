@@ -149,10 +149,23 @@
       "domains": ["npc", "gangs"]
     },
     {
+      "path": "common/data/ai/weapons.meta",
+      "archive": "update/update.rpf",
+      "kind": "weapons_meta",
+      "domains": ["npc", "gangs", "police"]
+    },
+    {
       "path": "data/ai/agitatedresponses.meta",
       "archive": "common.rpf",
       "kind": "agitated_responses",
       "domains": ["npc", "gangs"]
+    },
+    {
+      "path": "common/data/ai/agitatedtriggers.meta",
+      "archive": "update/update.rpf",
+      "kind": "agitated_triggers",
+      "vanilla_from": "common.rpf/data/ai/agitatedtriggers.meta",
+      "domains": ["npc", "gangs", "police"]
     },
     {
       "path": "x64/levels/gta5/scenario/davis.ymt",

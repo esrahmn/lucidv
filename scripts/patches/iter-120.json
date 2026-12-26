@@ -1,0 +1,51 @@
+{
+  "id": "iter-120",
+  "description": "Tune agitatedresponses.meta from vanilla common.rpf for natural-realistic social escalation: give Confront states believable tension before escalating to Fight (3.5s/3.0s), raise civilian ThreatenToCallPolice chance from 15% to 35% with 3.0s escalation pause, and extend Fight FinishDueToLeftTerritory persistence to 5.0s.",
+  "edits": [
+    {
+      "archive": "common.rpf",
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "set_reaction_field",
+      "response": "Confront",
+      "reaction": "ConfrontDueToInactivity",
+      "field": "Time",
+      "value": 3.5
+    },
+    {
+      "archive": "common.rpf",
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "set_reaction_field",
+      "response": "Confront",
+      "reaction": "FightDueToInactivity",
+      "field": "Time",
+      "value": 3.0
+    },
+    {
+      "archive": "common.rpf",
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "set_reaction_field",
+      "response": "Coward",
+      "reaction": "ThreatenToCallPolice",
+      "field": "Chances",
+      "value": 0.35
+    },
+    {
+      "archive": "common.rpf",
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "set_reaction_field",
+      "response": "Coward",
+      "reaction": "EscalateDueToInactivity",
+      "field": "Time",
+      "value": 3.0
+    },
+    {
+      "archive": "common.rpf",
+      "file": "data/ai/agitatedresponses.meta",
+      "op": "set_reaction_field",
+      "response": "Fight",
+      "reaction": "FinishDueToLeftTerritory",
+      "field": "Time",
+      "value": 5.0
+    }
+  ]
+}

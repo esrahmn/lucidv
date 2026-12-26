@@ -1,0 +1,121 @@
+{
+  "id": "iter-118",
+  "description": "Bring agitatedtriggers.meta into the LucidV pipeline from vanilla common.rpf with natural-realistic social escalation timings and territorial trigger distances across civilians, gangs, bikers, Families, Vagos, and law enforcement.",
+  "edits": [
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "Intimidate",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 1.2,
+      "max": 2.5
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "Intimidate",
+      "timer": "TimeAfterLastSuccessfulReaction",
+      "min": 35.0,
+      "max": 55.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "Intimidate",
+      "timer": "TimeAfterInitialReactionFailure",
+      "min": 25.0,
+      "max": 40.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "LoiteringOnFootFromFront",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 3.5,
+      "max": 6.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "LoiteringOnFootFromBehind",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 6.0,
+      "max": 10.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "LoiteringInVehicle",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 6.0,
+      "max": 9.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "Following",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 9.0,
+      "max": 14.0
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "Following",
+      "timer": "TimeBetweenEscalatingReactions",
+      "min": 3.5,
+      "max": 5.5
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "TerritoryIntruded",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 1.0,
+      "max": 2.5
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "reaction": "DogTerritoryIntruded",
+      "timer": "TimeBeforeInitialReaction",
+      "min": 0.4,
+      "max": 1.4
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "set": "Gang",
+      "reaction": "Intimidate",
+      "fields": {"Chances": 0.22, "Distance": 8.5}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "set": "Biker",
+      "reaction": "Intimidate",
+      "fields": {"Chances": 0.38, "Distance": 8.5}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "set": "Family",
+      "reaction": "Intimidate",
+      "fields": {"Chances": 0.38, "Distance": 8.5}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "set": "Vagos",
+      "reaction": "Intimidate",
+      "fields": {"Chances": 0.38, "Distance": 8.5}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/ai/agitatedtriggers.meta",
+      "set": "LawEnforcement",
+      "reaction": "LoiteringInVehicle",
+      "fields": {"Distance": 1.1}
+    }
+  ]
+}
