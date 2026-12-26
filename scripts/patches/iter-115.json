@@ -1,0 +1,3552 @@
+{
+  "id": "iter-115",
+  "description": "timecycle_mods stage 3 (LS Customs, showrooms, garages & hangars): two-tier lighting (5600K cool-neutral studio white for LS Customs, Simeon showroom, auto shops, and luxury collection garages; 4500K clean neutral-warm for safehouse, street/mid/low garages, chopshop, car meet, and classic hangars), wider wet paint reflections, softened wheel/grille SSAO (2.4-2.6), cleared indoor auto-shop fog, and lively open-door sun-spill bloom (0.20-0.25, bright-pass 0.95-1.05).",
+  "edits": [
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "reflection_interior_range",
+      "value": 100.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 22.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carmod_small",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.65
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 18.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carshowroom",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_Garage_L",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "new_MP_Garage_L",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "reflection_interior_range",
+      "value": 110.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_carrier_hanger",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "reflection_tweak_emissive",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_battle_int01_garage",
+      "tag": "reflection_hdr_mult",
+      "value": 1.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_Casino_Garage",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 18.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_MpSecurity_Garage",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_01",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "ped_light_col_r",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "ped_light_col_g",
+      "value": 0.975
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Xmas2022_Garage_02",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "reflection_interior_range",
+      "value": 100.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_01_import_warehouse",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 8.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b1",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b3",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b4",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_02_Garage_b5",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 6.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_CS_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_CS_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2023_CS_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.89
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.945
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2024_02_Garage",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.91
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.94
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "ssao_inten",
+      "value": 2.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.2
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.05
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "DLC_mp2025_02_MANSION_Garage",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Default",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Light",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Dark",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_WildStyle",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Gamer",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Grey",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Nostalgia",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_Americana",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 0.9
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.935
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "ped_light_col_r",
+      "value": 0.93
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "ped_light_col_g",
+      "value": 0.965
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "ped_light_col_b",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "fog_density",
+      "value": 0.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 9.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_SmShop_JapTunner",
+      "tag": "reflection_tweak_emissive",
+      "value": 4.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_down_intensity",
+      "value": 1.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "Garage",
+      "tag": "light_artificial_ext_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "INT_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_down_intensity",
+      "value": 0.45
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 18.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "vespucci_garage",
+      "tag": "reflection_tweak_emissive",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "VAGOS_new_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int01_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "mp_bkr_int02_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "ssao_inten",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "postfx_exposure",
+      "value": 0.35
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.22
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "int_arena_Mod_garage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "fog_density",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "fog_haze_density",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Sandbox",
+      "tag": "reflection_hdr_mult",
+      "value": 1.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "fog_density",
+      "value": 2.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "fog_haze_density",
+      "value": 0.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "postfx_exposure",
+      "value": 0.4
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "reflection_interior_range",
+      "value": 90.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_1.xml",
+      "modifier": "MP_Heist_Tuner_Meet",
+      "tag": "reflection_hdr_mult",
+      "value": 1.1
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_MedGarage",
+      "tag": "reflection_tweak_emissive",
+      "value": 3.5
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "MP_lowgarage",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.24
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_chopshop",
+      "tag": "reflection_interior_range",
+      "value": 80.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "ped_light_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "ped_light_col_g",
+      "value": 0.96
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "ped_light_col_b",
+      "value": 0.88
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_small",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "int_hanger_none",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_down_col_r",
+      "value": 1.0
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_down_col_g",
+      "value": 0.955
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_down_col_b",
+      "value": 0.87
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_up_col_r",
+      "value": 0.97
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_up_col_g",
+      "value": 0.925
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "light_artificial_int_up_col_b",
+      "value": 0.83
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "ssao_inten",
+      "value": 2.6
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "postfx_intensity_bloom",
+      "value": 0.25
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "postfx_bright_pass_thresh",
+      "value": 0.95
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "postfx_bright_pass_thresh_width",
+      "value": 0.85
+    },
+    {
+      "file": "common/data/timecycle/timecycle_mods_3.xml",
+      "modifier": "Hanger_INTmods",
+      "tag": "reflection_tweak_interior_amb",
+      "value": 15.0
+    }
+  ]
+}
