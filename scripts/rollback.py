@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Quick rollback: restore all targets (or --only) to vanilla files in mods/.
+"""Quick rollback: restore all targets (or --only) to baseline (vanilla or overlay snapshot) in mods/.
 
-To compare iterations without rolling back to vanilla:
+To compare iterations without rolling back to baseline:
 - install an earlier iteration state: python3 scripts/install.py --through iter-001
 - return to the latest state:       python3 scripts/install.py
 """
@@ -17,11 +17,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lucidv_lib as lib
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", action="append", metavar="REL", help="Only roll back this relative target (repeatable)")
+    parser.add_argument(
+        "--only",
+        action="append",
+        metavar="TARGET",
+        help="Only roll back this target (archive/path or unique internal path; repeatable)",
+    )
     parser.add_argument("--no-checkpoint", action="store_true", help="Skip the automatic checkpoint")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         targets = lib.select_targets(lib.load_targets(), args.only)
@@ -42,7 +47,7 @@ def main() -> int:
         return 1
 
     print("== Verification ==")
-    cmd = [sys.executable, str(lib.SCRIPTS / "verify.py")]
+    cmd = [sys.executable, str(lib.SCRIPTS / "verify.py"), "--expect", "baseline"]
     for rel in args.only or []:
         cmd += ["--only", rel]
     return subprocess.run(cmd).returncode

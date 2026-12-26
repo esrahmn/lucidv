@@ -13,9 +13,11 @@ LucidV is a lightweight visual, AI, camera, and world overhaul mod for **GTA V L
 
 - `vanilla/` — read-only extraction of original files from the game's root archives (ignored by Git).
 - `baseline/` — snapshots of pre-existing overlay files for targets that must build on top of other mods (ignored by Git). Created automatically by `scripts/extract_vanilla.py` when missing.
-- `src/` — generated files with the same folder structure as inside the RPF archives. Rebuilt deterministically from `vanilla/` (or the target's base snapshot) plus active patches.
-- `scripts/` — Python utilities for extraction, patching, building, installation, verification, rollback, and screenshot analysis.
+- `src/` — generated files grouped by archive directory (`src/update.rpf/`, `src/common.rpf/`, `src/x64a.rpf/`) mirroring each archive's internal folder structure. Rebuilt deterministically from `vanilla/` (or the target's base snapshot) plus active patches.
+- `systems/` — domain guides (`visuals`, `gangs`, `npc`, `population`) documenting target ownership, cross-domain invariants, and feature verification status.
+- `scripts/` — Python utilities for extraction, patching (`scripts/patchers/`), building, installation, verification, rollback, and screenshot analysis, plus `scripts/targets.json` and `scripts/compatibility.json`.
 - `scripts/patches/` — one JSON patch file per iteration. The format is documented in `scripts/patches/README.md`. Superseded patches are kept under `scripts/patches/superseded/`.
+- `tests/` — automated `unittest` suite covering patchers, archive-aware target identity, manifest contracts, verification/rollback behavior, and build determinism.
 
 ## Requirements
 
@@ -42,11 +44,11 @@ The script reads `$GTAV_PATH/update/update.rpf` and `$GTAV_PATH/common.rpf`, not
 All value changes are stored as JSON patches in `scripts/patches/`. `src/` is always rebuilt from `vanilla/` plus active patches, so the build is deterministic and idempotent.
 
 ```fish
-python3 scripts/build_src.py                      # vanilla + patches -> src/
+python3 scripts/build_src.py                      # vanilla/baseline + patches -> src/<archive>/
 python3 scripts/install.py                        # checkpoint + put into mods + verify
-python3 scripts/install.py --only common/data/timecycle/w_clear.xml
+python3 scripts/install.py --only update.rpf/common/data/timecycle/w_clear.xml
 python3 scripts/verify.py                         # check effective hashes + archive integrity
-python3 scripts/rollback.py                       # restore all targets to vanilla
+python3 scripts/rollback.py                       # restore all targets to baseline (vanilla or overlay)
 python3 scripts/install.py --through iter-024     # test an earlier iteration state
 python3 scripts/install.py                        # return to the latest state
 ```

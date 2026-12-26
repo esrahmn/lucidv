@@ -3,157 +3,186 @@
     {
       "path": "common/data/visualsettings.dat",
       "archive": "update/update.rpf",
-      "kind": "visualsettings"
+      "kind": "visualsettings",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_clearing.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_clear.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_clouds.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_extrasunny.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_foggy.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_halloween.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_neutral.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_overcast.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_rainhalloween.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_rain.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_smog.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_snowhalloween.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_thunder.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/w_xmas.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle"
+      "kind": "timecycle",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/timecycle_mods_1.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle_mods"
+      "kind": "timecycle_mods",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/timecycle_mods_2.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle_mods"
+      "kind": "timecycle_mods",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/timecycle_mods_3.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle_mods"
+      "kind": "timecycle_mods",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "common/data/timecycle/timecycle_mods_4.xml",
       "archive": "update/update.rpf",
-      "kind": "timecycle_mods"
+      "kind": "timecycle_mods",
+      "domains": ["visuals", "environment"]
     },
     {
       "path": "x64/data/metadata/cameras.ymt",
       "archive": "update/update.rpf",
-      "kind": "cameras_meta"
+      "kind": "cameras_meta",
+      "domains": ["visuals"]
     },
     {
       "path": "x64/data/metadata/pedpersonality.ymt",
       "archive": "update/update.rpf",
       "kind": "pedpersonality_meta",
-      "base": "overlay"
+      "base": "overlay",
+      "domains": ["npc", "gangs"]
     },
     {
       "path": "common/data/ai/combatbehaviour.meta",
       "archive": "update/update.rpf",
       "kind": "combatbehaviour_meta",
-      "base": "overlay"
+      "base": "overlay",
+      "domains": ["npc", "gangs"]
     },
     {
       "path": "common/data/pedperception.meta",
       "archive": "update/update.rpf",
       "kind": "pedperception_meta",
       "base": "overlay",
-      "vanilla_from": "common.rpf/data/pedperception.meta"
+      "vanilla_from": "common.rpf/data/pedperception.meta",
+      "domains": ["npc", "gangs", "police"]
     },
     {
       "path": "common/data/ai/loadouts.meta",
       "archive": "update/update.rpf",
-      "kind": "loadouts_meta"
+      "kind": "loadouts_meta",
+      "domains": ["npc", "gangs"]
     },
     {
       "path": "data/ai/agitatedresponses.meta",
       "archive": "common.rpf",
-      "kind": "agitated_responses"
+      "kind": "agitated_responses",
+      "domains": ["npc", "gangs"]
     },
     {
       "path": "x64/levels/gta5/scenario/davis.ymt",
       "archive": "update/update.rpf",
       "kind": "scenario_ymt",
       "base": "overlay",
-      "vanilla_from": "x64a.rpf/levels/gta5/scenario/davis.ymt"
+      "vanilla_from": "x64a.rpf/levels/gta5/scenario/davis.ymt",
+      "domains": ["activities", "gangs"]
     },
     {
       "path": "levels/gta5/scenario/davis.ymt",
       "archive": "x64a.rpf",
       "kind": "scenario_ymt",
-      "base": "overlay"
+      "base": "overlay",
+      "domains": ["activities", "gangs"]
     },
     {
       "path": "common/data/levels/gta5/popcycle.dat",
       "archive": "update/update.rpf",
       "kind": "popcycle",
-      "base": "overlay"
+      "base": "overlay",
+      "domains": ["population", "gangs", "traffic", "activities"]
     },
     {
       "path": "common/data/relationships.dat",
       "archive": "update/update.rpf",
       "kind": "relationships",
       "base": "overlay",
-      "vanilla_from": "common.rpf/data/relationships.dat"
+      "vanilla_from": "common.rpf/data/relationships.dat",
+      "domains": ["gangs", "police", "npc"]
     }
   ]
 }

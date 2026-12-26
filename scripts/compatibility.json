@@ -1,0 +1,80 @@
+{
+  "game": {
+    "edition": "GTA V Legacy",
+    "platform": "Steam/Proton",
+    "build": "1.0.3788.0"
+  },
+  "delivery": {
+    "mode": "mods-overlay-in-place",
+    "root_archives_read_only": true,
+    "installer_tool": "openrage-cli put",
+    "checkpoint_root": "~/gtav-checkpoints"
+  },
+  "overlay_targets": [
+    {
+      "target": "update/update.rpf/x64/data/metadata/pedpersonality.ymt",
+      "preserves": "Pre-existing overlay VehicleTypes (46 entries) and gang bravery foundation; LucidV patches civilian/gang bravery flags, threat responses, criminality, and DefaultWeaponLoadout in place.",
+      "vanilla_fallback_compatible": false,
+      "reason": "Overlay baseline differs in size/layout from root vanilla; LucidV patches preserve owner overlay entries."
+    },
+    {
+      "target": "update/update.rpf/common/data/ai/combatbehaviour.meta",
+      "preserves": "Pre-existing overlay GANG combat behaviour base while LucidV tunes GANG and DEFAULT flags/fields.",
+      "vanilla_fallback_compatible": false,
+      "reason": "Iterations remove overlay-introduced GANG flags (e.g. BF_AlwaysFight, BF_Aggressive, BF_CanFightArmedPedsWhenNotArmed) that are absent in vanilla root."
+    },
+    {
+      "target": "update/update.rpf/common/data/pedperception.meta",
+      "preserves": "Pre-existing overlay animal perception entries while LucidV tunes DEFAULT_PERCEPTION.",
+      "vanilla_fallback_compatible": true,
+      "reason": "LucidV edits only DEFAULT_PERCEPTION scalar fields, which also exist in vanilla common.rpf/data/pedperception.meta."
+    },
+    {
+      "target": "update/update.rpf/x64/levels/gta5/scenario/davis.ymt",
+      "preserves": "Pre-existing overlay Davis scenario expansion (1,124 points; 29 GANG_BALLAS ModelSetId=9 points).",
+      "vanilla_fallback_compatible": false,
+      "reason": "iter-040 asserts expected_count=29 (vanilla x64a.rpf has 19 ModelSetId=9 points)."
+    },
+    {
+      "target": "x64a.rpf/levels/gta5/scenario/davis.ymt",
+      "preserves": "Mirrors the Davis scenario overlay layer in x64a.rpf (29 GANG_BALLAS ModelSetId=9 points).",
+      "vanilla_fallback_compatible": false,
+      "reason": "iter-040 asserts expected_count=29 (vanilla x64a.rpf has 19 ModelSetId=9 points)."
+    },
+    {
+      "target": "update/update.rpf/common/data/levels/gta5/popcycle.dat",
+      "preserves": "Pre-existing overlay 11-zone gang population schedule (iter-095 restores unmodified overlay baseline).",
+      "vanilla_fallback_compatible": true,
+      "reason": "clamp_max and restore operations are structurally valid on vanilla, though net output depends on the baseline snapshot."
+    },
+    {
+      "target": "update/update.rpf/common/data/relationships.dat",
+      "preserves": "Pre-existing overlay mutual Hate across 13 gang groups and Family/civilian player relations while removing law/emergency Hate toward gangs.",
+      "vanilla_fallback_compatible": false,
+      "reason": "iter-096 and iter-097 remove Hate lines added by the pre-LucidV overlay that do not exist in vanilla common.rpf/data/relationships.dat."
+    }
+  ],
+  "unmanaged_overlay_files": [
+    "update/update.rpf/common/data/clouds.xml",
+    "update/update.rpf/common/data/levels/gta5/weather/blizzard_emitter_mist.xml",
+    "update/update.rpf/common/data/levels/gta5/weather/blizzard_render_mist.xml",
+    "update/update.rpf/common/data/levels/gta5/weather/rainstorm_render_drop.xml",
+    "update/update.rpf/common/data/levels/gta5/weather/thunder_render_drop.xml",
+    "update/update.rpf/common/data/ai/agitatedtriggers.meta",
+    "update/update.rpf/common/data/ai/weapons.meta",
+    "update/update.rpf/common/data/ai/weaponanimations.meta",
+    "update/update.rpf/common/data/ai/ambientpedmodelsets.meta",
+    "update/update.rpf/common/data/ai/scenarios.meta",
+    "update/update.rpf/common/data/ai/crimeinformation.meta",
+    "update/update.rpf/common/data/ai/pedaccuracy.meta",
+    "update/update.rpf/common/data/gameconfig.xml"
+  ],
+  "known_vanilla_archive_quirks": [
+    {
+      "archive": "x64a.rpf",
+      "entry": "textures/parachute_decals.ytd",
+      "symptom": "openrage-cli verify reports corrupt deflate stream",
+      "origin": "Rockstar vanilla archive (present before LucidV; not caused by LucidV patches)"
+    }
+  ]
+}

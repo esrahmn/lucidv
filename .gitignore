@@ -3,6 +3,9 @@
 /baseline/
 *.rpf
 *.rpf.enc
+# Allow archive-named source directories under /src/ (files named *.rpf stay ignored)
+!/src/*.rpf/
+!/src/**/*.rpf/
 
 # Local notes, screenshots, working data, and caches
 /screenshots/

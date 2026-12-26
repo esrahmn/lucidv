@@ -1,48 +1,59 @@
 #!/usr/bin/env python3
-"""Extract LucidV vanilla target files from the ROOT game archives (not mods/).
+"""Extract LucidV vanilla target files from ROOT game archives (not mods/).
 
-Idempotent: running it again refreshes `vanilla/` with the original files from
-the game's root archives.
+Driven directly by ``scripts/targets.json`` so adding a target never requires
+maintaining separate hardcoded extraction lists. Idempotent: running it again
+refreshes ``vanilla/`` from root archives and creates missing ``baseline/``
+snapshots for ``"base": "overlay"`` targets without overwriting existing ones.
 """
 
 from __future__ import annotations
 
+import argparse
 import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
-REPO = Path(__file__).resolve().parent.parent
-DEFAULT_GTAV = Path.home() / ".local/share/Steam/steamapps/common/Grand Theft Auto V"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lucidv_lib as lib
 
-UPDATE_PATTERNS = [
-    "common/data/visualsettings.dat",
-    "common/data/timecycle/w_*.xml",
-    "common/data/timecycle/timecycle_mods_*.xml",
-    "common/data/levels/gta5/weather.xml",
-    "x64/textures/graphics.ytd",
-    "x64/data/metadata/cameras.ymt",
-    "x64/data/metadata/pedpersonality.ymt",
-    "common/data/ai/combatbehaviour.meta",
-    "common/data/ai/loadouts.meta",
-    "common/data/levels/gta5/popcycle.dat",
-]
+# Non-target reference files read by local analysis scripts (e.g. analyze_timecycle.py).
+RESEARCH_FILES: dict[str, list[str]] = {
+    "common.rpf": ["data/levels/gta5/time.xml"],
+}
 
-X64A_PATTERNS = [
-    "levels/gta5/scenario/davis.ymt",
-]
 
-COMMON_PATTERNS = [
-    "data/visualsettings.dat",
-    "data/clouds.xml",
-    "data/levels/gta5/weather.xml",
-    "data/levels/gta5/time.xml",
-    "data/timecycle/w_*.xml",
-    "data/timecycle/timecycle_mods_*.xml",
-    "data/pedperception.meta",
-    "data/relationships.dat",
-    "data/ai/agitatedresponses.meta",
-]
+def parse_vanilla_source(target: dict[str, Any]) -> tuple[str, str]:
+    """Return ``(root_archive_rel, internal_path)`` for a target's vanilla file."""
+    vfrom = target.get("vanilla_from")
+    if not vfrom:
+        return target["archive"], target["path"]
+
+    parts = Path(vfrom).parts
+    rpf_idx = next((i for i, part in enumerate(parts) if part.endswith(".rpf")), None)
+    if rpf_idx is None or rpf_idx == len(parts) - 1:
+        raise lib.LucidVError(f"Invalid vanilla_from path (expected <archive>.rpf/<path>): {vfrom!r}")
+    archive_part = Path(*parts[: rpf_idx + 1]).as_posix()
+    internal_path = Path(*parts[rpf_idx + 1 :]).as_posix()
+    if archive_part == "update.rpf":
+        archive_part = "update/update.rpf"
+    return archive_part, internal_path
+
+
+def vanilla_extraction_plan(
+    targets: list[dict[str, Any]], *, include_research: bool = True
+) -> dict[str, list[str]]:
+    """Build an ordered map of ``archive_rel -> sorted unique internal paths``."""
+    plan: dict[str, set[str]] = {}
+    for target in targets:
+        archive, internal = parse_vanilla_source(target)
+        plan.setdefault(archive, set()).add(internal)
+    if include_research:
+        for archive, paths in RESEARCH_FILES.items():
+            plan.setdefault(archive, set()).update(paths)
+    return {archive: sorted(paths) for archive, paths in plan.items()}
 
 
 def run(cmd: list[str]) -> None:
@@ -55,24 +66,47 @@ def extract(archive: Path, patterns: list[str], out_dir: Path) -> None:
     run(["rage", "extract", str(archive), *patterns, "-o", str(out_dir)])
 
 
-def main() -> int:
-    gtav = Path(os.environ.get("GTAV_PATH", DEFAULT_GTAV))
-    update_rpf = gtav / "update/update.rpf"
-    common_rpf = gtav / "common.rpf"
-    x64a_rpf = gtav / "x64a.rpf"
-    for p in (update_rpf, common_rpf, x64a_rpf):
-        if not p.is_file():
-            print(f"ERROR: archive not found: {p}", file=sys.stderr)
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--targets-only",
+        action="store_true",
+        help="Extract only files listed in scripts/targets.json (skip research files such as time.xml)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the manifest-driven extraction plan without writing any files",
+    )
+    args = parser.parse_args(argv)
+
+    try:
+        targets = lib.load_targets()
+        plan = vanilla_extraction_plan(targets, include_research=not args.targets_only)
+    except lib.LucidVError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    gtav = Path(os.environ.get("GTAV_PATH", lib.DEFAULT_GAME)).expanduser()
+    if args.dry_run:
+        for archive_rel, patterns in plan.items():
+            out_dir = lib.VANILLA / lib.archive_dir(archive_rel)
+            print(f"{gtav / archive_rel} -> {out_dir} ({len(patterns)} file(s))")
+            for p in patterns:
+                print(f"  - {p}")
+        return 0
+
+    for archive_rel in plan:
+        archive_path = gtav / archive_rel
+        if not archive_path.is_file():
+            print(f"ERROR: archive not found: {archive_path}", file=sys.stderr)
             return 1
 
-    extract(update_rpf, UPDATE_PATTERNS, REPO / "vanilla/update.rpf")
-    extract(common_rpf, COMMON_PATTERNS, REPO / "vanilla/common.rpf")
-    extract(x64a_rpf, X64A_PATTERNS, REPO / "vanilla/x64a.rpf")
+    for archive_rel, patterns in plan.items():
+        out_dir = lib.VANILLA / lib.archive_dir(archive_rel)
+        extract(gtav / archive_rel, patterns, out_dir)
 
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    import lucidv_lib as lib
-
-    for target in lib.load_targets():
+    for target in targets:
         if target.get("base") != "overlay":
             continue
         dest = lib.base_path(target)
@@ -81,7 +115,10 @@ def main() -> int:
             continue
         data, source_label, msg = lib.extract_effective(target)
         if data is None:
-            print(f"ERROR: cannot snapshot baseline for {target['path']}: {msg}", file=sys.stderr)
+            print(
+                f"ERROR: cannot snapshot baseline for {lib.target_id(target)}: {msg}",
+                file=sys.stderr,
+            )
             return 1
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(data)

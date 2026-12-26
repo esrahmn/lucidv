@@ -32,10 +32,17 @@ to the vanilla baseline; `src/` is rebuilt by `scripts/build_src.py`.
 
 Edit rules:
 
-- `file` must match an entry in `scripts/targets.json`, or be a glob such as
+- `file` must match an entry in `scripts/targets.json` (by internal path when
+  unique across archives, or qualified with the archive such as
+  `common.rpf/data/ai/agitatedresponses.meta` or
+  `update/update.rpf/common/data/visualsettings.dat`), or be a glob such as
   `common/data/timecycle/w_*.xml` that matches manifest targets.
-- Optional `exclude` is a list of paths/globs used to skip specific files from
-  a `file` glob, for example for mass edits with per-weather factors.
+- Optional `archive` restricts matching to one archive (e.g.
+  `"archive": "common.rpf"` or `"archive": "update/update.rpf"`). Required when
+  the same internal `file` path exists in more than one archive.
+- Optional `exclude` is a list of paths/globs (internal path or
+  archive-qualified path) used to skip specific files from a `file` glob, for
+  example for mass edits with per-weather factors.
 - **Timecycle XML** (`w_*.xml`):
   - `tag`: element name without angle brackets, for example `postfx_exposure`.
   - `region`: `GLOBAL`, `URBAN`, or `BOTH` (default: `BOTH`).
