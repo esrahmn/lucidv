@@ -1,0 +1,88 @@
+{
+  "id": "iter-117",
+  "description": "Boost night and rainy-night road illumination: stronger headlight projection (global & player) and distant city lights in visualsettings.dat; wider night light_falloff_mult, livelier exterior artificial light bounce, stronger emissive wet-road reflections across all 10 daily weathers (21:00-05:00), and subtle night postfx_exposure lift in w_rain and w_thunder.",
+  "edits": [
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "car.headlights.global.HeadlightIntensityMult",
+      "value": "8.5"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "car.headlights.global.HeadlightDistMult",
+      "value": "1.35"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "car.headlights.player.intensitymult",
+      "value": "1.5"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "car.headlights.player.distmult",
+      "value": "1.8"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "distantlights.streetlight.HDRIntensity",
+      "value": "3.5"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/visualsettings.dat",
+      "key": "distantlights.carlight.HDRIntensity",
+      "value": "3.2"
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": ["*halloween.xml", "*xmas.xml"],
+      "tag": "light_falloff_mult",
+      "region": "BOTH",
+      "samples": {"0": 1.45, "1": 1.20, "11": 1.45, "12": 1.45}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": ["*halloween.xml", "*xmas.xml"],
+      "tag": "light_artificial_ext_down_intensity",
+      "region": "BOTH",
+      "samples": {"0": 0.42, "1": 0.22, "11": 0.34, "12": 0.42}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": ["*halloween.xml", "*xmas.xml"],
+      "tag": "light_artificial_ext_up_intensity",
+      "region": "BOTH",
+      "samples": {"0": 0.42, "1": 0.22, "11": 0.34, "12": 0.42}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_*.xml",
+      "exclude": ["*halloween.xml", "*xmas.xml"],
+      "tag": "reflection_tweak_emissive",
+      "region": "BOTH",
+      "samples": {"0": 3.20, "1": 2.50, "11": 3.20, "12": 3.20}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_rain.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "samples": {"0": 0.10, "1": 0.07, "11": 0.10, "12": 0.10}
+    },
+    {
+      "archive": "update/update.rpf",
+      "file": "common/data/timecycle/w_thunder.xml",
+      "tag": "postfx_exposure",
+      "region": "BOTH",
+      "samples": {"0": 0.10, "1": 0.07, "11": 0.10, "12": 0.10}
+    }
+  ]
+}

@@ -29,6 +29,7 @@ Controls 24-hour lighting, color grading, tonemapping, atmospheric fog/haze, nig
 ## Current Feature Status
 
 - Timecycle 13-sample index mapping: **`VERIFIED`**
+- Night & rainy-night road illumination (`iter-117`: headlight projection, distant city lights, night `light_falloff_mult`, `reflection_tweak_emissive`, rain/thunder night exposure): **`VERIFIED`** *(confirmed in-game 2026-12-26)*
 - 24h lighting & weather (`iter-003..078`, `111..112`): **`IMPLEMENTATION`** *(early cycles through `iter-074` visually reviewed; final `iter-078`/`112` rollout and MangoHud FPS benchmarks still pending)*
 - `timecycle_mods_1..4.xml` overhaul (`iter-113..116`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
 - First-person vehicle camera (`iter-030..036`, `071..072`): **`IMPLEMENTATION`** *(`iter-036` accepted in-game; `iter-071..072` `+0.03 m / -3°` awaiting confirmation)*

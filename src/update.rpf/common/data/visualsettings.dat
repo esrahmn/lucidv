@@ -179,8 +179,8 @@ car.neon.bikeclipplaneheight 0.25
 
 car.headlights.angle	-0.7
 car.headlights.split	0.0
-car.headlights.global.HeadlightIntensityMult	5.0
-car.headlights.global.HeadlightDistMult	1.0
+car.headlights.global.HeadlightIntensityMult	8.5
+car.headlights.global.HeadlightDistMult	1.35
 car.headlights.global.ConeInnerAngleMod	1.0
 car.headlights.global.ConeOuterAngleMod	1.0
 car.headlights.global.OnlyOneLightMod	1.0
@@ -196,8 +196,8 @@ car.headlights.aim.fullbeam.mod	0.0
 car.headlights.aim.dippedbeam.mod	-0.2
 car.headlights.aim.fullbeam.angle	0.0
 car.headlights.aim.dipeedbeam.angle	0.0
-car.headlights.player.intensitymult	1.2
-car.headlights.player.distmult	1.5
+car.headlights.player.intensitymult	1.5
+car.headlights.player.distmult	1.8
 car.headlights.player.exponentmult	3.0
 
 # car headlight volume lights data
@@ -834,7 +834,7 @@ distantlights.randomizeSpeed.sp			0.5
 distantlights.randomizeSpacing.sp		0.25
 distantlights.randomizeSpeed.mp			0.5
 distantlights.randomizeSpacing.mp		0.5
-distantlights.carlight.HDRIntensity		2
+distantlights.carlight.HDRIntensity		3.2
 distantlights.carlight.nearFade			375.0
 distantlights.carlight.farFade			450.0
 
@@ -854,7 +854,7 @@ distantlights.carlight2.color.red		1.0
 distantlights.carlight2.color.green		0.01
 distantlights.carlight2.color.blue		0.0
 
-distantlights.streetlight.HDRIntensity	2.0
+distantlights.streetlight.HDRIntensity	3.5
 distantlights.streetlight.ZOffset		12.0
 distantlights.streetlight.Spacing		25.0
 distantlights.streetlight.color.red		1.0
