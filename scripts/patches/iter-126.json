@@ -1,0 +1,43 @@
+{
+  "id": "iter-126",
+  "description": "Tighten scenario vehicle spawn cooldown radius in scenarios.meta (WORLD_VEHICLE_EMPTY 150m->55m, WORLD_VEHICLE_DRIVE_SOLO/PASSENGERS 150m->80m) and raise Chamberlain MaxScenVehs from 5 to 8 in popcycle.dat so parked and cruising Families lowriders spawn consistently alongside BMX riders.",
+  "edits": [
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_EMPTY",
+      "fields": {
+        "SpawnHistoryRange": 55.0
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_DRIVE_SOLO",
+      "fields": {
+        "SpawnHistoryRange": 80.0
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_DRIVE_PASSENGERS",
+      "fields": {
+        "SpawnHistoryRange": 80.0
+      }
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "Chamberlain",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cols": {
+            "max_scen_vehs": 8
+          }
+        }
+      ]
+    }
+  ]
+}

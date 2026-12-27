@@ -191,6 +191,31 @@
       "kind": "relationships",
       "vanilla_from": "common.rpf/data/relationships.dat",
       "domains": ["gangs", "police", "npc"]
+    },
+    {
+      "path": "common/data/ai/vehiclemodelsets.meta",
+      "archive": "update/update.rpf",
+      "kind": "modelsets_meta",
+      "domains": ["activities", "gangs", "traffic"]
+    },
+    {
+      "path": "common/data/ai/ambientpedmodelsets.meta",
+      "archive": "update/update.rpf",
+      "kind": "modelsets_meta",
+      "domains": ["activities", "gangs", "npc"]
+    },
+    {
+      "path": "common/data/ai/scenarios.meta",
+      "archive": "update/update.rpf",
+      "kind": "scenarios_meta",
+      "domains": ["activities", "gangs", "npc"]
+    },
+    {
+      "path": "x64/levels/gta5/scenario/chamberlain_hills.ymt",
+      "archive": "update/update.rpf",
+      "kind": "scenario_ymt",
+      "vanilla_from": "x64a.rpf/levels/gta5/scenario/chamberlain_hills.ymt",
+      "domains": ["activities", "gangs"]
     }
   ]
 }

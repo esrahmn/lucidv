@@ -496,6 +496,121 @@ class TestTextAndXmlPatchers(unittest.TestCase):
         self.assertIn('<Damage value="26.000000" />', lines[10])
         lib._validate_xml_lines(lines, "weapons.meta")
 
+    def test_modelsets_add_and_create_with_variations(self) -> None:
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>\r\n',
+            "<CAmbientModelSets>\r\n",
+            "  <ModelSets>\r\n",
+            '    <Item type="CAmbientModelSet">\r\n',
+            "      <Name>BIKER_GANG</Name>\r\n",
+            "      <Models>\r\n",
+            "        <Item>\r\n",
+            "          <Name>HEXER</Name>\r\n",
+            '          <Variations type="NULL" />\r\n',
+            '          <Probability value="1.000000" />\r\n',
+            "        </Item>\r\n",
+            "      </Models>\r\n",
+            "    </Item>\r\n",
+            "  </ModelSets>\r\n",
+            "</CAmbientModelSets>\r\n",
+        ]
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "add_models",
+                "modelset": "BIKER_GANG",
+                "models": [
+                    {"name": "daemon", "probability": 0.9},
+                    {"name": "bagger", "probability": 0.7, "variations": {"color1": 12, "color2": 0}},
+                ],
+            },
+        )
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "create_modelset",
+                "modelset": "LUCIDV_VEH_KOREAN",
+                "models": [
+                    {"name": "sultan", "variations": {"color1": 0, "color2": 4, "window_tint": 1}},
+                ],
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn("<Name>daemon</Name>", joined)
+        self.assertIn("<BodyColour1 value=\"12\" />", joined)
+        self.assertIn("<Name>LUCIDV_VEH_KOREAN</Name>", joined)
+        self.assertIn("<Extra1>Either</Extra1>", joined)
+        lib._validate_xml_lines(lines, "vehiclemodelsets.meta")
+
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {"op": "create_modelset", "modelset": "BIKER_GANG", "models": [{"name": "pcj"}]},
+            )
+
+    def test_scenarios_clone_and_set_fields(self) -> None:
+        lines = [
+            '\ufeff<?xml version="1.0" encoding="UTF-8"?>\r\n',
+            "<CScenarioInfoManager>\r\n",
+            "  <Scenarios>\r\n",
+            '    <Item type="CScenarioVehicleInfo">\r\n',
+            "      <Name>WORLD_VEHICLE_BIKER</Name>\r\n",
+            '      <Models ref="GANG_BIKER" />\r\n',
+            '      <SpawnProbability value="1.000000" />\r\n',
+            '      <SpawnHistoryRange value="150.000000" />\r\n',
+            '      <MaxNoInRange value="0" />\r\n',
+            "      <Flags>DontSpawnInRain ForceModel SpawnMalePedsOnly</Flags>\r\n",
+            '      <Condition type="CScenarioConditionRaining">\r\n',
+            "        <Result>False</Result>\r\n",
+            "      </Condition>\r\n",
+            '      <VehicleModelSet ref="BIKER_GANG" />\r\n',
+            '      <ProbabilityForDriver value="1.000000" />\r\n',
+            '      <ProbabilityForPassengers value="0.000000" />\r\n',
+            '      <MaxNumPassengers value="1" />\r\n',
+            '      <MinNumPassengers value="1" />\r\n',
+            "    </Item>\r\n",
+            "  </Scenarios>\r\n",
+            "</CScenarioInfoManager>\r\n",
+        ]
+        lib.apply_scenarios_edit(
+            lines,
+            {
+                "op": "clone_scenario",
+                "from": "WORLD_VEHICLE_BIKER",
+                "name": "WORLD_VEHICLE_LOWRIDERS_BALLAS",
+                "refs": {"Models": "GANG_BALLAS", "VehicleModelSet": "LOWRIDERS_MODDED_BALLAS"},
+                "fields": {
+                    "SpawnProbability": 0.70,
+                    "SpawnHistoryRange": 75.0,
+                    "MaxNoInRange": 3,
+                    "ProbabilityForPassengers": 0.70,
+                    "MaxNumPassengers": 3,
+                },
+                "flags": ["AllowConversations", "ForceModel", "SpawnMalePedsOnly"],
+                "clear_condition": True,
+            },
+        )
+        lib.apply_scenarios_edit(
+            lines,
+            {
+                "op": "set_fields",
+                "scenario": "WORLD_VEHICLE_BIKER",
+                "fields": {"ProbabilityForPassengers": 0.35, "MaxNoInRange": 4},
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn("<Name>WORLD_VEHICLE_LOWRIDERS_BALLAS</Name>", joined)
+        self.assertIn('<VehicleModelSet ref="LOWRIDERS_MODDED_BALLAS" />', joined)
+        self.assertIn('<Condition type="NULL" />', joined)
+        self.assertIn('<ProbabilityForPassengers value="0.350000" />', joined)
+        lib._validate_xml_lines(lines, "scenarios.meta")
+
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_scenarios_edit(
+                lines,
+                {"op": "clone_scenario", "from": "WORLD_VEHICLE_BIKER", "name": "WORLD_VEHICLE_LOWRIDERS_BALLAS"},
+            )
+
     def test_popcycle_clamp_restore_and_zone_schedule(self) -> None:
         base_lines = [
             "POP_SCHEDULE:\r\n",
@@ -699,6 +814,75 @@ class TestBinaryPatchers(unittest.TestCase):
         # Second record must stay unchanged
         self.assertEqual(body[64 + 0x0B], 8)
         self.assertEqual(body[64 + 0x0C], 18)
+
+    def test_scenario_ymt_structured_in_place_rules_protect_chaining_graph(self) -> None:
+        buf = bytearray(128)
+        # Point 0 (standalone): type=0, ms=0, 22..4
+        buf[0x05], buf[0x06], buf[0x0B], buf[0x0C] = 0, 0, 22, 4
+        # Point 1 (chained): type=0, ms=0, 7..11
+        buf[64 + 0x05], buf[64 + 0x06], buf[64 + 0x0B], buf[64 + 0x0C] = 0, 0, 7, 11
+
+        tp_names = ["WORLD_VEHICLE_EMPTY", "WORLD_HUMAN_SMOKING"]
+        pms_names = ["none", "GANG_FAMILY"]
+        vms_names = ["none", "LOWRIDERS_MODDED_FAMILY"]
+        points = [
+            {"index": 0, "offset": 0, "type": 0, "model_set": 0, "start": 22, "end": 4, "chained": False},
+            {"index": 1, "offset": 64, "type": 0, "model_set": 0, "start": 7, "end": 11, "chained": True},
+        ]
+        scenario_ymt._apply_structured_rules(
+            buf,
+            tp_names,
+            pms_names,
+            vms_names,
+            points,
+            [
+                {
+                    "op": "in_place_patch",
+                    "rules": [
+                        {
+                            "action": "patch_indices",
+                            "indices": [0],
+                            "set_vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                            "start": 6,
+                            "end": 2,
+                        },
+                        {
+                            "action": "patch_indices",
+                            "indices": [1],
+                            "set_vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                            "start": 12,
+                            "end": 1,
+                        },
+                    ],
+                }
+            ],
+        )
+        self.assertEqual(buf[0x06], 1)
+        self.assertEqual((buf[0x0B], buf[0x0C]), (6, 2))
+        self.assertEqual(buf[64 + 0x06], 1)
+        self.assertEqual((buf[64 + 0x0B], buf[64 + 0x0C]), (12, 1))
+
+        # Changing iType on chained point #1 must fail safely
+        with self.assertRaises(scenario_ymt.ScenarioPatchError):
+            scenario_ymt._apply_structured_rules(
+                buf,
+                tp_names,
+                pms_names,
+                vms_names,
+                points,
+                [
+                    {
+                        "op": "in_place_patch",
+                        "rules": [
+                            {
+                                "action": "patch_indices",
+                                "indices": [1],
+                                "set_type": "WORLD_HUMAN_SMOKING",
+                            }
+                        ],
+                    }
+                ],
+            )
 
 
 class TestPatchOrderingAndXmlValidation(unittest.TestCase):

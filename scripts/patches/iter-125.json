@@ -1,0 +1,60 @@
+{
+  "id": "iter-125",
+  "description": "Phase B pilot on vanilla chamberlain_hills.ymt (pure in-place RSC7 binary patch preserving all 5 native parMeta enums): activate vanilla Families parked and cruising lowriders, 7 BMX riders (07:00-22:00), and full 06:00-02:00 daytime/evening/night turf activity across 150 GANG_FAMILY points (quiet/asleep 02:00-06:00 dawn).",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/chamberlain_hills.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "patch_indices",
+          "indices": [149, 227, 270, 344, 450, 455, 352, 451],
+          "set_vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+          "start": 6,
+          "end": 2
+        },
+        {
+          "action": "patch_indices",
+          "indices": [91, 150, 390, 414, 432, 465],
+          "set_vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+          "start": 6,
+          "end": 2
+        },
+        {
+          "action": "patch_matching",
+          "types": ["WORLD_VEHICLE_BICYCLE_BMX_FAMILY"],
+          "expected_count": 7,
+          "start": 7,
+          "end": 22
+        },
+        {
+          "action": "patch_matching",
+          "types": ["WORLD_HUMAN_STAND_IMPATIENT", "WORLD_HUMAN_LEANING"],
+          "ped_modelset": "GANG_FAMILY",
+          "standalone_only": true,
+          "expected_count": 6,
+          "limit": 5,
+          "start": 6,
+          "end": 2
+        },
+        {
+          "action": "patch_matching",
+          "types": [
+            "WORLD_HUMAN_HANG_OUT_STREET",
+            "WORLD_HUMAN_DRINKING",
+            "WORLD_HUMAN_SMOKING",
+            "WORLD_HUMAN_SMOKING_POT",
+            "WORLD_HUMAN_DRUG_DEALER",
+            "WORLD_HUMAN_DRUG_DEALER_HARD",
+            "WORLD_HUMAN_STAND_MOBILE"
+          ],
+          "ped_modelset": "GANG_FAMILY",
+          "standalone_only": true,
+          "expected_count": 145,
+          "start": 6,
+          "end": 2
+        }
+      ]
+    }
+  ]
+}

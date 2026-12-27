@@ -1,0 +1,899 @@
+{
+  "id": "iter-124",
+  "description": "Phase A of LucidV's vanilla-based ambient gang & scenario ecosystem: enrich gang vehicle and ped model sets from vanilla, add balanced gang patrol/parked/lookout scenarios (with passenger fill and spawn caps), and tune biker/BMX street scenarios.",
+  "edits": [
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "add_models",
+      "modelset": "LOWRIDERS_MODDED_BALLAS",
+      "models": [
+        {
+          "name": "EMPEROR",
+          "probability": 0.7,
+          "variations": {
+            "color1": 145,
+            "color2": 0,
+            "color3": 145,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "primo",
+          "probability": 0.7,
+          "variations": {
+            "color1": 145,
+            "color2": 105,
+            "color3": 145,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "add_models",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "models": [
+        {
+          "name": "EMPEROR",
+          "probability": 0.7,
+          "variations": {
+            "color1": 53,
+            "color2": 0,
+            "color3": 52,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "VOODOO2",
+          "probability": 0.8,
+          "variations": {
+            "color1": 53,
+            "color2": 52,
+            "color3": 53,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "add_models",
+      "modelset": "LOWRIDERS_MODDED_VAGOS",
+      "models": [
+        {
+          "name": "EMPEROR",
+          "probability": 0.7,
+          "variations": {
+            "color1": 89,
+            "color2": 0,
+            "color3": 91,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "VOODOO2",
+          "probability": 0.8,
+          "variations": {
+            "color1": 89,
+            "color2": 88,
+            "color3": 91,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "add_models",
+      "modelset": "BIKER_GANG",
+      "models": [
+        {
+          "name": "daemon",
+          "probability": 1.0,
+          "variations": {
+            "color1": 12,
+            "color2": 0,
+            "color3": 12,
+            "color4": 156,
+            "window_tint": 0
+          }
+        },
+        {
+          "name": "bagger",
+          "probability": 0.75,
+          "variations": {
+            "color1": 0,
+            "color2": 12,
+            "color3": 0,
+            "color4": 156,
+            "window_tint": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "LOWRIDERS_MODDED_ARMENIAN",
+      "models": [
+        {
+          "name": "schafter2",
+          "probability": 1.0,
+          "variations": {
+            "color1": 0,
+            "color2": 0,
+            "color3": 11,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "ORACLE",
+          "probability": 0.9,
+          "variations": {
+            "color1": 11,
+            "color2": 0,
+            "color3": 11,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "FELON",
+          "probability": 0.85,
+          "variations": {
+            "color1": 0,
+            "color2": 11,
+            "color3": 0,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "DUBSTA",
+          "probability": 0.8,
+          "variations": {
+            "color1": 12,
+            "color2": 0,
+            "color3": 12,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "BALLER2",
+          "probability": 0.7,
+          "variations": {
+            "color1": 0,
+            "color2": 0,
+            "color3": 0,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "LOWRIDERS_MODDED_SALVA",
+      "models": [
+        {
+          "name": "SABREGT",
+          "probability": 1.0,
+          "variations": {
+            "color1": 64,
+            "color2": 0,
+            "color3": 64,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "vigero",
+          "probability": 0.9,
+          "variations": {
+            "color1": 62,
+            "color2": 0,
+            "color3": 64,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "PICADOR",
+          "probability": 0.85,
+          "variations": {
+            "color1": 64,
+            "color2": 11,
+            "color3": 64,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "PHOENIX",
+          "probability": 0.8,
+          "variations": {
+            "color1": 62,
+            "color2": 64,
+            "color3": 64,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "RUINER",
+          "probability": 0.75,
+          "variations": {
+            "color1": 64,
+            "color2": 0,
+            "color3": 64,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "rebel2",
+          "probability": 0.65,
+          "variations": {
+            "color1": 62,
+            "color2": 12,
+            "color3": 62,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "LUCIDV_VEH_KOREAN",
+      "models": [
+        {
+          "name": "sultan",
+          "probability": 1.0,
+          "variations": {
+            "color1": 0,
+            "color2": 4,
+            "color3": 0,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "futo",
+          "probability": 0.9,
+          "variations": {
+            "color1": 4,
+            "color2": 0,
+            "color3": 4,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "penumbra",
+          "probability": 0.85,
+          "variations": {
+            "color1": 141,
+            "color2": 0,
+            "color3": 141,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "schafter2",
+          "probability": 0.8,
+          "variations": {
+            "color1": 0,
+            "color2": 0,
+            "color3": 141,
+            "color4": 156,
+            "window_tint": 1
+          }
+        },
+        {
+          "name": "sentinel2",
+          "probability": 0.75,
+          "variations": {
+            "color1": 11,
+            "color2": 0,
+            "color3": 11,
+            "color4": 156,
+            "window_tint": 1
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/ambientpedmodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "GANG_AZTECA",
+      "models": [
+        {
+          "name": "G_M_Y_Azteca_01",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/ambientpedmodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "GANG_FAMILY_MIXED",
+      "models": [
+        {
+          "name": "G_M_Y_FamCA_01",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_FamDNF_01",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_FamFOR_01",
+          "probability": 1.0
+        },
+        {
+          "name": "G_F_Y_Families_01",
+          "probability": 0.45
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/ambientpedmodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "GANG_VAGOS_MIXED",
+      "models": [
+        {
+          "name": "G_M_Y_MexGoon_01",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_MexGoon_02",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_MexGoon_03",
+          "probability": 1.0
+        },
+        {
+          "name": "G_F_Y_Vagos_01",
+          "probability": 0.45
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/ambientpedmodelsets.meta",
+      "op": "create_modelset",
+      "modelset": "GANG_BIKER_MIXED",
+      "models": [
+        {
+          "name": "G_M_Y_Lost_01",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_Lost_02",
+          "probability": 1.0
+        },
+        {
+          "name": "G_M_Y_Lost_03",
+          "probability": 1.0
+        },
+        {
+          "name": "G_F_Y_Lost_01",
+          "probability": 0.45
+        }
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_BIKER",
+      "fields": {
+        "SpawnHistoryRange": 100.0,
+        "MaxNoInRange": 4,
+        "ProbabilityForPassengers": 0.35
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_BICYCLE_BMX_BALLAS",
+      "fields": {
+        "SpawnHistoryRange": 65.0,
+        "MaxNoInRange": 3
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_BICYCLE_BMX_FAMILY",
+      "fields": {
+        "SpawnHistoryRange": 65.0,
+        "MaxNoInRange": 3
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "set_fields",
+      "scenario": "WORLD_VEHICLE_BICYCLE_BMX_VAGOS",
+      "fields": {
+        "SpawnHistoryRange": 65.0,
+        "MaxNoInRange": 3
+      }
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_BALLAS",
+      "refs": {
+        "Models": "GANG_BALLAS",
+        "VehicleModelSet": "LOWRIDERS_MODDED_BALLAS"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 75.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.70,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_BALLAS_EMPTY",
+      "refs": {
+        "Models": "GANG_BALLAS",
+        "VehicleModelSet": "LOWRIDERS_MODDED_BALLAS"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 4,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "ForceModel"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_FAMILY",
+      "refs": {
+        "Models": "GANG_FAMILY",
+        "VehicleModelSet": "LOWRIDERS_MODDED_FAMILY"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 75.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.70,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_FAMILY_EMPTY",
+      "refs": {
+        "Models": "GANG_FAMILY",
+        "VehicleModelSet": "LOWRIDERS_MODDED_FAMILY"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 4,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "ForceModel"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_VAGOS",
+      "refs": {
+        "Models": "GANG_VAGOS",
+        "VehicleModelSet": "LOWRIDERS_MODDED_VAGOS"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 75.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.70,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_VAGOS_EMPTY",
+      "refs": {
+        "Models": "GANG_VAGOS",
+        "VehicleModelSet": "LOWRIDERS_MODDED_VAGOS"
+      },
+      "fields": {
+        "SpawnProbability": 0.70,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 4,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "ForceModel"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_ARMENIAN",
+      "refs": {
+        "Models": "GANG_ARMENIAN",
+        "VehicleModelSet": "LOWRIDERS_MODDED_ARMENIAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.60,
+        "SpawnHistoryRange": 85.0,
+        "MaxNoInRange": 2,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.65,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_GANG_ARMENIAN_EMPTY",
+      "refs": {
+        "Models": "GANG_ARMENIAN",
+        "VehicleModelSet": "LOWRIDERS_MODDED_ARMENIAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.65,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "ForceModel"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_LOWRIDERS_SALVA",
+      "refs": {
+        "Models": "GANG_SALVA",
+        "VehicleModelSet": "LOWRIDERS_MODDED_SALVA"
+      },
+      "fields": {
+        "SpawnProbability": 0.65,
+        "SpawnHistoryRange": 75.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.65,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_GANG_KOREAN",
+      "refs": {
+        "Models": "GANG_KOREAN",
+        "VehicleModelSet": "LUCIDV_VEH_KOREAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.60,
+        "SpawnHistoryRange": 85.0,
+        "MaxNoInRange": 2,
+        "ProbabilityForDriver": 1.0,
+        "ProbabilityForPassengers": 0.65,
+        "MinNumPassengers": 1,
+        "MaxNumPassengers": 3
+      },
+      "flags": [
+        "AllowConversations",
+        "ForceModel",
+        "SpawnMalePedsOnly"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_GANG_KOREAN_EMPTY",
+      "refs": {
+        "Models": "GANG_KOREAN",
+        "VehicleModelSet": "LUCIDV_VEH_KOREAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.65,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 3,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "ForceModel"
+      ],
+      "clear_condition": true
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_VEHICLE_BIKER",
+      "name": "WORLD_VEHICLE_BIKER_PARKED",
+      "refs": {
+        "Models": "GANG_BIKER",
+        "VehicleModelSet": "BIKER_GANG"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 40.0,
+        "MaxNoInRange": 5,
+        "ProbabilityForDriver": 0.0,
+        "ProbabilityForPassengers": 0.0,
+        "MinNumPassengers": 0,
+        "MaxNumPassengers": 0
+      },
+      "flags": [
+        "DontSpawnInRain",
+        "ForceModel"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_BALLAS",
+      "refs": {
+        "Models": "GANG_BALLAS"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_FAMILY",
+      "refs": {
+        "Models": "GANG_FAMILY"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_VAGOS",
+      "refs": {
+        "Models": "GANG_VAGOS"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_BIKER",
+      "refs": {
+        "Models": "GANG_BIKER"
+      },
+      "fields": {
+        "SpawnProbability": 0.80,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_ARMENIAN",
+      "refs": {
+        "Models": "GANG_ARMENIAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_KOREAN",
+      "refs": {
+        "Models": "GANG_KOREAN"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    },
+    {
+      "file": "common/data/ai/scenarios.meta",
+      "op": "clone_scenario",
+      "from": "WORLD_HUMAN_GUARD_STAND",
+      "name": "WORLD_HUMAN_GANG_GUARD_SALVA",
+      "refs": {
+        "Models": "GANG_SALVA"
+      },
+      "fields": {
+        "SpawnProbability": 0.75,
+        "SpawnHistoryRange": 45.0,
+        "MaxNoInRange": 2
+      },
+      "flags": [
+        "AllowConversations",
+        "AllowEquippedWeapons",
+        "DontTimeoutUntilIdleFinishes",
+        "DoSimpleBlendoutForEvents",
+        "EnableKinematicPhysicsForPed",
+        "ForceModel",
+        "NavmeshBlocking",
+        "QuickExitsFromHassling",
+        "SpawnMalePedsOnly"
+      ]
+    }
+  ]
+}

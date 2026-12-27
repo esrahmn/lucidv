@@ -1,0 +1,40 @@
+# Domain: Activities (Ambient Gang & World Scenarios)
+
+## Scope
+
+Shapes faction-specific ambient activities across Los Santos under **Cinematic Realism + Adaptive** pacing: turf hangouts, HQ lookouts, BMX street riders, parked gang rides, and occupied neighborhood patrols with calibrated density limits so streets feel alive without arcade cloning or despawn pressure.
+
+## Managed Targets
+
+| Archive | Internal Path | Kind | Base | Shared With |
+|---|---|---|---|---|
+| `update/update.rpf` | `common/data/ai/vehiclemodelsets.meta` | `modelsets_meta` | `vanilla` | `gangs`, `traffic` |
+| `update/update.rpf` | `common/data/ai/ambientpedmodelsets.meta` | `modelsets_meta` | `vanilla` | `gangs`, `npc` |
+| `update/update.rpf` | `common/data/ai/scenarios.meta` | `scenarios_meta` | `vanilla` | `gangs`, `npc` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/XML) | `vanilla` (`x64a.rpf`) | `gangs` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` *(local hold)* | `gangs` |
+| `x64a.rpf` | `levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` *(local hold)* | `gangs` |
+
+## Current Implementation Summary (`iter-124`, Phase A — Vanilla XML Foundation)
+
+- **`vehiclemodelsets.meta` (vanilla-based):**
+  - Expanded vanilla `LOWRIDERS_MODDED_BALLAS` (+`emperor`, `primo`), `LOWRIDERS_MODDED_FAMILY` (+`emperor`, `voodoo2`), `LOWRIDERS_MODDED_VAGOS` (+`emperor`, `voodoo2`), and `BIKER_GANG` (+`daemon`, `bagger` alongside `HEXER`).
+  - Added distinct faction vehicle sets using base-game verified models: `LOWRIDERS_MODDED_ARMENIAN` (dark Euro sedans/SUVs: `schafter2`, `oracle`, `felon`, `dubsta`, `baller2`), `LOWRIDERS_MODDED_SALVA` (Marabunta street muscle/classics: `sabregt`, `vigero`, `picador`, `phoenix`, `ruiner`, `rebel2`), and `LUCIDV_VEH_KOREAN` (Little Seoul tuners/sedans: `sultan`, `futo`, `penumbra`, `schafter2`, `sentinel2`).
+- **`ambientpedmodelsets.meta` (vanilla-based):**
+  - Preserves all 18 vanilla gang ped sets and adds `GANG_AZTECA` (`G_M_Y_Azteca_01`), `GANG_FAMILY_MIXED`, `GANG_VAGOS_MIXED`, and `GANG_BIKER_MIXED` for varied street presence.
+- **`scenarios.meta` (vanilla-based):**
+  - Defines occupied gang vehicle patrol scenarios (`ProbabilityForPassengers=0.65–0.70`, `Min/MaxNumPassengers=1..3`, `SpawnProbability=0.60–0.70`, `MaxNoInRange=2–3`) and parked HQ vehicle scenarios (`ProbabilityForDriver=0.0`, `MaxNoInRange=3–5`) across Ballas, Families, Vagos, Lost MC, Marabunta/Salva, Armenian Mob, and Korean Mob.
+  - Defines 7 faction-specific HQ lookout/guard scenarios (`WORLD_HUMAN_GANG_GUARD_*`, cloned from `WORLD_HUMAN_GUARD_STAND`).
+  - Tunes vanilla `WORLD_VEHICLE_BIKER` (occasional passenger `0.35`, `MaxNoInRange=4`, `SpawnHistoryRange=100m`) and vanilla `WORLD_VEHICLE_BICYCLE_BMX_BALLAS/FAMILY/VAGOS` (`SpawnHistoryRange=65m`, `MaxNoInRange=3`).
+
+## Engine Boundaries & Phased Roadmap
+
+- **Data-driven limits:** Scenario points spawn vehicles independently; coordinated multi-car leader-follower convoys require runtime scripting (`RESEARCH`) and are intentionally deferred until data-driven zone coverage is verified.
+- **Phase B (`RESEARCH` → `IMPLEMENTATION`):** Verify `rage resource build` RSC7 roundtrip on vanilla `davis.ymt` in-game so `davis.ymt` can migrate off local overlay onto `vanilla/`.
+- **Phase C (`RESEARCH`):** Expand vanilla-based adaptive gang & city scenario coverage to Chamberlain Hills, Strawberry, Rancho, East Vinewood, Slab City, Little Seoul, La Puerta, El Burro Heights, and light urban spots (Downtown Vinewood, Vespucci Beach South, Del Perro).
+
+## Current Feature Status
+
+- Vanilla-based gang vehicle/ped model sets and scenario catalog (`iter-124`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
+- `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase B)*
+- Coordinated multi-vehicle convoys: **`RESEARCH`** *(requires runtime script evaluation)*

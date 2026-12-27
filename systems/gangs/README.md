@@ -16,6 +16,10 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 | `common.rpf` | `data/ai/agitatedresponses.meta` | `agitated_responses` | `vanilla` | `npc` |
 | `update/update.rpf` | `common/data/ai/agitatedtriggers.meta` | `agitated_triggers` | `vanilla` (`common.rpf`) | `npc`, `police` |
 | `update/update.rpf` | `common/data/relationships.dat` | `relationships` | `vanilla` (`common.rpf`) | `police`, `npc` |
+| `update/update.rpf` | `common/data/ai/vehiclemodelsets.meta` | `modelsets_meta` | `vanilla` | `activities`, `traffic` |
+| `update/update.rpf` | `common/data/ai/ambientpedmodelsets.meta` | `modelsets_meta` | `vanilla` | `activities`, `npc` |
+| `update/update.rpf` | `common/data/ai/scenarios.meta` | `scenarios_meta` | `vanilla` | `activities`, `npc` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/XML) | `vanilla` (`x64a.rpf`) | `activities` |
 | `update/update.rpf` | `x64/levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 | `x64a.rpf` | `levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 
@@ -25,7 +29,7 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 2. **Sub-gangs using `CombatInfo=default`:** Because `peds.ymt` is untouched vanilla, 5 `CULT` models, 3 `Marabunte` models (`G_M_M_Arm*`), and 1 `Family` model (`G_M_Y_StrPunk_01`) use `CombatInfo=default` rather than `GANG`. Edits to `DEFAULT` in `combatbehaviour.meta` affect them.
 3. **Global perception table:** `DEFAULT_PERCEPTION` in `pedperception.meta` applies to gangs, civilians, and law enforcement alike (`SeeingRange=95.0f` as of `iter-110`).
 4. **Anti-brawl invariants (`iter-109`):** Preserve `TakedownProbability=0.0`, no `BF_INTERVENE_ON_MELEE_ACTION`, `Keep=0/MatchTarget=0/EquipBest=1/DrawWhenLosing=1.0`, direct `WEAPON_MICROSMG` with `EquipThisWeapon InfiniteAmmo`, no `BF_CanCharge`/`BF_Aggressive`/`BF_CanFightArmedPedsWhenNotArmed` on `GANG`, and charge timers `10.0/20.0`.
-5. **Pre-existing overlay files not managed here:** `weaponanimations.meta`, `ambientpedmodelsets.meta`, `scenarios.meta`, `pedaccuracy.meta`, `crimeinformation.meta`.
+5. **Pre-existing overlay files not managed here:** `weaponanimations.meta`, `pedaccuracy.meta`, `crimeinformation.meta`.
 
 ## Current Feature Status
 

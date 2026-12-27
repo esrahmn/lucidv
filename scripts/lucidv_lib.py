@@ -29,9 +29,11 @@ from patchers import (
     apply_agitated_triggers_edit,
     apply_combatbehaviour_edit,
     apply_loadouts_edit,
+    apply_modelsets_edit,
     apply_pedperception_edit,
     apply_popcycle_edit,
     apply_relationships_edit,
+    apply_scenarios_edit,
     apply_tcmods_edit,
     apply_timecycle_edit,
     apply_visualsettings_edit,
@@ -79,6 +81,8 @@ XML_TARGET_KINDS = frozenset(
         "agitated_responses",
         "agitated_triggers",
         "weapons_meta",
+        "modelsets_meta",
+        "scenarios_meta",
     }
 )
 
@@ -92,6 +96,8 @@ TEXT_PATCHERS = {
     "agitated_responses": apply_agitated_responses_edit,
     "agitated_triggers": apply_agitated_triggers_edit,
     "weapons_meta": apply_weapons_edit,
+    "modelsets_meta": apply_modelsets_edit,
+    "scenarios_meta": apply_scenarios_edit,
     "relationships": apply_relationships_edit,
 }
 
@@ -108,6 +114,8 @@ __all__ = [
     "apply_agitated_responses_edit",
     "apply_agitated_triggers_edit",
     "apply_weapons_edit",
+    "apply_modelsets_edit",
+    "apply_scenarios_edit",
     "apply_popcycle_edit",
     "apply_relationships_edit",
 ]
