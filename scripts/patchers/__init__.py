@@ -12,6 +12,7 @@ from .common import LucidVError, split_ending, value_to_str
 from .scenarios import apply_modelsets_edit, apply_scenarios_edit
 from .text_tables import apply_popcycle_edit, apply_relationships_edit
 from .timecycle import apply_tcmods_edit, apply_timecycle_edit
+from .traffic import apply_vehicle_ai_handling_edit
 from .visualsettings import apply_visualsettings_edit
 
 __all__ = [
@@ -31,4 +32,5 @@ __all__ = [
     "apply_scenarios_edit",
     "apply_popcycle_edit",
     "apply_relationships_edit",
+    "apply_vehicle_ai_handling_edit",
 ]

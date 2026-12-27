@@ -907,6 +907,65 @@ class TestPatchOrderingAndXmlValidation(unittest.TestCase):
         with self.assertRaises(lib.LucidVError):
             lib._validate_xml_lines(["<root><unclosed></root>\n"], "broken.xml")
 
+    def test_vehicle_ai_handling_set_profile_and_validation(self) -> None:
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>\r\n',
+            "<CAIHandlingInfoMgr>\r\n",
+            "  <AIHandlingInfos>\r\n",
+            '    <Item type="CAIHandlingInfo">\r\n',
+            "      <Name>CRAP</Name>\r\n",
+            '      <MinBrakeDistance value="10.000000" />\r\n',
+            '      <MaxBrakeDistance value="100.000000" />\r\n',
+            '      <MaxSpeedAtBrakeDistance value="30.000000" />\r\n',
+            '      <AbsoluteMinSpeed value="1.000000" />\r\n',
+            "      <AICurvePoints>\r\n",
+            '        <Item type="CAICurvePoint">\r\n',
+            '          <Angle value="0.000000" />\r\n',
+            '          <Speed value="45.000000" />\r\n',
+            "        </Item>\r\n",
+            '        <Item type="CAICurvePoint">\r\n',
+            '          <Angle value="3.000000" />\r\n',
+            '          <Speed value="20.000000" />\r\n',
+            "        </Item>\r\n",
+            "      </AICurvePoints>\r\n",
+            "    </Item>\r\n",
+            "  </AIHandlingInfos>\r\n",
+            "</CAIHandlingInfoMgr>\r\n",
+        ]
+        lib.apply_vehicle_ai_handling_edit(
+            lines,
+            {
+                "op": "set_profile",
+                "profile": "CRAP",
+                "fields": {"MinBrakeDistance": 13.0, "AbsoluteMinSpeed": 2.0},
+                "curve_points": [
+                    {"angle": 0.0, "speed": 45.0},
+                    {"angle": 3.0, "speed": 40.0},
+                    {"angle": 12.0, "speed": 30.0},
+                ],
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn('<MinBrakeDistance value="13.000000" />', joined)
+        self.assertIn('<AbsoluteMinSpeed value="2.000000" />', joined)
+        self.assertIn('<Angle value="12.000000" />', joined)
+        self.assertIn('<Speed value="40.000000" />', joined)
+        lib._validate_xml_lines(lines, "vehicleaihandlinginfo.meta")
+
+        # Non-increasing angles must fail loudly
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_vehicle_ai_handling_edit(
+                lines,
+                {
+                    "op": "set_profile",
+                    "profile": "CRAP",
+                    "curve_points": [
+                        {"angle": 10.0, "speed": 30.0},
+                        {"angle": 5.0, "speed": 20.0},
+                    ],
+                },
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

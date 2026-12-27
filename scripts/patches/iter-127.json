@@ -1,0 +1,895 @@
+{
+  "id": "iter-127",
+  "description": "Adaptive 24-hour Los Santos traffic & population rhythm with sports/supercar-forward modern vehicle mix (eliminating VEH_POOR across 32 Los Santos city, coastal, freeway, and gang zones while cutting daytime box/haulage trucks) in popcycle.dat, paired with smoother AI braking and cornering speed curves in vehicleaihandlinginfo.meta.",
+  "edits": [
+    {
+      "file": "data/ai/vehicleaihandlinginfo.meta",
+      "archive": "common.rpf",
+      "op": "set_profile",
+      "profile": "SPORTS_CAR",
+      "fields": {
+        "MinBrakeDistance": 12.0,
+        "MaxBrakeDistance": 90.0,
+        "MaxSpeedAtBrakeDistance": 52.0,
+        "AbsoluteMinSpeed": 2.5
+      },
+      "curve_points": [
+        { "angle": 0.0, "speed": 60.0 },
+        { "angle": 2.0, "speed": 58.0 },
+        { "angle": 6.0, "speed": 48.0 },
+        { "angle": 12.0, "speed": 36.0 },
+        { "angle": 22.0, "speed": 27.0 },
+        { "angle": 28.0, "speed": 23.0 },
+        { "angle": 40.0, "speed": 19.0 },
+        { "angle": 90.0, "speed": 12.5 },
+        { "angle": 180.0, "speed": 6.0 }
+      ]
+    },
+    {
+      "file": "data/ai/vehicleaihandlinginfo.meta",
+      "archive": "common.rpf",
+      "op": "set_profile",
+      "profile": "AVERAGE",
+      "fields": {
+        "MinBrakeDistance": 12.0,
+        "MaxBrakeDistance": 90.0,
+        "MaxSpeedAtBrakeDistance": 36.0,
+        "AbsoluteMinSpeed": 2.2
+      },
+      "curve_points": [
+        { "angle": 0.0, "speed": 48.0 },
+        { "angle": 6.0, "speed": 42.0 },
+        { "angle": 12.0, "speed": 33.0 },
+        { "angle": 22.0, "speed": 25.0 },
+        { "angle": 28.0, "speed": 20.0 },
+        { "angle": 40.0, "speed": 16.0 },
+        { "angle": 90.0, "speed": 11.5 },
+        { "angle": 180.0, "speed": 5.5 }
+      ]
+    },
+    {
+      "file": "data/ai/vehicleaihandlinginfo.meta",
+      "archive": "common.rpf",
+      "op": "set_profile",
+      "profile": "CRAP",
+      "fields": {
+        "MinBrakeDistance": 13.0,
+        "MaxBrakeDistance": 105.0,
+        "MaxSpeedAtBrakeDistance": 34.0,
+        "AbsoluteMinSpeed": 2.0
+      },
+      "curve_points": [
+        { "angle": 0.0, "speed": 45.0 },
+        { "angle": 3.0, "speed": 40.0 },
+        { "angle": 12.0, "speed": 30.0 },
+        { "angle": 28.0, "speed": 19.0 },
+        { "angle": 40.0, "speed": 15.0 },
+        { "angle": 90.0, "speed": 11.0 },
+        { "angle": 180.0, "speed": 5.0 }
+      ]
+    },
+    {
+      "file": "data/ai/vehicleaihandlinginfo.meta",
+      "archive": "common.rpf",
+      "op": "set_profile",
+      "profile": "TRUCK",
+      "fields": {
+        "MinBrakeDistance": 14.0,
+        "MaxBrakeDistance": 110.0,
+        "MaxSpeedAtBrakeDistance": 32.0,
+        "AbsoluteMinSpeed": 1.8
+      },
+      "curve_points": [
+        { "angle": 0.0, "speed": 40.0 },
+        { "angle": 3.0, "speed": 36.0 },
+        { "angle": 12.0, "speed": 27.0 },
+        { "angle": 28.0, "speed": 17.5 },
+        { "angle": 40.0, "speed": 13.5 },
+        { "angle": 90.0, "speed": 10.0 },
+        { "angle": 180.0, "speed": 4.5 }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "DOWN_TOWN",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 6, "cars": 40, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 5, "cars": 45, "parked": 25 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "peds": 18, "cars": 90, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7],
+          "cols": { "peds": 20, "cars": 90, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [8, 9],
+          "cols": { "peds": 20, "cars": 100, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "peds": 12, "cars": 65, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "PILLBOX",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 4, "cars": 40, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 4, "cars": 45, "parked": 25 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "peds": 14, "cars": 85, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "peds": 18, "cars": 95, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "peds": 12, "cars": 65, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "MISSION_ROW",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 6, "cars": 40, "perc_cop_cars": 3 },
+          "cars": { "VEH_RICH": 40, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_COPCAR": 10, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 6, "cars": 45, "perc_cop_cars": 3 },
+          "cars": { "VEH_RICH": 40, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_COPCAR": 10, "VEH_LARGE_CITY": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85, "perc_cop_cars": 3 },
+          "cars": { "VEH_RICH": 40, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_COPCAR": 10, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60, "perc_cop_cars": 3 },
+          "cars": { "VEH_RICH": 40, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_COPCAR": 10, "VEH_BIKES": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "ALTA",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 4, "cars": 40 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 4, "cars": 45 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 65 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "TEXTILE_CITY",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 40 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "BURTON",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 75 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "HAWICK",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 30, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 75 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 35, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "VINE_WOOD",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 55 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "Downtown_Vinewood",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 18, "cars": 60 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TAXI": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 10, "cars": 45 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 20, "VEH_TAXI": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TAXI": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TAXI": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "peds": 28, "cars": 90 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TAXI": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "WEST_VINEWOOD",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 60 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "ECLIPSE",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "peds": 20, "cars": 60 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [2],
+          "cols": { "peds": 12, "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9, 10, 11],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 15, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "ROCKFORD_HILLS_SHOPPING",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 40 },
+          "cars": { "VEH_RICH": 75, "VEH_MID": 15, "VEH_LARGE_CITY": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 80 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "ROCKFORD_HILLS_RESIDENTIAL",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 35, "parked": 30 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [3, 4, 8, 9],
+          "cols": { "cars": 70, "parked": 25 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [5, 6, 7],
+          "cols": { "cars": 55, "parked": 20 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 50, "parked": 30 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "RICH_MAN",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 40, "parked": 30 },
+          "cars": { "VEH_RICH": 75, "VEH_MID": 20, "VEH_TAXI": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 75, "VEH_MID": 20, "VEH_TAXI": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 65, "parked": 25 },
+          "cars": { "VEH_RICH": 75, "VEH_MID": 20, "VEH_TAXI": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "MORNING_WOOD",
+      "rows": [
+        {
+          "slots": [0, 1],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_LARGE_CITY": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 70, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "VINEWOOD_HILLS",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 35, "parked": 30 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 80 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60, "parked": 25 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BOATS": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "MIRROR_PARK",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 40, "parked": 30 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 35, "VEH_TAXI": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 35, "VEH_TAXI": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60, "parked": 25 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 35, "VEH_TAXI": 5, "VEH_BIKES": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "DEL_PERRO",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 80 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "cars": 95 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 80 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "DEL_PERRO_PROM",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 40 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 80, "VEH_MID": 15, "VEH_BIKES": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "VESPUCCI",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4],
+          "cols": { "cars": 80 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7, 8, 9],
+          "cols": { "cars": 95 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 75 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 25, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "VESPUCCI_CANALS",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 40, "parked": 30 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 30, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 30, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60, "parked": 25 },
+          "cars": { "VEH_RICH": 60, "VEH_MID": 30, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "PACIFIC_BLUFFS",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 70 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_TRANSPORT": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "PUERTO_DEL_SOL",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 40 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_BIKES": 10, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_BIKES": 10, "VEH_BOATS": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 65 },
+          "cars": { "VEH_RICH": 65, "VEH_MID": 20, "VEH_BIKES": 10, "VEH_BOATS": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "FREEWAY_CITY",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 50 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_FREEWAY": 5, "VEH_HAULAGE": 10, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 8, 9],
+          "cols": { "cars": 95 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 25, "VEH_FREEWAY": 5, "VEH_HAULAGE": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [5, 6, 7],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 55, "VEH_MID": 25, "VEH_FREEWAY": 5, "VEH_HAULAGE": 5, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 65 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_FREEWAY": 5, "VEH_HAULAGE": 10, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "FREEWAY",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "cars": 45 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 25, "VEH_FREEWAY": 10, "VEH_HAULAGE": 10, "VEH_BIKES": 10 }
+        },
+        {
+          "slots": [3, 4, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_FREEWAY": 10, "VEH_HAULAGE": 5, "VEH_BOATS_FREEWAY": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [5, 6, 7],
+          "cols": { "cars": 85 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_FREEWAY": 10, "VEH_HAULAGE": 5, "VEH_BOATS_FREEWAY": 5, "VEH_BIKES": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "cars": 60 },
+          "cars": { "VEH_RICH": 45, "VEH_MID": 25, "VEH_FREEWAY": 10, "VEH_HAULAGE": 10, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "LOS_SANTOS_INTERNATIONAL",
+      "rows": [
+        {
+          "slots": [0, 1, 2],
+          "cols": { "peds": 14, "cars": 45 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_TAXI": 15, "VEH_AIRPORT": 5, "VEH_COUNTRYCOACH": 5 }
+        },
+        {
+          "slots": [3, 4, 5, 6, 7, 8, 9],
+          "cols": { "cars": 90 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_TAXI": 15, "VEH_AIRPORT": 5, "VEH_COUNTRYCOACH": 5 }
+        },
+        {
+          "slots": [10, 11],
+          "cols": { "peds": 20, "cars": 70 },
+          "cars": { "VEH_RICH": 50, "VEH_MID": 25, "VEH_TAXI": 15, "VEH_AIRPORT": 5, "VEH_COUNTRYCOACH": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "Chamberlain",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_BIKES": 10, "VEH_TRANSPORT": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "DAVIS",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_BIKES": 10, "VEH_TRANSPORT": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "SOUTH_LOS_SANTOS",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_BIKES": 10, "VEH_TRANSPORT": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "RANCHO",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_BIKES": 10, "VEH_TAXI": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "STRAWBERRY",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 40, "VEH_BIKES": 10, "VEH_TAXI": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "EAST_VINEWOOD",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_BIKES": 10, "VEH_TRANSPORT": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "LITTLE_SEOUL",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 55, "VEH_MID": 30, "VEH_BIKES": 10, "VEH_TRANSPORT": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "LOS_PUERTA",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 45, "VEH_MID": 35, "VEH_HAULAGE": 5, "VEH_BIKES": 10, "VEH_TAXI": 5 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "EL_BURRO",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 40, "VEH_MID": 40, "VEH_UTILITY": 5, "VEH_HAULAGE": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "MURRIETA_HEIGHTS",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cars": { "VEH_RICH": 40, "VEH_MID": 40, "VEH_UTILITY": 5, "VEH_HAULAGE": 5, "VEH_BIKES": 10 }
+        }
+      ]
+    }
+  ]
+}

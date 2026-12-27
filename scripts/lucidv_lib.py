@@ -36,6 +36,7 @@ from patchers import (
     apply_scenarios_edit,
     apply_tcmods_edit,
     apply_timecycle_edit,
+    apply_vehicle_ai_handling_edit,
     apply_visualsettings_edit,
     apply_weapons_edit,
     split_ending,
@@ -83,6 +84,7 @@ XML_TARGET_KINDS = frozenset(
         "weapons_meta",
         "modelsets_meta",
         "scenarios_meta",
+        "vehicle_ai_handling",
     }
 )
 
@@ -99,6 +101,7 @@ TEXT_PATCHERS = {
     "modelsets_meta": apply_modelsets_edit,
     "scenarios_meta": apply_scenarios_edit,
     "relationships": apply_relationships_edit,
+    "vehicle_ai_handling": apply_vehicle_ai_handling_edit,
 }
 
 __all__ = [
@@ -118,6 +121,7 @@ __all__ = [
     "apply_scenarios_edit",
     "apply_popcycle_edit",
     "apply_relationships_edit",
+    "apply_vehicle_ai_handling_edit",
 ]
 
 
