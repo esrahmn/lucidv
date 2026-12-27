@@ -966,6 +966,88 @@ class TestPatchOrderingAndXmlValidation(unittest.TestCase):
                 },
             )
 
+    def test_events_meta_set_decisions_and_task_validation(self) -> None:
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>\n',
+            "<CEventDataManager>\n",
+            "\t<eventResponseTaskData>\n",
+            '\t\t<Item type="CEventDataResponseTaskThreat">\n',
+            "\t\t\t<Name>RESPONSE_TASK_THREAT</Name>\n",
+            "\t\t</Item>\n",
+            '\t\t<Item type="CEventDataResponseTaskHeadTrack">\n',
+            "\t\t\t<Name>RESPONSE_TASK_HEAD_TRACK</Name>\n",
+            "\t\t</Item>\n",
+            "\t</eventResponseTaskData>\n",
+            "\t<eventDecisionMakerResponseData>\n",
+            '\t\t<Item type="CEventDecisionMakerResponse">\n',
+            "\t\t\t<Name>DEFAULT_RESPONSE_SHOT_FIRED</Name>\n",
+            "\t\t\t<Event>EVENT_SHOT_FIRED</Event>\n",
+            "\t\t\t<Decision>\n",
+            "\t\t\t\t<Item>\n",
+            "\t\t\t\t\t<TaskRef>RESPONSE_TASK_THREAT</TaskRef>\n",
+            '\t\t\t\t\t<Chance_SourcePlayer value="1.000000"/>\n',
+            '\t\t\t\t\t<Chance_SourceFriend value="0.000000"/>\n',
+            '\t\t\t\t\t<Chance_SourceThreat value="1.000000"/>\n',
+            '\t\t\t\t\t<Chance_SourceOther value="1.000000"/>\n',
+            '\t\t\t\t\t<DistanceMinSq value="-1.000000"/>\n',
+            '\t\t\t\t\t<DistanceMaxSq value="-1.000000"/>\n',
+            "\t\t\t\t\t<EventResponseDecisionFlags>ValidOnFoot ValidInCar</EventResponseDecisionFlags>\n",
+            "\t\t\t\t</Item>\n",
+            "\t\t\t</Decision>\n",
+            "\t\t</Item>\n",
+            "\t</eventDecisionMakerResponseData>\n",
+            "</CEventDataManager>\n",
+        ]
+        lib.apply_events_edit(
+            lines,
+            {
+                "op": "set_decisions",
+                "response": "DEFAULT_RESPONSE_SHOT_FIRED",
+                "decisions": [
+                    {
+                        "task": "RESPONSE_TASK_THREAT",
+                        "chance_player": 1.0,
+                        "chance_friend": 0.0,
+                        "chance_threat": 1.0,
+                        "chance_other": 1.0,
+                        "min_dist_sq": -1.0,
+                        "max_dist_sq": 1600.0,
+                        "flags": ["ValidInCar"],
+                    },
+                    {
+                        "task": "RESPONSE_TASK_HEAD_TRACK",
+                        "chance_player": 1.0,
+                        "chance_friend": 0.0,
+                        "chance_threat": 1.0,
+                        "chance_other": 1.0,
+                        "min_dist_sq": 1600.0,
+                        "max_dist_sq": -1.0,
+                        "flags": ["ValidInCar"],
+                    },
+                ],
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn('<DistanceMaxSq value="1600.000000"/>', joined)
+        self.assertIn("<TaskRef>RESPONSE_TASK_HEAD_TRACK</TaskRef>", joined)
+        lib._validate_xml_lines(lines, "events.meta")
+
+        # Unknown TaskRef must fail loudly
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_events_edit(
+                lines,
+                {
+                    "op": "set_decisions",
+                    "response": "DEFAULT_RESPONSE_SHOT_FIRED",
+                    "decisions": [
+                        {
+                            "task": "RESPONSE_TASK_NONEXISTENT",
+                            "flags": ["ValidOnFoot"],
+                        }
+                    ],
+                },
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

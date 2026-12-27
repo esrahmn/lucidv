@@ -1,0 +1,710 @@
+{
+  "id": "iter-128",
+  "description": "Cinematic Realism world-incident reactions in events.meta: limit driver gunshot panic radius and remove mid-road STOP_AND_STARE/100% rubbernecking, add realistic onlooker variety for gang fights/confrontations/melee/crashes, enable civilian visible-weapon caution and hands-up surrender variety, and focus nice-car admiration on the player's rides.",
+  "edits": [
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOT_FIRED",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnBicycle", "InvalidIfFriendlyWithTarget"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 1600.0,
+          "flags": ["ValidInCar", "ValidInHeli", "InvalidIfFriendlyWithTarget"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 1600.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidInHeli", "InvalidIfFriendlyWithTarget"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOT_FIRED_BULLET_IMPACT",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnBicycle", "InvalidIfFriendlyWithTarget"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 900.0,
+          "flags": ["ValidInCar", "ValidInHeli", "InvalidIfFriendlyWithTarget"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 900.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidInHeli", "InvalidIfFriendlyWithTarget"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_SEEN_WEAPON_THREAT",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyForDrivers", "ValidForTargetInsideVehicle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyForDrivers", "ValidForTargetOutsideVehicle"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyForPassengersWithNoDriver"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyForPassengersWithDriver", "ValidForTargetInsideVehicle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyForPassengersWithDriver", "ValidForTargetOutsideVehicle"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_SEEN_GANG_FIGHT",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_WATCH",
+          "chance_player": 0.22,
+          "chance_friend": 0.22,
+          "chance_threat": 0.22,
+          "chance_other": 0.22,
+          "min_dist_sq": 100.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk", "InvalidWhenAfraid", "NotValidInComplexScenario"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 0.78,
+          "chance_friend": 0.78,
+          "chance_threat": 0.78,
+          "chance_other": 0.78,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_FLEE",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnlyInCrosswalk", "ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidInHeli"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_SEEN_CONFRONTATION",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_WATCH",
+          "chance_player": 0.30,
+          "chance_friend": 0.30,
+          "chance_threat": 0.30,
+          "chance_other": 0.30,
+          "min_dist_sq": 36.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk", "InvalidInAnInterior", "InvalidWhenAfraid", "NotValidInComplexScenario"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 0.70,
+          "chance_friend": 0.70,
+          "chance_threat": 0.70,
+          "chance_other": 0.70,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk", "InvalidInAnInterior"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnlyInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnlyInAnInterior"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidInHeli"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_SEEN_MELEE_ACTION",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 16.0,
+          "flags": ["ValidOnFoot", "ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.0,
+          "chance_friend": 1.0,
+          "chance_threat": 0.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 225.0,
+          "flags": ["ValidOnFoot", "ValidInCar", "ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_WATCH",
+          "chance_player": 0.40,
+          "chance_friend": 0.0,
+          "chance_threat": 0.40,
+          "chance_other": 0.40,
+          "min_dist_sq": 16.0,
+          "max_dist_sq": 225.0,
+          "flags": ["ValidOnFoot", "InvalidWhenAfraid", "NotValidInComplexScenario"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.60,
+          "chance_friend": 0.0,
+          "chance_threat": 0.60,
+          "chance_other": 0.60,
+          "min_dist_sq": 16.0,
+          "max_dist_sq": 225.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 225.0,
+          "flags": ["ValidInCar", "ValidOnBicycle"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_VISIBLE_WEAPON",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_BACK_AWAY",
+          "chance_player": 0.45,
+          "chance_friend": 0.0,
+          "chance_threat": 0.50,
+          "chance_other": 0.45,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 196.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 0.35,
+          "chance_friend": 0.0,
+          "chance_threat": 0.35,
+          "chance_other": 0.35,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 196.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.20,
+          "chance_friend": 1.0,
+          "chance_threat": 0.15,
+          "chance_other": 0.20,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 196.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 196.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "GANG_RESPONSE_SHOCKING_VISIBLE_WEAPON",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_TURN_TO_FACE",
+          "chance_player": 0.55,
+          "chance_friend": 0.0,
+          "chance_threat": 0.70,
+          "chance_other": 0.55,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 225.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.45,
+          "chance_friend": 1.0,
+          "chance_threat": 0.30,
+          "chance_other": 0.45,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_GUN_AIMED_AT",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 0.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidInCar", "ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_HANDS_UP",
+          "chance_player": 0.35,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 0.25,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_GUN_AIMED_AT",
+          "chance_player": 0.65,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 0.75,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_GUN_AIMED_AT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnBicycle"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_SEEN_NICE_CAR",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_SHOCKING_NICE_CAR",
+          "chance_player": 0.60,
+          "chance_friend": 0.50,
+          "chance_threat": 0.0,
+          "chance_other": 0.10,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidInCar"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_CAR_CRASH",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_BACK_AWAY",
+          "chance_player": 0.35,
+          "chance_friend": 0.35,
+          "chance_threat": 0.35,
+          "chance_other": 0.35,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 49.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_FLEE",
+          "chance_player": 0.65,
+          "chance_friend": 0.65,
+          "chance_threat": 0.65,
+          "chance_other": 0.65,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 49.0,
+          "flags": ["ValidOnFoot"]
+        },
+        {
+          "task": "RESPONSE_TASK_FLEE",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_WATCH",
+          "chance_player": 0.30,
+          "chance_friend": 0.30,
+          "chance_threat": 0.30,
+          "chance_other": 0.30,
+          "min_dist_sq": 49.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk", "InvalidWhenAfraid", "NotValidInComplexScenario"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 0.70,
+          "chance_friend": 0.70,
+          "chance_threat": 0.70,
+          "chance_other": 0.70,
+          "min_dist_sq": 49.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnlyInCrosswalk"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidInHeli"]
+        }
+      ]
+    },
+    {
+      "file": "common/data/events.meta",
+      "op": "set_decisions",
+      "response": "DEFAULT_RESPONSE_SHOCKING_INJURED_PED",
+      "decisions": [
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidInCar", "ValidOnlyIfFriendlyWithTarget", "ValidOnlyIfSource", "InvalidIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.0,
+          "chance_friend": 1.0,
+          "chance_threat": 0.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidInCar", "ValidOnlyIfFriendlyWithTarget", "ValidOnlyIfSource"]
+        },
+        {
+          "task": "RESPONSE_TASK_THREAT",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 25.0,
+          "flags": ["ValidOnFoot", "ValidOnBicycle", "ValidOnlyIfSource", "InvalidIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 0.0,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 25.0,
+          "flags": ["ValidOnFoot", "ValidOnlyIfSourceIsInvalid"]
+        },
+        {
+          "task": "RESPONSE_TASK_FLEE",
+          "chance_player": 0.0,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 25.0,
+          "flags": ["ValidOnBicycle", "ValidOnlyIfSourceIsInvalid"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.0,
+          "chance_friend": 0.0,
+          "chance_threat": 0.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 25.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle", "ValidOnFoot", "ValidOnlyIfSourceIsInvalid"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 25.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "InvalidIfFriendlyWithTarget", "ValidOnlyIfSource"]
+        },
+        {
+          "task": "RESPONSE_TASK_FLEE",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 25.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle", "ValidOnlyIfSource", "InvalidIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_AGGRESSIVE_RUBBERNECK",
+          "chance_player": 0.20,
+          "chance_friend": 0.20,
+          "chance_threat": 0.20,
+          "chance_other": 0.20,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "InvalidIfFriendlyWithTarget", "ValidOnlyIfSource"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 0.80,
+          "chance_friend": 0.80,
+          "chance_threat": 0.80,
+          "chance_other": 0.80,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "InvalidIfFriendlyWithTarget", "ValidOnlyIfSource"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnFoot", "ValidOnlyIfSource", "ValidOnlyIfFriendlyWithTarget", "ValidOnlyIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidInCar", "ValidOnlyIfSource", "ValidOnlyIfFriendlyWithTarget", "ValidOnlyIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_SHOCKING_EVENT_HURRY_AWAY",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 25.0,
+          "flags": ["ValidOnFoot", "ValidOnlyIfSource", "ValidOnlyIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 0.0,
+          "chance_threat": 1.0,
+          "chance_other": 0.0,
+          "min_dist_sq": -1.0,
+          "max_dist_sq": 25.0,
+          "flags": ["ValidOnBicycle", "ValidOnlyIfSource", "ValidOnlyIfSourceEntityIsOtherEntity"]
+        },
+        {
+          "task": "RESPONSE_TASK_HEAD_TRACK",
+          "chance_player": 1.0,
+          "chance_friend": 1.0,
+          "chance_threat": 1.0,
+          "chance_other": 1.0,
+          "min_dist_sq": 25.0,
+          "max_dist_sq": -1.0,
+          "flags": ["ValidOnBicycle", "ValidOnlyIfSource", "ValidOnlyIfSourceEntityIsOtherEntity"]
+        }
+      ]
+    }
+  ]
+}

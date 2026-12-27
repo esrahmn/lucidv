@@ -222,6 +222,12 @@
       "archive": "common.rpf",
       "kind": "vehicle_ai_handling",
       "domains": ["traffic"]
+    },
+    {
+      "path": "common/data/events.meta",
+      "archive": "update/update.rpf",
+      "kind": "events_meta",
+      "domains": ["npc", "gangs", "traffic"]
     }
   ]
 }

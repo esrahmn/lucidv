@@ -28,6 +28,7 @@ from patchers import (
     apply_agitated_responses_edit,
     apply_agitated_triggers_edit,
     apply_combatbehaviour_edit,
+    apply_events_edit,
     apply_loadouts_edit,
     apply_modelsets_edit,
     apply_pedperception_edit,
@@ -85,6 +86,7 @@ XML_TARGET_KINDS = frozenset(
         "modelsets_meta",
         "scenarios_meta",
         "vehicle_ai_handling",
+        "events_meta",
     }
 )
 
@@ -102,6 +104,7 @@ TEXT_PATCHERS = {
     "scenarios_meta": apply_scenarios_edit,
     "relationships": apply_relationships_edit,
     "vehicle_ai_handling": apply_vehicle_ai_handling_edit,
+    "events_meta": apply_events_edit,
 }
 
 __all__ = [
@@ -122,6 +125,7 @@ __all__ = [
     "apply_popcycle_edit",
     "apply_relationships_edit",
     "apply_vehicle_ai_handling_edit",
+    "apply_events_edit",
 ]
 
 
