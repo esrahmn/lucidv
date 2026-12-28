@@ -1,77 +1,133 @@
 # LucidV
 
-LucidV is a lightweight visual, AI, camera, and world overhaul mod for **GTA V Legacy** (build `1.0.3788.0`). All changes are built deterministically from pure game data patches (`timecycle`, `visualsettings.dat`, metadata, and population files) with no ReShade, ENB, custom shaders, or extra GPU overhead.
+**An immersive, pure data-driven world overhaul mod for GTA V Legacy (`1.0.3788.0`).**
 
-## What's included
+![GTA V Legacy](https://img.shields.io/badge/GTA%20V%20Legacy-1.0.3788.0-2ea44f?style=flat-square)
+![Architecture](https://img.shields.io/badge/Architecture-Pure%20Data--Driven-0969da?style=flat-square)
+![Delivery](https://img.shields.io/badge/Delivery-Overlay--Only%20(mods%2F)-6f42c1?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-Automated%20Unittest-2ea44f?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
-- **24-hour lighting & weather overhaul:** unified color, sky, and exposure balance across all 10 daily weathers (`w_*.xml`, `timecycle_mods_*.xml`, `visualsettings.dat`) — crisp cool-neutral mornings, clean cool-white midday with controlled bloom bleed, pink golden hour with glossy vehicle reflections and smooth sun aura, and deep navy-blue nights with brighter street and vehicle lamp coronas.
-- **AI & NPC behavior:** rebalanced civilian and gang bravery (`pedpersonality.ymt`), combat behavior (`combatbehaviour.meta`), weapon loadouts (`loadouts.meta`), agitated confront responses (`agitatedresponses.meta`), and widened human perception ranges (`pedperception.meta`).
-- **World activity & population:** 24-hour Davis Ballas scenario points (`davis.ymt`) and the original gang-zone population values (`popcycle.dat`).
-- **First-person vehicle camera:** raised eye height (`+0.03 m`) and `-3°` pitch across 125 standard vehicles (`cameras.ymt`) for cleaner road visibility.
+LucidV transforms Los Santos into a more cohesive, reactive, and atmospheric city — covering 24-hour lighting, ambient gang turf life, traffic flow, NPC incident reactions, weapon feel, and driving camera framing — built **deterministically from vanilla game data patches** with **no ReShade, ENB, custom shaders, `.ymap` map hacks, or runtime script overhead**.
 
-## Repository layout
+## Design Philosophy
 
-- `vanilla/` — read-only extraction of original files from the game's root archives (ignored by Git).
-- `baseline/` — snapshots of pre-existing overlay files for targets that must build on top of other mods (ignored by Git). Created automatically by `scripts/extract_vanilla.py` when missing.
-- `src/` — generated files grouped by archive directory (`src/update.rpf/`, `src/common.rpf/`, `src/x64a.rpf/`) mirroring each archive's internal folder structure. Rebuilt deterministically from `vanilla/` (or the target's base snapshot) plus active patches.
-- `systems/` — domain guides (`visuals`, `gangs`, `npc`, `population`) documenting target ownership, cross-domain invariants, and feature verification status.
-- `scripts/` — Python utilities for extraction, patching (`scripts/patchers/`), building, installation, verification, rollback, and screenshot analysis, plus `scripts/targets.json` and `scripts/compatibility.json`.
-- `scripts/patches/` — one JSON patch file per iteration. The format is documented in `scripts/patches/README.md`. Superseded patches are kept under `scripts/patches/superseded/`.
-- `tests/` — automated `unittest` suite covering patchers, archive-aware target identity, manifest contracts, verification/rollback behavior, and build determinism.
+- **Cinematic Realism:** Grounded in believable behavior, yet tuned so street encounters, lighting, and neighborhood presence feel dramatic and alive rather than sterile or arcade-like.
+- **Adaptive World Pacing:** Traffic density, vehicle mix, ambient hangouts, and lighting shift organically by district, time of day, and weather instead of running at flat intensity everywhere.
+- **Lightweight & Transparent:** Every change is expressed as a versioned, auditable JSON patch applied on top of vanilla files and installed cleanly into `mods/` with automatic checkpoints and one-command rollback.
 
-## Requirements
+## World Systems
 
-- GTA V Legacy via Steam/Proton, build `1.0.3788.0`.
+Each domain guide under `systems/` tracks exact managed targets, technical invariants, and current verification status (`RESEARCH` / `IMPLEMENTATION` / `VERIFIED`):
+
+| Domain | Scope | Guide |
+|---|---|---|
+| **Visuals & Atmosphere** | 24-hour lighting & weather across all daily weathers (`w_*.xml`, `timecycle_mods_*.xml`, `visualsettings.dat`), night & rainy-night road/headlight illumination, and raised first-person vehicle camera framing (`cameras.ymt`). | [systems/visuals](systems/visuals/README.md) |
+| **Activities & Turf** | Vanilla-based faction vehicle/ped model sets, scenario catalog (`scenarios.meta`), and native RSC7 `parMeta` scenario region patching (`scenario/*.ymt`) for parked gang rides and adaptive neighborhood hangouts. | [systems/activities](systems/activities/README.md) |
+| **Traffic** | Smoother AI braking and shallow-curve cornering (`vehicleaihandlinginfo.meta`) paired with adaptive 24-hour Los Santos district traffic rhythms and modern vehicle composition (`popcycle.dat`). | [systems/traffic](systems/traffic/README.md) |
+| **NPC & Events** | Natural-realistic agitation triggers & confrontation pacing (`agitatedtriggers.meta`, `agitatedresponses.meta`), balanced firearm feel (`weapons.meta`), and grounded driver/onlooker incident reactions (`events.meta`). | [systems/npc](systems/npc/README.md) |
+| **Gangs & Factions** | Anti-brawl firearm loadouts & tactical combat tuning (`loadouts.meta`, `combatbehaviour.meta`, `pedpersonality.ymt`, `pedperception.meta`) alongside organic inter-gang neutrality and faction relations (`relationships.dat`). | [systems/gangs](systems/gangs/README.md) |
+| **Population** | District-aware pedestrian, scenario, and parked-vehicle budgets (`popcycle.dat`) balanced for Los Santos gang hubs, urban corridors, and iGPU-friendly streaming stability. | [systems/population](systems/population/README.md) |
+
+## Quick Start (Installation)
+
+### Requirements
+
+- **GTA V Legacy** (Steam / Proton), build `1.0.3788.0`.
+- `python3` (standard library only for build/install/verify; `numpy` + `Pillow` only if using `scripts/analyze_screenshots.py`).
 - `rage` and `openrage-cli` available on `PATH`.
-- `python3`.
-- `numpy` and `Pillow` for `scripts/analyze_screenshots.py`.
-- `GTAV_PATH` environment variable (optional; defaults to the standard Steam library path). In fish:
+- Optional `GTAV_PATH` environment variable (defaults to the standard Steam library path). In `fish`:
 
   ```fish
-  set -gx GTAV_PATH /path/to/Grand Theft Auto V
+  set -gx GTAV_PATH "/path/to/Grand Theft Auto V"
   ```
 
-## Extract vanilla files
+### Install in 3 Commands
 
 ```fish
+# 1. Extract clean read-only vanilla base files from root RPFs (never touches mods/)
 python3 scripts/extract_vanilla.py
+
+# 2. Build all managed targets from vanilla + active patches and install into mods/
+#    (automatically creates a rollback checkpoint under ~/gtav-checkpoints/ and verifies hashes + RPF integrity)
+python3 scripts/install.py
+
+# 3. Verify installed hashes and archive health at any time
+python3 scripts/verify.py
 ```
 
-The script reads `$GTAV_PATH/update/update.rpf` and `$GTAV_PATH/common.rpf`, not archives under `mods/`. It is idempotent: running it again refreshes `vanilla/` from the game's root archives.
-
-## Patch workflow
-
-All value changes are stored as JSON patches in `scripts/patches/`. `src/` is always rebuilt from `vanilla/` plus active patches, so the build is deterministic and idempotent.
+### Partial Installs & Rollback
 
 ```fish
-python3 scripts/build_src.py                      # vanilla/baseline + patches -> src/<archive>/
-python3 scripts/install.py                        # checkpoint + put into mods + verify
+# Install only specific target(s)
 python3 scripts/install.py --only update.rpf/common/data/timecycle/w_clear.xml
-python3 scripts/verify.py                         # check effective hashes + archive integrity
-python3 scripts/rollback.py                       # restore all targets to baseline (vanilla or overlay)
-python3 scripts/install.py --through iter-024     # test an earlier iteration state
-python3 scripts/install.py                        # return to the latest state
+
+# Test an earlier patch milestone
+python3 scripts/install.py --through iter-NNN
+
+# Restore all managed targets back to their pre-LucidV baseline (with automatic checkpoint)
+python3 scripts/rollback.py
 ```
 
-`install.py` and `rollback.py` automatically create a checkpoint under `~/gtav-checkpoints/` before writing. Only targets listed in `scripts/targets.json` are modified. Existing overlay archives (`mods/update/update.rpf`, `mods/common.rpf`) are updated in place through `openrage-cli put` and are never replaced wholesale.
+`install.py` and `rollback.py` update overlay archives (`mods/update/update.rpf`, `mods/common.rpf`, `mods/x64a.rpf`) in place via `openrage-cli put` — only targets declared in `scripts/targets.json` are ever touched.
 
-## Screenshot analysis
+## Architecture & Developer Workflow
 
-`scripts/analyze_screenshots.py` reports objective luminance, clipping, saturation, and warm/cool balance metrics for screenshots (defaults to all PNG files under `screenshots/`):
+### Repository Layout
+
+```text
+lucidv/
+├── systems/                 # Domain guides (activities, gangs, npc, population, traffic, visuals)
+├── scripts/
+│   ├── targets.json         # Manifest of archive-scoped targets (update.rpf, common.rpf, x64a.rpf)
+│   ├── compatibility.json   # Known third-party overlay boundaries & shared files
+│   ├── patchers/            # Modular XML, text-table, traffic, events, and modelset patchers
+│   ├── patches/             # Chronological JSON patches + superseded/ archive
+│   ├── cameras_pso.py       # In-place binary PSO patcher for cameras.ymt (recomputes CHKS)
+│   ├── pedpersonality_pso.py# In-place binary PSO patcher for pedpersonality.ymt
+│   ├── scenario_ymt.py      # Native RSC7 parMeta patcher (in-place + single-page append_points)
+│   ├── build_src.py         # Deterministic builder: vanilla/baseline + patches -> src/<archive>/
+│   ├── install.py           # Checkpoint + overlay installer + post-install verifier
+│   ├── verify.py            # Effective hash + deep RPF integrity verification
+│   └── rollback.py          # Restores all targets to baseline
+├── src/                     # Deterministic build output grouped by archive (src/update.rpf/, common.rpf/, x64a.rpf/)
+├── tests/                   # Automated unittest suite (patchers, binary round-trips, manifests, rollback)
+├── docs/                    # Historical notes and technical references
+├── vanilla/                 # Local read-only extraction of root game files (gitignored)
+└── baseline/                # Local snapshots for overlay-held targets (gitignored)
+```
+
+### Build & Test Locally (Offline)
+
+```fish
+# Rebuild src/<archive>/ deterministically without touching the game installation
+python3 scripts/build_src.py
+
+# Run the full automated test suite
+python3 -m unittest discover -s tests -v
+```
+
+### Screenshot Analysis Tool
+
+`scripts/analyze_screenshots.py` computes objective luminance, highlight clipping, saturation, and warm/cool balance metrics for timecycle tuning:
 
 ```fish
 python3 scripts/analyze_screenshots.py
-python3 scripts/analyze_screenshots.py screenshots/lucidv/lucidv_12.00after.png
+python3 scripts/analyze_screenshots.py path/to/screenshot.png
 ```
 
-## Compatibility and limitations
+## Roadmap
 
-- LucidV targets GTA V Legacy build `1.0.3788.0`. Other game builds are not confirmed.
-- Changes are delivered as an overlay under `mods/`. Only targets listed in `scripts/targets.json` are modified.
-- Existing overlay files are used as the base for selected gameplay targets so compatible pre-existing changes can be preserved. The `loadouts.meta` and `agitatedresponses.meta` patches are built from vanilla root archive files; conflicting third-party edits may need to be removed or reapplied.
-- The current tooling edits existing game data. It does not add shader injectors, ReShade, ENB, RTGI, replacement textures, or extra render passes.
-- Ambient gang reaction to dead peds is bounded by the game's AI trigger behavior. `BF_WillScanForDeadPeds` and wider human perception make gang peds scan and notice dead peds more readily, but in testing they still require a trigger (such as being shot at or drawn into combat) before reacting to nearby bodies; this was not solved with metadata alone.
-- Results and compatibility can vary. The project is a work in progress, and changes may have bugs or unintended effects. Back up the game files and review the patch notes before installing.
+- **Citywide Turf & Scenario Expansion:** Expand adaptive native gang and ambient scenarios across Los Santos districts (migrating remaining overlay-held scenario regions onto clean vanilla).
+- **Police & World Ecosystem:** Evaluate data-driven law-enforcement escalation, ambient patrols, and dispatch pacing under Cinematic Realism.
+- **Showcase Media:** Add dedicated before/after visual and neighborhood showcase screenshots.
+
+## Compatibility & Limitations
+
+- **Game Build:** Tested on **GTA V Legacy `1.0.3788.0`** (Steam/Proton on Linux). Other game builds are not confirmed.
+- **Overlay Delivery:** All managed targets are written into `mods/`. Targets are built cleanly from vanilla root archives unless explicitly marked as an overlay hold in `scripts/targets.json`.
+- **Pure Data-Driven Scope:** LucidV does not inject shaders, ReShade, ENB, RTGI, replacement textures, or runtime scripts. Behaviors hardcoded in `GTA5.exe` (such as spontaneous lane-change heuristics, leader-follower vehicle convoys, or ambient gang reactions to corpses without a combat trigger) remain bounded by the engine.
+- **Work in Progress:** Back up your game files and inspect the domain guides under `systems/` before installing alongside other gameplay or visual mods.
 
 ## License
 
