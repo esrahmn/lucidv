@@ -40,6 +40,7 @@ from patchers import (
     apply_vehicle_ai_handling_edit,
     apply_visualsettings_edit,
     apply_weapons_edit,
+    apply_weather_xml_edit,
     split_ending,
     value_to_str,
 )
@@ -87,6 +88,7 @@ XML_TARGET_KINDS = frozenset(
         "scenarios_meta",
         "vehicle_ai_handling",
         "events_meta",
+        "weather_xml",
     }
 )
 
@@ -105,6 +107,7 @@ TEXT_PATCHERS = {
     "relationships": apply_relationships_edit,
     "vehicle_ai_handling": apply_vehicle_ai_handling_edit,
     "events_meta": apply_events_edit,
+    "weather_xml": apply_weather_xml_edit,
 }
 
 __all__ = [

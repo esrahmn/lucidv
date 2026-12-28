@@ -739,6 +739,88 @@ class TestTextAndXmlPatchers(unittest.TestCase):
         self.assertIn("GANG_1\r\n\tRespect GANG_1\r\n\tHate GANG_2\r\n", joined)
         self.assertIn("GANG_2\r\n\tRespect GANG_2\r\n\tHate GANG_1\r\n", joined)
 
+        lib.apply_relationships_edit(
+            lines,
+            {
+                "op": "remove_mutual_acquaintance",
+                "relation": "Hate",
+                "groups": ["GANG_1", "GANG_2"],
+            },
+        )
+        self.assertNotIn("Hate GANG_", "".join(lines))
+
+    def test_weather_xml_set_cycle_entries_and_type_fields(self) -> None:
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>\r\n',
+            "<CContentsOfWeatherXmlFile>\r\n",
+            "  <WeatherTypes>\r\n",
+            "    <Item>\r\n",
+            "      <Name>EXTRASUNNY</Name>\r\n",
+            '      <WindMax value="1.0"/>\r\n',
+            "    </Item>\r\n",
+            "    <Item>\r\n",
+            "      <Name>SMOG</Name>\r\n",
+            '      <WindMax value="0.7"/>\r\n',
+            "    </Item>\r\n",
+            "    <Item>\r\n",
+            "      <Name>RAIN</Name>\r\n",
+            '      <OceanWaveAmplitude value="2.030000"/>\r\n',
+            '      <Lightning value="false"/>\r\n',
+            "    </Item>\r\n",
+            "  </WeatherTypes>\r\n",
+            "  <WeatherCycles>\r\n",
+            "    <Item>\r\n",
+            "      <CycleName>SMOG</CycleName>\r\n",
+            '      <TimeMult value="4"/>\r\n',
+            "    </Item>\r\n",
+            "    <Item>\r\n",
+            "      <CycleName>EXTRASUNNY</CycleName>\r\n",
+            '      <TimeMult value="1"/>\r\n',
+            "    </Item>\r\n",
+            "  </WeatherCycles>\r\n",
+            "</CContentsOfWeatherXmlFile>\r\n",
+        ]
+        lib.apply_weather_xml_edit(
+            lines,
+            {
+                "op": "set_cycle_entries",
+                "entries": [
+                    {"index": 0, "expected_from": "SMOG", "cycle_name": "EXTRASUNNY", "time_mult": 2},
+                    {"index": 1, "expected_from": "EXTRASUNNY", "cycle_name": "RAIN", "time_mult": 3},
+                ],
+            },
+        )
+        lib.apply_weather_xml_edit(
+            lines,
+            {
+                "op": "set_weather_type_fields",
+                "weather": "RAIN",
+                "fields": {"OceanWaveAmplitude": 3.5, "Lightning": True},
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn("<CycleName>EXTRASUNNY</CycleName>\r\n      <TimeMult value=\"2\"/>", joined)
+        self.assertIn("<CycleName>RAIN</CycleName>\r\n      <TimeMult value=\"3\"/>", joined)
+        self.assertIn('<OceanWaveAmplitude value="3.5"/>', joined)
+        self.assertIn('<Lightning value="true"/>', joined)
+
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_weather_xml_edit(
+                lines,
+                {
+                    "op": "set_cycle_entries",
+                    "entries": [{"index": 0, "expected_from": "SMOG", "cycle_name": "RAIN"}],
+                },
+            )
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_weather_xml_edit(
+                lines,
+                {
+                    "op": "set_cycle_entries",
+                    "entries": [{"index": 0, "cycle_name": "NOT_A_WEATHER"}],
+                },
+            )
+
 
 class TestBinaryPatchers(unittest.TestCase):
     def test_cameras_pso_in_place_and_checksum(self) -> None:

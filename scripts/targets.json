@@ -234,6 +234,12 @@
       "archive": "update/update.rpf",
       "kind": "events_meta",
       "domains": ["npc", "gangs", "traffic"]
+    },
+    {
+      "path": "common/data/levels/gta5/weather.xml",
+      "archive": "update/update.rpf",
+      "kind": "weather_xml",
+      "domains": ["visuals", "environment"]
     }
   ]
 }

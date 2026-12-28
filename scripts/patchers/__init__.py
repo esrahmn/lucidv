@@ -15,6 +15,7 @@ from .text_tables import apply_popcycle_edit, apply_relationships_edit
 from .timecycle import apply_tcmods_edit, apply_timecycle_edit
 from .traffic import apply_vehicle_ai_handling_edit
 from .visualsettings import apply_visualsettings_edit
+from .weather import apply_weather_xml_edit
 
 __all__ = [
     "LucidVError",
@@ -35,4 +36,5 @@ __all__ = [
     "apply_relationships_edit",
     "apply_vehicle_ai_handling_edit",
     "apply_events_edit",
+    "apply_weather_xml_edit",
 ]
