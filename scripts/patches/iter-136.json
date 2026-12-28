@@ -1,0 +1,55 @@
+{
+  "id": "iter-136",
+  "description": "Rebalance LOWRIDERS_MODDED_FAMILY probabilities so the clean classic additions primo2 and blade are no longer the rarest entries while the two Tornado variants stop dominating the set: raise primo2 and blade to 1.0, lower the three remaining vanilla lowriders to 0.8, and lower TORNADO/tornado2 to 0.5 each.",
+  "edits": [
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "primo2",
+      "probability": 1.0
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "blade",
+      "probability": 1.0
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "buccaneer",
+      "probability": 0.8
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "MANANA",
+      "probability": 0.8
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "PEYOTE",
+      "probability": 0.8
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "TORNADO",
+      "probability": 0.5
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "tornado2",
+      "probability": 0.5
+    }
+  ]
+}

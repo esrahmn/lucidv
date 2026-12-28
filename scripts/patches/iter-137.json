@@ -1,0 +1,41 @@
+{
+  "id": "iter-137",
+  "description": "Further rebalance LOWRIDERS_MODDED_FAMILY so primo2 and blade are the clear anchors of the Families lowrider pool: keep both at 1.0, lower buccaneer/MANANA/PEYOTE from 0.8 to 0.6, and lower TORNADO/tornado2 from 0.5 to 0.3 (primo2 and blade now ~22.7% each).",
+  "edits": [
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "buccaneer",
+      "probability": 0.6
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "MANANA",
+      "probability": 0.6
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "PEYOTE",
+      "probability": 0.6
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "TORNADO",
+      "probability": 0.3
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "set_model_fields",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "model": "tornado2",
+      "probability": 0.3
+    }
+  ]
+}

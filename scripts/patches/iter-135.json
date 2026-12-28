@@ -1,0 +1,65 @@
+{
+  "id": "iter-135",
+  "description": "Replace the rusty EMPEROR and VOODOO2 additions in vanilla LOWRIDERS_MODDED_FAMILY with clean classic cars primo2 (Albany Primo Custom) and blade (Vapid Blade), keeping the Families green palette and forcing tint 1 with CantUse extras. Blade reuses the vanilla HIPSTER_DLC_MODDED_1 accessory preset; primo2 uses verified exterior mod indices from its vanilla 114_primo2_modkit.",
+  "edits": [
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "remove_models",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "models": [
+        "EMPEROR",
+        "VOODOO2"
+      ]
+    },
+    {
+      "file": "common/data/ai/vehiclemodelsets.meta",
+      "op": "add_models",
+      "modelset": "LOWRIDERS_MODDED_FAMILY",
+      "models": [
+        {
+          "name": "primo2",
+          "probability": 0.8,
+          "variations": {
+            "color1": 53,
+            "color2": 0,
+            "color3": 52,
+            "color4": 156,
+            "window_tint": 1,
+            "extras": "CantUse",
+            "mods": [
+              { "type": "VMT_BUMPER_F", "index": 0 },
+              { "type": "VMT_BUMPER_R", "index": 0 },
+              { "type": "VMT_GRILL", "index": 0 },
+              { "type": "VMT_EXHAUST", "index": 0 },
+              { "type": "VMT_SPOILER", "index": 0 },
+              { "type": "VMT_SKIRT", "index": 0 },
+              { "type": "VMT_BONNET", "index": 2 }
+            ]
+          }
+        },
+        {
+          "name": "blade",
+          "probability": 0.7,
+          "variations": {
+            "color1": 53,
+            "color2": 0,
+            "color3": 52,
+            "color4": 156,
+            "window_tint": 1,
+            "extras": "CantUse",
+            "mods": [
+              { "type": "VMT_BUMPER_F", "index": 0 },
+              { "type": "VMT_BUMPER_R", "index": 0 },
+              { "type": "VMT_EXHAUST", "index": 0 },
+              { "type": "VMT_WHEELS", "index": 8 },
+              { "type": "VMT_SUSPENSION", "index": 0 },
+              { "type": "VMT_BONNET", "index": 3 },
+              { "type": "VMT_SPOILER", "index": 1 },
+              { "type": "VMT_CHASSIS", "index": 0 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

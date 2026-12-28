@@ -548,6 +548,198 @@ class TestTextAndXmlPatchers(unittest.TestCase):
                 {"op": "create_modelset", "modelset": "BIKER_GANG", "models": [{"name": "pcj"}]},
             )
 
+    def test_modelsets_update_fields_remove_and_clone(self) -> None:
+        lines = [
+            '<?xml version="1.0" encoding="UTF-8"?>\r\n',
+            "<CAmbientModelSets>\r\n",
+            "  <ModelSets>\r\n",
+            '    <Item type="CAmbientModelSet">\r\n',
+            "      <Name>CARS_GANG</Name>\r\n",
+            "      <Models>\r\n",
+            "        <Item>\r\n",
+            "          <Name>buccaneer</Name>\r\n",
+            '          <Variations type="NULL" />\r\n',
+            '          <Probability value="1.000000" />\r\n',
+            "        </Item>\r\n",
+            "        <Item>\r\n",
+            "          <Name>tornado2</Name>\r\n",
+            '          <Variations type="CAmbientVehicleModelVariations">\r\n',
+            '            <BodyColour1 value="3" />\r\n',
+            '            <Mods />\r\n',
+            "          </Variations>\r\n",
+            '          <Probability value="0.800000" />\r\n',
+            "        </Item>\r\n",
+            "        <Item>\r\n",
+            "          <Name>tornado2</Name>\r\n",
+            '          <Variations type="NULL" />\r\n',
+            '          <Probability value="0.900000" />\r\n',
+            "        </Item>\r\n",
+            "        <Item>\r\n",
+            "          <Name>BUFFALO</Name>\r\n",
+            '          <Variations type="NULL" />\r\n',
+            '          <Probability value="1.000000" />\r\n',
+            "        </Item>\r\n",
+            "      </Models>\r\n",
+            "    </Item>\r\n",
+            '    <Item type="CAmbientModelSet">\r\n',
+            "      <Name>BMX</Name>\r\n",
+            "      <Models>\r\n",
+            "        <Item>\r\n",
+            "          <Name>BMX</Name>\r\n",
+            '          <Variations type="NULL" />\r\n',
+            '          <Probability value="1.000000" />\r\n',
+            "        </Item>\r\n",
+            "      </Models>\r\n",
+            "    </Item>\r\n",
+            "  </ModelSets>\r\n",
+            "</CAmbientModelSets>\r\n",
+        ]
+
+        # Clone must rename only the set-level Name, not a same-named model.
+        lib.apply_modelsets_edit(
+            lines,
+            {"op": "clone_modelset", "from": "BMX", "modelset": "BMX_CUSTOM"},
+        )
+        joined = "".join(lines)
+        # Original set + model = 2, plus cloned model (set renamed) = 3.
+        self.assertEqual(joined.count("<Name>BMX</Name>"), 3)
+        self.assertIn("<Name>BMX_CUSTOM</Name>", joined)
+        self.assertEqual(joined.count("<Name>tornado2</Name>"), 2)
+        lib._validate_xml_lines(lines, "vehiclemodelsets.meta")
+
+        # Update an existing model's probability and full variations block.
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "set_model_fields",
+                "modelset": "CARS_GANG",
+                "model": "buccaneer",
+                "probability": 0.6,
+                "variations": {
+                    "color1": 12,
+                    "color2": 4,
+                    "window_tint": 1,
+                    "extras": {"1": "CantUse", "extra3": "CantUse"},
+                    "mods": [
+                        {"type": "VMT_WHEELS", "index": 7},
+                        {"type": "VMT_SUSPENSION", "index": 3},
+                    ],
+                },
+            },
+        )
+        joined = "".join(lines)
+        self.assertIn('<BodyColour1 value="12" />', joined)
+        self.assertIn('<BodyColour2 value="4" />', joined)
+        self.assertIn('<Probability value="0.600000" />', joined)
+        self.assertIn("<ModType>VMT_WHEELS</ModType>", joined)
+        self.assertIn('<ModIndex value="7" />', joined)
+        self.assertIn("<Extra1>CantUse</Extra1>", joined)
+        self.assertIn("<Extra2>Either</Extra2>", joined)
+        self.assertIn("<Extra3>CantUse</Extra3>", joined)
+
+        # Null variations is supported, and duplicate names require occurrence.
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "set_model_fields",
+                "modelset": "CARS_GANG",
+                "model": "tornado2",
+                "occurrence": 1,
+                "variations": None,
+            },
+        )
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {
+                    "op": "set_model_fields",
+                    "modelset": "CARS_GANG",
+                    "model": "tornado2",
+                    "probability": 0.5,
+                },
+            )
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "set_model_fields",
+                "modelset": "CARS_GANG",
+                "model": "tornado2",
+                "occurrence": 2,
+                "probability": 0.5,
+            },
+        )
+        joined = "".join(lines)
+        self.assertEqual(joined.count('<Probability value="0.500000" />'), 1)
+        self.assertIn('<Probability value="0.800000" />', joined)
+        # Only buccaneer still carries rich variations; both tornado2 entries
+        # use NULL variations now.
+        self.assertEqual(joined.count('type="CAmbientVehicleModelVariations"'), 1)
+
+        # Remove one duplicate occurrence, then a whole named model.
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "remove_models",
+                "modelset": "CARS_GANG",
+                "models": [{"name": "tornado2", "occurrence": 1}, "BUFFALO"],
+            },
+        )
+        joined = "".join(lines)
+        self.assertEqual(joined.count("<Name>tornado2</Name>"), 1)
+        self.assertNotIn("<Name>BUFFALO</Name>", joined)
+        self.assertIn("<Name>buccaneer</Name>", joined)
+
+        # New models can also carry explicit mods in variations.
+        lib.apply_modelsets_edit(
+            lines,
+            {
+                "op": "create_modelset",
+                "modelset": "TEST_SET",
+                "models": [
+                    {
+                        "name": "sultan",
+                        "variations": {
+                            "color1": 0,
+                            "mods": [{"type": "VMT_GRILL", "index": 0}],
+                        },
+                    }
+                ],
+            },
+        )
+        lib._validate_xml_lines(lines, "vehiclemodelsets.meta")
+
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {"op": "clone_modelset", "from": "BMX", "modelset": "TEST_SET"},
+            )
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {"op": "remove_models", "modelset": "BMX_CUSTOM", "models": ["BMX"]},
+            )
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {
+                    "op": "set_model_fields",
+                    "modelset": "CARS_GANG",
+                    "model": "buccaneer",
+                    "variations": {
+                        "mods": [{"type": "VMT_NOT_REAL", "index": 1}]
+                    },
+                },
+            )
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_modelsets_edit(
+                lines,
+                {
+                    "op": "set_model_fields",
+                    "modelset": "CARS_GANG",
+                    "model": "buccaneer",
+                },
+            )
+
     def test_scenarios_clone_and_set_fields(self) -> None:
         lines = [
             '\ufeff<?xml version="1.0" encoding="UTF-8"?>\r\n',

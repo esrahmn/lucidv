@@ -41,63 +41,170 @@ def _detect_ending(lines: list[str]) -> str:
     return "\r\n"
 
 
-def _render_model_item(spec: dict[str, Any], ending: str) -> list[str]:
+_ALLOWED_MOD_TYPES = frozenset(
+    {
+        "VMT_BONNET",
+        "VMT_BUMPER_F",
+        "VMT_BUMPER_R",
+        "VMT_CHASSIS",
+        "VMT_EXHAUST",
+        "VMT_GRILL",
+        "VMT_ROOF",
+        "VMT_SKIRT",
+        "VMT_SPOILER",
+        "VMT_SUSPENSION",
+        "VMT_WHEELS",
+        "VMT_WING_L",
+        "VMT_WING_R",
+    }
+)
+_EXTRA_MODES = ("Either", "CantUse")
+
+
+def _as_int(value: Any, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise LucidVError(f"modelsets: {label} must be an integer, got {value!r}")
+    return value
+
+
+def _validate_probability(value: Any, name: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        raise LucidVError(f"modelsets: invalid probability for {name!r}: {value!r}")
+    return float(value)
+
+
+def _render_mods_block(
+    mods_raw: Any, mods_indent: str, ending: str
+) -> list[str]:
+    if mods_raw is None:
+        mods_raw = []
+    if not isinstance(mods_raw, list):
+        raise LucidVError("modelsets: 'variations.mods' must be a list")
+    if not mods_raw:
+        return [f"{mods_indent}<Mods />{ending}"]
+    item_indent = mods_indent + "  "
+    field_indent = item_indent + "  "
+    out = [f"{mods_indent}<Mods>{ending}"]
+    for idx, spec in enumerate(mods_raw):
+        if not isinstance(spec, dict):
+            raise LucidVError(f"modelsets: variations.mods[{idx}] must be an object")
+        mod_type = spec.get("type")
+        if not isinstance(mod_type, str) or mod_type not in _ALLOWED_MOD_TYPES:
+            raise LucidVError(
+                f"modelsets: variations.mods[{idx}].type invalid: {mod_type!r}"
+            )
+        mod_index = _as_int(
+            spec.get("index", 0), f"variations.mods[{idx}].index"
+        )
+        if mod_index < 0:
+            raise LucidVError(
+                f"modelsets: variations.mods[{idx}].index must be >= 0"
+            )
+        out.extend(
+            [
+                f"{item_indent}<Item>{ending}",
+                f"{field_indent}<ModType>{mod_type}</ModType>{ending}",
+                f'{field_indent}<ModIndex value="{mod_index}" />{ending}',
+                f"{item_indent}</Item>{ending}",
+            ]
+        )
+    out.append(f"{mods_indent}</Mods>{ending}")
+    return out
+
+
+def _render_extra_modes(raw: Any) -> list[str]:
+    if isinstance(raw, str):
+        if raw not in _EXTRA_MODES:
+            raise LucidVError(
+                f"modelsets: invalid extras mode {raw!r} (expected 'Either' or 'CantUse')"
+            )
+        return [raw] * 10
+    if isinstance(raw, dict):
+        modes = ["Either"] * 10
+        for key, value in raw.items():
+            if isinstance(key, str):
+                if key.startswith("extra"):
+                    key = key[5:]
+                if not key.isdigit():
+                    raise LucidVError(f"modelsets: invalid extras key {key!r}")
+                extra_num = int(key)
+            else:
+                extra_num = _as_int(key, "extras key")
+            if not (1 <= extra_num <= 10):
+                raise LucidVError(
+                    f"modelsets: extras key {extra_num} out of range (1..10)"
+                )
+            if not isinstance(value, str) or value not in _EXTRA_MODES:
+                raise LucidVError(
+                    f"modelsets: invalid extras mode for extra {extra_num}: {value!r}"
+                )
+            modes[extra_num - 1] = value
+        return modes
+    raise LucidVError(
+        "modelsets: 'variations.extras' must be 'Either'/'CantUse' or an object"
+    )
+
+
+def _render_variations_block(
+    variations: Any, variations_indent: str, ending: str
+) -> list[str]:
+    if variations is None:
+        return [f'{variations_indent}<Variations type="NULL" />{ending}']
+    if not isinstance(variations, dict):
+        raise LucidVError(
+            "modelsets: 'variations' must be an object or null"
+        )
+    inner = variations_indent + "  "
+    c1 = _as_int(variations.get("color1", 0), "variations.color1")
+    c2 = _as_int(variations.get("color2", c1), "variations.color2")
+    c3 = _as_int(variations.get("color3", c1), "variations.color3")
+    c4 = _as_int(variations.get("color4", 156), "variations.color4")
+    tint = _as_int(variations.get("window_tint", 0), "variations.window_tint")
+    colour_combo = _as_int(
+        variations.get("colour_combination", -1), "variations.colour_combination"
+    )
+    livery = _as_int(variations.get("livery", -1), "variations.livery")
+    mod_kit = _as_int(variations.get("mod_kit", 0), "variations.mod_kit")
+    extras = _render_extra_modes(variations.get("extras", "Either"))
+    out = [
+        f'{variations_indent}<Variations type="CAmbientVehicleModelVariations">{ending}',
+        f'{inner}<BodyColour1 value="{c1}" />{ending}',
+        f'{inner}<BodyColour2 value="{c2}" />{ending}',
+        f'{inner}<BodyColour3 value="{c3}" />{ending}',
+        f'{inner}<BodyColour4 value="{c4}" />{ending}',
+        f'{inner}<WindowTint value="{tint}" />{ending}',
+        f'{inner}<ColourCombination value="{colour_combo}" />{ending}',
+        f'{inner}<Livery value="{livery}" />{ending}',
+        f'{inner}<ModKit value="{mod_kit}" />{ending}',
+    ]
+    out.extend(
+        _render_mods_block(variations.get("mods"), inner, ending)
+    )
+    for extra_idx, mode in enumerate(extras, 1):
+        out.append(f"{inner}<Extra{extra_idx}>{mode}</Extra{extra_idx}>{ending}")
+    out.append(f"{variations_indent}</Variations>{ending}")
+    return out
+
+
+def _render_model_item(
+    spec: dict[str, Any], ending: str, item_indent: str = "        "
+) -> list[str]:
     if not isinstance(spec, dict):
         raise LucidVError(f"modelsets: model entry must be an object: {spec!r}")
     name = spec.get("name")
     if not isinstance(name, str) or not _IDENT_RE.fullmatch(name):
         raise LucidVError(f"modelsets: invalid model name: {name!r}")
-    prob = spec.get("probability", 1.0)
-    if isinstance(prob, bool) or not isinstance(prob, (int, float)) or prob <= 0:
-        raise LucidVError(f"modelsets: invalid probability for {name!r}: {prob!r}")
-
+    prob = _validate_probability(spec.get("probability", 1.0), name)
+    child_indent = item_indent + "  "
     out = [
-        f"        <Item>{ending}",
-        f"          <Name>{name}</Name>{ending}",
+        f"{item_indent}<Item>{ending}",
+        f"{child_indent}<Name>{name}</Name>{ending}",
     ]
-    variations = spec.get("variations")
-    if variations is None:
-        out.append(f'          <Variations type="NULL" />{ending}')
-    else:
-        if not isinstance(variations, dict):
-            raise LucidVError(
-                f"modelsets: 'variations' for {name!r} must be an object or null"
-            )
-        c1 = int(variations.get("color1", 0))
-        c2 = int(variations.get("color2", c1))
-        c3 = int(variations.get("color3", c1))
-        c4 = int(variations.get("color4", 156))
-        tint = int(variations.get("window_tint", 0))
-        colour_combo = int(variations.get("colour_combination", -1))
-        livery = int(variations.get("livery", -1))
-        mod_kit = int(variations.get("mod_kit", 0))
-        extras_mode = str(variations.get("extras", "Either"))
-        if extras_mode not in ("Either", "CantUse"):
-            raise LucidVError(
-                f"modelsets: invalid extras mode {extras_mode!r} (expected 'Either' or 'CantUse')"
-            )
-        out.extend(
-            [
-                f'          <Variations type="CAmbientVehicleModelVariations">{ending}',
-                f'            <BodyColour1 value="{c1}" />{ending}',
-                f'            <BodyColour2 value="{c2}" />{ending}',
-                f'            <BodyColour3 value="{c3}" />{ending}',
-                f'            <BodyColour4 value="{c4}" />{ending}',
-                f'            <WindowTint value="{tint}" />{ending}',
-                f'            <ColourCombination value="{colour_combo}" />{ending}',
-                f'            <Livery value="{livery}" />{ending}',
-                f'            <ModKit value="{mod_kit}" />{ending}',
-                f"            <Mods />{ending}",
-            ]
-        )
-        for extra_idx in range(1, 11):
-            out.append(
-                f"            <Extra{extra_idx}>{extras_mode}</Extra{extra_idx}>{ending}"
-            )
-        out.append(f"          </Variations>{ending}")
-
-    out.append(f'          <Probability value="{float(prob):.6f}" />{ending}')
-    out.append(f"        </Item>{ending}")
+    out.extend(
+        _render_variations_block(spec.get("variations"), child_indent, ending)
+    )
+    out.append(f'{child_indent}<Probability value="{prob:.6f}" />{ending}')
+    out.append(f"{item_indent}</Item>{ending}")
     return out
 
 
@@ -130,6 +237,120 @@ def _find_modelset_span(lines: list[str], set_name: str) -> tuple[int, int] | No
     return matches[0] if matches else None
 
 
+def _find_model_item_spans(lines: list[str], set_start: int, set_end: int) -> list[dict[str, Any]]:
+    models_open = next(
+        (i for i in range(set_start + 1, set_end) if lines[i].strip() == "<Models>"),
+        None,
+    )
+    if models_open is None:
+        raise LucidVError("modelsets: model set missing '<Models>' opening tag")
+    models_close = next(
+        (i for i in range(models_open + 1, set_end) if lines[i].strip() == "</Models>"),
+        None,
+    )
+    if models_close is None:
+        raise LucidVError("modelsets: model set missing '</Models>' closing tag")
+
+    raw_items: list[dict[str, Any]] = []
+    depth = 0
+    item_start: int | None = None
+    item_indent = ""
+    for idx in range(models_open + 1, models_close):
+        stripped = lines[idx].strip()
+        if depth == 0:
+            if stripped == "<Item>" or (stripped.startswith("<Item ") and not stripped.endswith("/>")):
+                item_start = idx
+                item_indent = lines[idx][: len(lines[idx]) - len(lines[idx].lstrip())]
+                depth = 1
+        else:
+            if stripped == "<Item>" or (stripped.startswith("<Item ") and not stripped.endswith("/>")):
+                depth += 1
+            elif stripped == "</Item>":
+                depth -= 1
+                if depth == 0:
+                    assert item_start is not None
+                    raw_items.append(
+                        {"start": item_start, "end": idx, "indent": item_indent}
+                    )
+                    item_start = None
+    if depth != 0:
+        raise LucidVError("modelsets: unclosed model <Item> block")
+
+    entries: list[dict[str, Any]] = []
+    for rec in raw_items:
+        start, end = rec["start"], rec["end"]
+        name: str | None = None
+        prob_idx: int | None = None
+        var_start: int | None = None
+        var_end: int | None = None
+        var_indent: str | None = None
+        for idx in range(start + 1, end):
+            body, _ = split_ending(lines[idx])
+            stripped = body.strip()
+            if name is None and stripped.startswith("<Name>") and stripped.endswith("</Name>"):
+                name = stripped[6:-7].strip()
+            elif prob_idx is None and stripped.startswith("<Probability") and stripped.endswith("/>"):
+                prob_idx = idx
+            elif var_start is None and stripped.startswith("<Variations"):
+                var_start = idx
+                var_indent = body[: len(body) - len(body.lstrip())]
+                if stripped.endswith("/>"):
+                    var_end = idx
+                else:
+                    for close_i in range(idx + 1, end):
+                        if lines[close_i].strip() == "</Variations>":
+                            var_end = close_i
+                            break
+                    if var_end is None:
+                        raise LucidVError("modelsets: unclosed <Variations> block")
+        if name is None:
+            raise LucidVError("modelsets: model item missing <Name>")
+        if prob_idx is None:
+            raise LucidVError(f"modelsets: model {name!r} missing <Probability>")
+        if var_start is None or var_end is None:
+            raise LucidVError(f"modelsets: model {name!r} missing <Variations>")
+        entries.append(
+            {
+                "start": start,
+                "end": end,
+                "indent": rec["indent"],
+                "name": name,
+                "prob_idx": prob_idx,
+                "var_start": var_start,
+                "var_end": var_end,
+                "var_indent": var_indent,
+            }
+        )
+    return entries
+
+
+def _select_model_entry(
+    entries: list[dict[str, Any]],
+    modelset: str,
+    model: str,
+    occurrence: Any,
+) -> dict[str, Any]:
+    matches = [rec for rec in entries if rec["name"] == model]
+    if not matches:
+        raise LucidVError(
+            f"modelsets: model {model!r} not found in set {modelset!r}"
+        )
+    if occurrence is None:
+        if len(matches) > 1:
+            raise LucidVError(
+                f"modelsets: model {model!r} appears {len(matches)} times in set "
+                f"{modelset!r}; specify 'occurrence' (1-based)"
+            )
+        return matches[0]
+    occ = _as_int(occurrence, "occurrence")
+    if occ < 1 or occ > len(matches):
+        raise LucidVError(
+            f"modelsets: occurrence {occ} out of range for model {model!r} "
+            f"in set {modelset!r} (1..{len(matches)})"
+        )
+    return matches[occ - 1]
+
+
 def apply_modelsets_edit(lines: list[str], edit: dict[str, Any]) -> None:
     """Edit ``vehiclemodelsets.meta`` or ``ambientpedmodelsets.meta``.
 
@@ -138,22 +359,151 @@ def apply_modelsets_edit(lines: list[str], edit: dict[str, Any]) -> None:
       before ``</ModelSets>``.
     - ``add_models``: append new ``<Item>`` model entries before ``</Models>``
       inside an existing model set.
+    - ``set_model_fields``: update ``probability`` and/or replace
+      ``variations`` on an existing model entry (selected by ``model`` plus
+      optional 1-based ``occurrence`` when names repeat).
+    - ``remove_models``: remove existing model entries (list of names removes
+      every matching entry; ``{"name": ..., "occurrence": n}`` removes one).
+    - ``clone_modelset``: copy an existing model set to a new unique name.
     """
     op = edit.get("op")
+    if op not in (
+        "create_modelset",
+        "add_models",
+        "set_model_fields",
+        "remove_models",
+        "clone_modelset",
+    ):
+        raise LucidVError(f"modelsets: unsupported op {op!r}")
+
+    if op == "clone_modelset":
+        source = edit.get("from")
+        new_name = edit.get("modelset")
+        if not isinstance(source, str) or not _IDENT_RE.fullmatch(source):
+            raise LucidVError(f"modelsets: invalid 'from': {source!r}")
+        if not isinstance(new_name, str) or not _IDENT_RE.fullmatch(new_name):
+            raise LucidVError(f"modelsets: invalid 'modelset': {new_name!r}")
+        src_span = _find_modelset_span(lines, source)
+        if src_span is None:
+            raise LucidVError(f"modelsets: model set {source!r} not found")
+        if _find_modelset_span(lines, new_name) is not None:
+            raise LucidVError(f"modelsets: model set {new_name!r} already exists")
+        close_idx = next(
+            (i for i in range(len(lines) - 1, -1, -1) if lines[i].strip() == "</ModelSets>"),
+            None,
+        )
+        if close_idx is None:
+            raise LucidVError("modelsets: missing '</ModelSets>' closing tag")
+        block = list(lines[src_span[0] : src_span[1]])
+        models_line = next(
+            (i for i, line in enumerate(block) if line.strip() == "<Models>"),
+            len(block),
+        )
+        renamed = False
+        for i in range(1, models_line):
+            body, ending = split_ending(block[i])
+            m = re.match(r"^(\s*)<Name>([^<]+)</Name>\s*$", body)
+            if m and m.group(2).strip() == source:
+                block[i] = f"{m.group(1)}<Name>{new_name}</Name>{ending}"
+                renamed = True
+                break
+        if not renamed:
+            raise LucidVError(
+                f"modelsets: failed to rename cloned set {source!r} to {new_name!r}"
+            )
+        lines[close_idx:close_idx] = block
+        return
+
     set_name = edit.get("modelset")
     if not isinstance(set_name, str) or not _IDENT_RE.fullmatch(set_name):
         raise LucidVError(f"modelsets: invalid 'modelset': {set_name!r}")
+    span = _find_modelset_span(lines, set_name)
+    if op in ("set_model_fields", "remove_models") and span is None:
+        raise LucidVError(f"modelsets: model set {set_name!r} not found")
+    ending = _detect_ending(lines)
+
+    if op == "set_model_fields":
+        model = edit.get("model")
+        if not isinstance(model, str) or not _IDENT_RE.fullmatch(model):
+            raise LucidVError(f"modelsets: invalid 'model': {model!r}")
+        has_probability = "probability" in edit
+        has_variations = "variations" in edit
+        if not has_probability and not has_variations:
+            raise LucidVError(
+                "modelsets: 'set_model_fields' requires 'probability' and/or 'variations'"
+            )
+        assert span is not None
+        entries = _find_model_item_spans(lines, span[0], span[1])
+        rec = _select_model_entry(entries, set_name, model, edit.get("occurrence"))
+        if has_probability:
+            prob = _validate_probability(edit["probability"], model)
+            pidx = rec["prob_idx"]
+            pbody, pending = split_ending(lines[pidx])
+            pm = re.match(
+                r'^(\s*<Probability\s+value=")[^"]+("\s*/>\s*)$', pbody
+            )
+            if not pm:
+                raise LucidVError(
+                    f"modelsets: invalid <Probability> line for model {model!r}"
+                )
+            lines[pidx] = f"{pm.group(1)}{prob:.6f}{pm.group(2)}{pending}"
+        if has_variations:
+            new_block = _render_variations_block(
+                edit["variations"], rec["var_indent"], ending
+            )
+            lines[rec["var_start"] : rec["var_end"] + 1] = new_block
+        return
+
+    if op == "remove_models":
+        raw_models = edit.get("models")
+        if not isinstance(raw_models, list) or not raw_models:
+            raise LucidVError("modelsets: 'remove_models' requires non-empty 'models'")
+        assert span is not None
+        entries = _find_model_item_spans(lines, span[0], span[1])
+        removals: dict[int, dict[str, Any]] = {}
+        for idx, spec in enumerate(raw_models):
+            if isinstance(spec, str):
+                if not _IDENT_RE.fullmatch(spec):
+                    raise LucidVError(
+                        f"modelsets: invalid model name in remove_models[{idx}]: {spec!r}"
+                    )
+                matched = [rec for rec in entries if rec["name"] == spec]
+                if not matched:
+                    raise LucidVError(
+                        f"modelsets: model {spec!r} not found in set {set_name!r}"
+                    )
+                for rec in matched:
+                    removals[rec["start"]] = rec
+            elif isinstance(spec, dict):
+                model = spec.get("name")
+                if not isinstance(model, str) or not _IDENT_RE.fullmatch(model):
+                    raise LucidVError(
+                        f"modelsets: invalid model name in remove_models[{idx}]: {model!r}"
+                    )
+                rec = _select_model_entry(entries, set_name, model, spec.get("occurrence"))
+                removals[rec["start"]] = rec
+            else:
+                raise LucidVError(
+                    f"modelsets: remove_models[{idx}] must be a string or object"
+                )
+        if len(removals) >= len(entries):
+            raise LucidVError(
+                f"modelsets: refusing to remove all models from set {set_name!r}"
+            )
+        for rec in sorted(removals.values(), key=lambda r: r["start"], reverse=True):
+            del lines[rec["start"] : rec["end"] + 1]
+        return
+
     models = edit.get("models")
     if not isinstance(models, list) or not models:
         raise LucidVError("modelsets: 'models' must be a non-empty list")
 
-    ending = _detect_ending(lines)
     rendered_models: list[str] = []
     for spec in models:
         rendered_models.extend(_render_model_item(spec, ending))
 
     if op == "create_modelset":
-        if _find_modelset_span(lines, set_name) is not None:
+        if span is not None:
             raise LucidVError(f"modelsets: model set {set_name!r} already exists")
         close_idx = next(
             (i for i in range(len(lines) - 1, -1, -1) if lines[i].strip() == "</ModelSets>"),
@@ -173,7 +523,6 @@ def apply_modelsets_edit(lines: list[str], edit: dict[str, Any]) -> None:
         return
 
     if op == "add_models":
-        span = _find_modelset_span(lines, set_name)
         if span is None:
             raise LucidVError(f"modelsets: model set {set_name!r} not found")
         start, end = span

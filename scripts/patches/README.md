@@ -18,7 +18,7 @@ One JSON file under `scripts/patches/` represents one chronological iteration (`
 | `weapons_meta` | `common/data/ai/weapons.meta` | `scripts/patchers/ai_xml.py` | `weapon` + scalar `fields` |
 | `agitated_responses` | `data/ai/agitatedresponses.meta` (`common.rpf`) | `scripts/patchers/ai_xml.py` | `replace_action` (default), `set_reaction_field` |
 | `agitated_triggers` | `common/data/ai/agitatedtriggers.meta` | `scripts/patchers/ai_xml.py` | reaction `timer` (`min`/`max`), set `fields` |
-| `modelsets_meta` | `vehiclemodelsets.meta`, `ambientpedmodelsets.meta` | `scripts/patchers/scenarios.py` | `create_modelset`, `add_models` |
+| `modelsets_meta` | `vehiclemodelsets.meta`, `ambientpedmodelsets.meta` | `scripts/patchers/scenarios.py` | `create_modelset`, `add_models`, `set_model_fields`, `remove_models`, `clone_modelset` |
 | `scenarios_meta` | `common/data/ai/scenarios.meta` | `scripts/patchers/scenarios.py` | `clone_scenario`, `set_fields` |
 | `scenario_ymt` | `x64/levels/gta5/scenario/*.ymt` | `scripts/scenario_ymt.py` | `in_place_patch` (`patch_indices`, `patch_matching` + `tiers`, `set_flags`/`clear_flags`, `add_lookups`, `append_points`) or legacy binary match |
 | `popcycle` | `common/data/levels/gta5/popcycle.dat` | `scripts/patchers/text_tables.py` | `set_zone_schedule`, `clamp_max`, `restore` |
@@ -133,7 +133,31 @@ Never use `rage resource build` on trailer-bearing PSO files — patchers edit `
 - **Model sets (`modelsets_meta` — `vehiclemodelsets.meta`, `ambientpedmodelsets.meta`):**
   - `op: "create_modelset"`: `modelset` (new unique `<Name>`) and non-empty `models` list appended before `</ModelSets>`.
   - `op: "add_models"`: `modelset` (existing `<Name>`) and non-empty `models` list appended before `</Models>`.
-  - Each `models` entry takes `name` (required), optional `probability` (default `1.0`), and optional `variations` (`null` or object with `color1..4`, `window_tint`, `colour_combination`, `livery`, `mod_kit`, `extras`: `"Either"`/`"CantUse"`).
+  - `op: "set_model_fields"`: `modelset`, `model` (existing `<Name>`), plus `probability` and/or `variations` (`null` resets to `<Variations type="NULL" />`). When the model name repeats in the set, pass 1-based `occurrence`.
+  - `op: "remove_models"`: `modelset`, non-empty `models` list. A string name removes every matching entry; `{"name": "...", "occurrence": n}` removes one entry. Refuses to remove every model in a set.
+  - `op: "clone_modelset"`: `from` (existing set) and `modelset` (new unique `<Name>`); copies the whole set and renames only the set-level `<Name>`.
+  - Each `models` entry takes `name` (required), optional `probability` (default `1.0`), and optional `variations` (`null` or object with `color1..4`, `window_tint`, `colour_combination`, `livery`, `mod_kit`, `extras`, `mods`).
+    - `extras`: `"Either"` / `"CantUse"` (applies to `Extra1..10`), or an object keyed `"1"`..`"10"` / `"extra1"`..`"extra10"` defaulting unspecified extras to `"Either"`.
+    - `mods`: list of `{"type": "VMT_...", "index": n}` (`index` defaults to `0`). Allowed types are the vanilla enum values `VMT_BONNET`, `VMT_BUMPER_F`, `VMT_BUMPER_R`, `VMT_CHASSIS`, `VMT_EXHAUST`, `VMT_GRILL`, `VMT_ROOF`, `VMT_SKIRT`, `VMT_SPOILER`, `VMT_SUSPENSION`, `VMT_WHEELS`, `VMT_WING_L`, `VMT_WING_R`.
+  ```json
+  {
+    "file": "common/data/ai/vehiclemodelsets.meta",
+    "op": "set_model_fields",
+    "modelset": "CARS_GANG",
+    "model": "buccaneer",
+    "probability": 0.6,
+    "variations": {
+      "color1": 12,
+      "color2": 4,
+      "window_tint": 1,
+      "mods": [
+        { "type": "VMT_WHEELS", "index": 7 },
+        { "type": "VMT_SUSPENSION", "index": 3 }
+      ],
+      "extras": { "1": "CantUse", "extra3": "CantUse" }
+    }
+  }
+  ```
 - **Scenario catalog (`scenarios_meta` — `common/data/ai/scenarios.meta`):**
   - `op: "clone_scenario"`: `from`, `name`, plus optional `refs`, `fields`, `flags`, `clear_condition`.
   - `op: "set_fields"`: `scenario`, plus optional `refs`, `fields`, `flags`, `clear_condition`.

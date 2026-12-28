@@ -19,7 +19,7 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 ## Current Implementation Summary (`iter-124`, Phase A — Vanilla XML Foundation)
 
 - **`vehiclemodelsets.meta` (vanilla-based):**
-  - Expanded vanilla `LOWRIDERS_MODDED_BALLAS` (+`emperor`, `primo`), `LOWRIDERS_MODDED_FAMILY` (+`emperor`, `voodoo2`), `LOWRIDERS_MODDED_VAGOS` (+`emperor`, `voodoo2`), and `BIKER_GANG` (+`daemon`, `bagger` alongside `HEXER`).
+  - Expanded vanilla `LOWRIDERS_MODDED_BALLAS` (+`emperor`, `primo`), `LOWRIDERS_MODDED_FAMILY` (`iter-124`: +`emperor`, `voodoo2`; `iter-135`: replaced with clean classic `primo2` + `blade` in the Families green palette, using vanilla Blade accessory preset and Primo Custom exterior mods; `iter-136`/`iter-137`: rebalanced probabilities to `primo2` 1.0, `blade` 1.0, `buccaneer`/`MANANA`/`PEYOTE` 0.6, `TORNADO`/`tornado2` 0.3 each), `LOWRIDERS_MODDED_VAGOS` (+`emperor`, `voodoo2`), and `BIKER_GANG` (+`daemon`, `bagger` alongside `HEXER`).
   - Added distinct faction vehicle sets using base-game verified models: `LOWRIDERS_MODDED_ARMENIAN` (dark Euro sedans/SUVs: `schafter2`, `oracle`, `felon`, `dubsta`, `baller2`), `LOWRIDERS_MODDED_SALVA` (Marabunta street muscle/classics: `sabregt`, `vigero`, `picador`, `phoenix`, `ruiner`, `rebel2`), and `LUCIDV_VEH_KOREAN` (Little Seoul tuners/sedans: `sultan`, `futo`, `penumbra`, `schafter2`, `sentinel2`).
 - **`ambientpedmodelsets.meta` (vanilla-based):**
   - Preserves all 18 vanilla gang ped sets and adds `GANG_AZTECA` (`G_M_Y_Azteca_01`), `GANG_FAMILY_MIXED`, `GANG_VAGOS_MIXED`, and `GANG_BIKER_MIXED` for varied street presence.
@@ -39,5 +39,6 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 - Vanilla-based gang vehicle/ped model sets and scenario catalog (`iter-124`): **`VERIFIED`**
 - Chamberlain Hills & Strawberry native Families parked lowriders + turf activity (`iter-125`, `iter-126`, `iter-129`, `iter-130`): **`VERIFIED`** *(in-game verified: Forum Drive HQ & Strawberry corner-store lowriders, hangouts, and clean red-kiosk/alley clearances)*
 - Chamberlain Hills 3-shift adaptive `GANG_FAMILY` hangout pacing (`iter-133`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
+- Families clean classic lowrider roster (`iter-135`, `primo2` + `blade` replacing `EMPEROR` + `VOODOO2`) and probability rebalance (`iter-136`, `iter-137`): **`VERIFIED`** *(in-game verified by owner 2026-12-29)*
 - `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase C)*
 - Coordinated multi-vehicle convoys: **`RESEARCH`** *(requires runtime script evaluation)*

@@ -1971,7 +1971,7 @@
             <Extra9>CantUse</Extra9>
             <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="1.000000" />
+          <Probability value="0.600000" />
         </Item>
         <Item>
           <Name>MANANA</Name>
@@ -2029,7 +2029,7 @@
             <Extra9>CantUse</Extra9>
             <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="1.000000" />
+          <Probability value="0.600000" />
         </Item>
         <Item>
           <Name>PEYOTE</Name>
@@ -2091,7 +2091,7 @@
             <Extra9>CantUse</Extra9>
             <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="1.000000" />
+          <Probability value="0.600000" />
         </Item>
         <Item>
           <Name>TORNADO</Name>
@@ -2149,7 +2149,7 @@
             <Extra9>CantUse</Extra9>
             <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="1.000000" />
+          <Probability value="0.300000" />
         </Item>
         <Item>
           <Name>tornado2</Name>
@@ -2199,10 +2199,10 @@
             <Extra9>CantUse</Extra9>
             <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="1.000000" />
+          <Probability value="0.300000" />
         </Item>
         <Item>
-          <Name>EMPEROR</Name>
+          <Name>primo2</Name>
           <Variations type="CAmbientVehicleModelVariations">
             <BodyColour1 value="53" />
             <BodyColour2 value="0" />
@@ -2212,44 +2212,106 @@
             <ColourCombination value="-1" />
             <Livery value="-1" />
             <ModKit value="0" />
-            <Mods />
-            <Extra1>Either</Extra1>
-            <Extra2>Either</Extra2>
-            <Extra3>Either</Extra3>
-            <Extra4>Either</Extra4>
-            <Extra5>Either</Extra5>
-            <Extra6>Either</Extra6>
-            <Extra7>Either</Extra7>
-            <Extra8>Either</Extra8>
-            <Extra9>Either</Extra9>
-            <Extra10>Either</Extra10>
+            <Mods>
+              <Item>
+                <ModType>VMT_BUMPER_F</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_BUMPER_R</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_GRILL</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_EXHAUST</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_SPOILER</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_SKIRT</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_BONNET</ModType>
+                <ModIndex value="2" />
+              </Item>
+            </Mods>
+            <Extra1>CantUse</Extra1>
+            <Extra2>CantUse</Extra2>
+            <Extra3>CantUse</Extra3>
+            <Extra4>CantUse</Extra4>
+            <Extra5>CantUse</Extra5>
+            <Extra6>CantUse</Extra6>
+            <Extra7>CantUse</Extra7>
+            <Extra8>CantUse</Extra8>
+            <Extra9>CantUse</Extra9>
+            <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="0.700000" />
+          <Probability value="1.000000" />
         </Item>
         <Item>
-          <Name>VOODOO2</Name>
+          <Name>blade</Name>
           <Variations type="CAmbientVehicleModelVariations">
             <BodyColour1 value="53" />
-            <BodyColour2 value="52" />
-            <BodyColour3 value="53" />
+            <BodyColour2 value="0" />
+            <BodyColour3 value="52" />
             <BodyColour4 value="156" />
             <WindowTint value="1" />
             <ColourCombination value="-1" />
             <Livery value="-1" />
             <ModKit value="0" />
-            <Mods />
-            <Extra1>Either</Extra1>
-            <Extra2>Either</Extra2>
-            <Extra3>Either</Extra3>
-            <Extra4>Either</Extra4>
-            <Extra5>Either</Extra5>
-            <Extra6>Either</Extra6>
-            <Extra7>Either</Extra7>
-            <Extra8>Either</Extra8>
-            <Extra9>Either</Extra9>
-            <Extra10>Either</Extra10>
+            <Mods>
+              <Item>
+                <ModType>VMT_BUMPER_F</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_BUMPER_R</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_EXHAUST</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_WHEELS</ModType>
+                <ModIndex value="8" />
+              </Item>
+              <Item>
+                <ModType>VMT_SUSPENSION</ModType>
+                <ModIndex value="0" />
+              </Item>
+              <Item>
+                <ModType>VMT_BONNET</ModType>
+                <ModIndex value="3" />
+              </Item>
+              <Item>
+                <ModType>VMT_SPOILER</ModType>
+                <ModIndex value="1" />
+              </Item>
+              <Item>
+                <ModType>VMT_CHASSIS</ModType>
+                <ModIndex value="0" />
+              </Item>
+            </Mods>
+            <Extra1>CantUse</Extra1>
+            <Extra2>CantUse</Extra2>
+            <Extra3>CantUse</Extra3>
+            <Extra4>CantUse</Extra4>
+            <Extra5>CantUse</Extra5>
+            <Extra6>CantUse</Extra6>
+            <Extra7>CantUse</Extra7>
+            <Extra8>CantUse</Extra8>
+            <Extra9>CantUse</Extra9>
+            <Extra10>CantUse</Extra10>
           </Variations>
-          <Probability value="0.800000" />
+          <Probability value="1.000000" />
         </Item>
       </Models>
     </Item>
