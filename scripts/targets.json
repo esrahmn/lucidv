@@ -218,6 +218,12 @@
       "domains": ["activities", "gangs"]
     },
     {
+      "path": "x64/levels/gta5/scenario/strawberry.ymt",
+      "archive": "update/update.rpf",
+      "kind": "scenario_ymt",
+      "domains": ["activities", "gangs"]
+    },
+    {
       "path": "data/ai/vehicleaihandlinginfo.meta",
       "archive": "common.rpf",
       "kind": "vehicle_ai_handling",

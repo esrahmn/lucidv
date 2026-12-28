@@ -1,0 +1,45 @@
+{
+  "id": "iter-133",
+  "description": "Split the 150 standalone GANG_FAMILY hangout scenario points in chamberlain_hills.ymt from a single 06:00-02:00 block into 3 overlapping adaptive shifts (06:00-14:00, 13:00-21:00, 19:00-02:00) so Forum Drive HQ and surrounding blocks stay naturally lively with distinct morning/afternoon/night pacing instead of overcrowding simultaneously; leaves all parked lowrider and BMX vehicle scenarios untouched.",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/chamberlain_hills.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "patch_matching",
+          "types": ["WORLD_HUMAN_STAND_IMPATIENT", "WORLD_HUMAN_LEANING"],
+          "ped_modelset": "GANG_FAMILY",
+          "standalone_only": true,
+          "expected_count": 6,
+          "limit": 5,
+          "tiers": [
+            { "start": 6, "end": 14 },
+            { "start": 13, "end": 21 },
+            { "start": 19, "end": 2 }
+          ]
+        },
+        {
+          "action": "patch_matching",
+          "types": [
+            "WORLD_HUMAN_HANG_OUT_STREET",
+            "WORLD_HUMAN_DRINKING",
+            "WORLD_HUMAN_SMOKING",
+            "WORLD_HUMAN_SMOKING_POT",
+            "WORLD_HUMAN_DRUG_DEALER",
+            "WORLD_HUMAN_DRUG_DEALER_HARD",
+            "WORLD_HUMAN_STAND_MOBILE"
+          ],
+          "ped_modelset": "GANG_FAMILY",
+          "standalone_only": true,
+          "expected_count": 145,
+          "tiers": [
+            { "start": 6, "end": 14 },
+            { "start": 13, "end": 21 },
+            { "start": 19, "end": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

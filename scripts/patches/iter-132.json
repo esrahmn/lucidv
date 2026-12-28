@@ -1,0 +1,38 @@
+{
+  "id": "iter-132",
+  "description": "Eliminate competing random CCarGen civilian parked cars in Chamberlain Hills and Strawberry (parked=0, low_parked=0, max_pre_assigned_parked=0) while raising MaxScenVehs to 16 so native Families parked lowriders own all turf parking bays reliably without starving across adjacent hubs.",
+  "edits": [
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "Chamberlain",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cols": {
+            "parked": 0,
+            "low_parked": 0,
+            "max_scen_vehs": 16,
+            "max_pre_assigned_parked": 0
+          }
+        }
+      ]
+    },
+    {
+      "file": "common/data/levels/gta5/popcycle.dat",
+      "op": "set_zone_schedule",
+      "zone": "STRAWBERRY",
+      "rows": [
+        {
+          "slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+          "cols": {
+            "parked": 0,
+            "low_parked": 0,
+            "max_scen_vehs": 16,
+            "max_pre_assigned_parked": 0
+          }
+        }
+      ]
+    }
+  ]
+}

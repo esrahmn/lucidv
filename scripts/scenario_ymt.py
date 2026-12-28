@@ -1,24 +1,29 @@
 #!/usr/bin/env python3
-"""In-place binary patcher for GTA V RSC7 Meta scenario region files (.ymt).
+"""In-place & relocated-block binary patcher for GTA V RSC7 Meta scenario files (.ymt).
 
-GTA V scenario region files are RSC7 resources whose deflated body is a
-little-endian ``rage::parMeta`` image containing 64-byte ``CScenarioPoint``
-records:
+GTA V scenario region files are RSC7 v2 resources whose deflated body is a
+little-endian ``rage::parMeta`` (``0DRP``) image containing 64-byte
+``CScenarioPoint`` records:
 
-- ``+0x05``: ``iType`` (u8, index into ``LookUps/TypeNames``)
-- ``+0x06``: ``ModelSetId`` (u8, index into ``PedModelSetNames`` or
-  ``VehicleModelSetNames``)
-- ``+0x0b``: ``iTimeStartOverride`` (u8, hour 0..24)
-- ``+0x0c``: ``iTimeEndOverride`` (u8, hour 0..24)
-- ``+0x20``: ``vPositionAndDirection`` (4 x float32)
+- ``+0x15`` (``off + 0x05``): ``iType`` (u8, index into ``LookUps/TypeNames``)
+- ``+0x16`` (``off + 0x06``): ``ModelSetId`` (u8, index into ``PedModelSetNames``
+  or ``VehicleModelSetNames``)
+- ``+0x1b`` (``off + 0x0b``): ``iTimeStartOverride`` (u8, hour 0..24)
+- ``+0x1c`` (``off + 0x0c``): ``iTimeEndOverride`` (u8, hour 0..24)
+- ``+0x24`` (``off + 0x14``): ``Flags`` (u32 LE bitmask)
+- ``+0x30`` (``off + 0x20``): ``vPositionAndDirection`` (4 x float32)
 
-Both legacy numeric-ID edits (``iter-040``) and structured ``in_place_patch``
-edits patch ONLY the matching 64-byte point fields in place inside Rockstar's
-original decompressed ``parMeta`` body, then re-deflate it while keeping the
-RSC7 header, ``StructureInfos``, ``EnumInfos``, ``ChainingGraph``, and every
-other byte 100% untouched. (We intentionally avoid ``rage resource build`` on
-scenario regions because ``rage 0.29.0`` drops 3 of 5 enum tables on
-``CScenarioPointRegion``, causing GTA V to crash on stream-in.)
+All edits preserve Rockstar's original ``StructureInfos`` (13), ``EnumInfos`` (5),
+``ChainingGraph``, ``EntityOverrides``, and ``Clusters`` byte-for-byte. (We
+intentionally avoid ``rage resource build`` on scenario regions because
+``rage 0.29.0`` drops 3 of 5 enum tables on ``CScenarioPointRegion``, causing
+GTA V to crash on stream-in.)
+
+When ``add_lookups`` or ``append_points`` is used, only the grown ``DataBlock``(s)
+(``Region.Points.MyPoints`` and/or ``LookUps``) are relocated to the tail of a
+single contiguous power-of-two RSC7 virtual page (updating ``sys_flags``,
+``pgBase::m_BlockMap``, ``DataBlocks`` entries, ``CScenarioPointRegion`` counts,
+and rebuilding ``hash_E529D603`` in place with bit-15 ``ExtendedRange`` tracking).
 """
 
 from __future__ import annotations
@@ -42,6 +47,32 @@ OFF_TYPE = 0x05
 OFF_MODEL_SET = 0x06
 OFF_TIME_START = 0x0B
 OFF_TIME_END = 0x0C
+OFF_FLAGS = 0x14
+
+# Verified CScenarioPoint.Flags (u32 LE at record +0x24, off +0x14)
+SCENARIO_FLAG_BITS: dict[str, int] = {
+    "IgnoreMaxInRange": 1 << 0,
+    "NoSpawn": 1 << 1,
+    "StationaryReactions": 1 << 2,
+    "EventsInRadiusTriggerThreatResponse": 1 << 13,
+    "NoVehicleSpawnMaxDistance": 1 << 21,
+    "ExtendedRange": 1 << 22,
+    "HighPriority": 1 << 24,
+    "UseVehicleFrontForArrival": 1 << 29,
+}
+
+# Offsets inside CScenarioPointRegion (376 B, struct 0x58FCEA50)
+REG_OFF_MYPOINTS = 0x018
+REG_OFF_ACCEL_GRID = 0x0B8
+REG_OFF_GRID_INDICES = 0x0F8
+REG_OFF_LOOKUPS = (
+    ("TypeNames", 0x118),
+    ("PedModelSetNames", 0x128),
+    ("VehicleModelSetNames", 0x138),
+    ("GroupNames", 0x148),
+    ("InteriorNames", 0x158),
+    ("RequiredIMapNames", 0x168),
+)
 
 
 class ScenarioPatchError(ValueError):
@@ -73,6 +104,13 @@ def _canonical_token(name: str) -> str:
     return f"hash_{pso.joaat(text.lower()):08X}"
 
 
+def _token_to_u32(name: str) -> int:
+    text = name.strip()
+    if re.fullmatch(r"hash_[0-9A-Fa-f]{8}", text):
+        return int(text[5:], 16)
+    return pso.joaat(text.lower())
+
+
 def _resolve_lookup_index(lookup_items: list[str], label: str, name: str) -> int:
     want_raw = name.strip()
     want_hash = _canonical_token(want_raw)
@@ -82,22 +120,64 @@ def _resolve_lookup_index(lookup_items: list[str], label: str, name: str) -> int
     raise ScenarioPatchError(f"lookup {label!r} has no entry matching {name!r}")
 
 
-def _parse_parmeta_point_blocks(body: bytes) -> list[tuple[int, int]]:
-    """Return list of (offset, count) for all CScenarioPoint (0xf48f9112) blocks."""
+def _flags_mask(flag_names: Any, label: str) -> int:
+    if not isinstance(flag_names, list) or not flag_names:
+        raise ScenarioPatchError(f"{label} must be a non-empty list of flag names")
+    mask = 0
+    for name in flag_names:
+        if not isinstance(name, str) or name not in SCENARIO_FLAG_BITS:
+            raise ScenarioPatchError(
+                f"unsupported scenario flag {name!r} in {label} "
+                f"(supported: {sorted(SCENARIO_FLAG_BITS)})"
+            )
+        mask |= SCENARIO_FLAG_BITS[name]
+    return mask
+
+
+def _parse_parmeta_header(body: bytes) -> dict[str, Any]:
     if len(body) < 0x50 or body[0x10:0x14] != b"0DRP":
         raise ScenarioPatchError("decompressed RSC7 body is not a valid parMeta ('0DRP')")
-    data_ptr = struct.unpack_from("<Q", body, 0x30)[0]
-    data_cnt = struct.unpack_from("<H", body, 0x4C)[0]
-    d_off = data_ptr & 0x0FFFFFFF
+    bm_ptr = struct.unpack_from("<Q", body, 0x08)[0]
+    root_blk = struct.unpack_from("<I", body, 0x1C)[0]
+    s_ptr, e_ptr, d_ptr = struct.unpack_from("<QQQ", body, 0x20)
+    s_cnt, e_cnt, d_cnt = struct.unpack_from("<HHH", body, 0x48)
+    d_off = d_ptr & 0x0FFFFFFF
+    blocks: list[dict[str, Any]] = []
+    for bi in range(d_cnt):
+        entry_off = d_off + bi * 16
+        struct_hash, block_len, blk_ptr = struct.unpack_from("<IIQ", body, entry_off)
+        blocks.append(
+            {
+                "index": bi + 1,  # 1-based Meta block index
+                "entry_off": entry_off,
+                "struct_hash": struct_hash,
+                "length": block_len,
+                "offset": blk_ptr & 0x0FFFFFFF,
+                "raw_ptr": blk_ptr,
+            }
+        )
+    return {
+        "bm_off": bm_ptr & 0x0FFFFFFF,
+        "root_blk": root_blk,
+        "struct_cnt": s_cnt,
+        "enum_cnt": e_cnt,
+        "data_cnt": d_cnt,
+        "data_table_off": d_off,
+        "blocks": blocks,
+    }
+
+
+def _parse_parmeta_point_blocks(body: bytes) -> list[tuple[int, int]]:
+    """Return list of (offset, count) for all CScenarioPoint (0xf48f9112) blocks."""
+    meta = _parse_parmeta_header(body)
     blocks: list[tuple[int, int]] = []
-    for bi in range(data_cnt):
-        struct_hash, block_len, blk_ptr = struct.unpack_from("<IIQ", body, d_off + bi * 16)
-        if struct_hash == 0xF48F9112:
-            if block_len % POINT_SIZE != 0:
+    for blk in meta["blocks"]:
+        if blk["struct_hash"] == 0xF48F9112:
+            if blk["length"] % POINT_SIZE != 0:
                 raise ScenarioPatchError(
-                    f"CScenarioPoint block length {block_len} is not a multiple of 64"
+                    f"CScenarioPoint block length {blk['length']} is not a multiple of 64"
                 )
-            blocks.append((blk_ptr & 0x0FFFFFFF, block_len // POINT_SIZE))
+            blocks.append((blk["offset"], blk["length"] // POINT_SIZE))
     if not blocks:
         raise ScenarioPatchError("no CScenarioPoint (0xf48f9112) data blocks found")
     return blocks
@@ -108,14 +188,10 @@ def _map_xml_points_to_offsets(
 ) -> list[dict[str, Any]]:
     """Match each MyPoints/Item in dumped XML to its exact 64-byte offset in body."""
     point_blocks = _parse_parmeta_point_blocks(body)
-    # Build lookup index of all 64-byte point records in body by (type, ms, start, end, pos_bytes)
     by_sig: dict[tuple[int, int, int, int, bytes], list[int]] = {}
     all_offsets: list[int] = []
     for blk_off, count in point_blocks:
         for i in range(count):
-            # Inside each 64-byte CScenarioPoint record, iType/ModelSetId/TimeStart/TimeEnd
-            # live at +0x15/+0x16/+0x1B/+0x1C and vPositionAndDirection at +0x30, so shifting
-            # the base by +0x10 aligns cleanly with OFF_TYPE(+0x05)..+0x20.
             off = blk_off + i * POINT_SIZE + 0x10
             all_offsets.append(off)
             sig = (
@@ -139,8 +215,6 @@ def _map_xml_points_to_offsets(
     if not xml_pts:
         raise ScenarioPatchError("scenario XML has no MyPoints/Item entries")
 
-    # Fast path: MyPoints/Item corresponds 1:1 to block 0 (the main MyPoints block)
-    # Verify every single XML point matches its exact binary record!
     used_offsets: set[int] = set()
     mapped: list[dict[str, Any]] = []
     for idx, pt in enumerate(xml_pts):
@@ -158,7 +232,6 @@ def _map_xml_points_to_offsets(
         sig = (tp, ms, ts, te, pos_bytes)
         candidates = [o for o in by_sig.get(sig, []) if o not in used_offsets]
         if not candidates:
-            # Float string rounding fallback: match within 1e-4 on (x,y,z,w) + exact u8 fields
             for off in all_offsets:
                 if off in used_offsets:
                     continue
@@ -201,6 +274,365 @@ def _map_xml_points_to_offsets(
     return mapped
 
 
+def _align16(n: int) -> int:
+    return (n + 15) & ~15
+
+
+def _single_page_rsc7_flags(min_size: int) -> tuple[int, int]:
+    """Return (sys_flags, page_size) for the smallest single power-of-2 RSC7 page."""
+    # Standard GTA V single virtual page encoding: 0x08000000 | shift -> size = 512 << shift
+    for shift in range(4, 16):
+        size = 512 << shift
+        if size >= min_size:
+            return (0x08000000 | shift), size
+    raise ScenarioPatchError(f"required RSC7 body size {min_size} exceeds single-page limit")
+
+
+def _rebuild_lookups_and_append_points(
+    header: bytes,
+    data: bytearray,
+    lookups: dict[str, list[str]],
+    add_lookups_ops: list[dict[str, Any]],
+    append_specs: list[dict[str, Any]],
+    grid_meta: dict[str, Any],
+) -> tuple[bytes, bytearray]:
+    """Relocate grown LookUps and/or Region.MyPoints blocks into a single RSC7 page."""
+    meta = _parse_parmeta_header(bytes(data))
+    root_blk = next(
+        (b for b in meta["blocks"] if b["index"] == meta["root_blk"]), None
+    )
+    if root_blk is None or root_blk["struct_hash"] != 0x58FCEA50:
+        raise ScenarioPatchError("cannot locate CScenarioPointRegion root block")
+    reg_off = root_blk["offset"]
+
+    # Read Region.Points.MyPoints descriptor
+    mp_ptr, _, mp_cnt, _mp_cap = struct.unpack_from("<IIHH", data, reg_off + REG_OFF_MYPOINTS)
+    mp_blk_idx = mp_ptr & 0xFFF
+    mp_blk_rel = (mp_ptr >> 12) & 0xFFFFF
+    if mp_blk_rel != 0:
+        raise ScenarioPatchError(f"unexpected non-zero MyPoints block offset {mp_blk_rel}")
+    mp_blk = next((b for b in meta["blocks"] if b["index"] == mp_blk_idx), None)
+    if mp_blk is None or mp_blk["struct_hash"] != 0xF48F9112:
+        raise ScenarioPatchError(f"cannot locate Region.Points.MyPoints block {mp_blk_idx}")
+    if mp_blk["length"] != mp_cnt * POINT_SIZE:
+        raise ScenarioPatchError(
+            f"Region.Points.MyPoints block length {mp_blk['length']} != {mp_cnt} * 64"
+        )
+
+    # Read hash_E529D603 descriptor
+    gi_ptr, _, gi_cnt, _gi_cap = struct.unpack_from("<IIHH", data, reg_off + REG_OFF_GRID_INDICES)
+    gi_blk_idx = gi_ptr & 0xFFF
+    gi_blk_rel = (gi_ptr >> 12) & 0xFFFFF
+    gi_blk = next((b for b in meta["blocks"] if b["index"] == gi_blk_idx), None)
+    if gi_blk is None or gi_blk["struct_hash"] != 0x00000013:
+        raise ScenarioPatchError(f"cannot locate hash_E529D603 block {gi_blk_idx}")
+    cmin_x = grid_meta["MinCellX"]
+    cmax_x = grid_meta["MaxCellX"]
+    cmin_y = grid_meta["MinCellY"]
+    cmax_y = grid_meta["MaxCellY"]
+    cdim_x = grid_meta["CellDimX"]
+    cdim_y = grid_meta["CellDimY"]
+    nx = cmax_x - cmin_x + 1
+    ny = cmax_y - cmin_y + 1
+    total_cells = nx * ny
+    if gi_cnt != total_cells:
+        raise ScenarioPatchError(
+            f"hash_E529D603 count {gi_cnt} != AccelGrid cells {total_cells}"
+        )
+
+    # Step 1: Resolve any LookUps additions
+    lookup_blk = None
+    new_lookup_bytes: bytes | None = None
+    new_lookup_layout: list[tuple[int, int, int]] = []  # (reg_rel, blk_rel_off, cnt)
+    if add_lookups_ops:
+        first_ptr, _, _, _ = struct.unpack_from("<IIHH", data, reg_off + REG_OFF_LOOKUPS[0][1])
+        lk_blk_idx = first_ptr & 0xFFF
+        lookup_blk = next((b for b in meta["blocks"] if b["index"] == lk_blk_idx), None)
+        if lookup_blk is None or lookup_blk["struct_hash"] != 0x0000004A:
+            raise ScenarioPatchError(f"cannot locate LookUps block {lk_blk_idx}")
+
+        # Read original u32 hashes per lookup table
+        table_hashes: dict[str, list[int]] = {}
+        for tname, reg_rel in REG_OFF_LOOKUPS:
+            arr_ptr, _, arr_cnt, _ = struct.unpack_from("<IIHH", data, reg_off + reg_rel)
+            if (arr_ptr & 0xFFF) != lk_blk_idx:
+                raise ScenarioPatchError(f"LookUps.{tname} is not in block {lk_blk_idx}")
+            arr_off = (arr_ptr >> 12) & 0xFFFFF
+            hashes = list(
+                struct.unpack_from(f"<{arr_cnt}I", data, lookup_blk["offset"] + arr_off)
+            )
+            table_hashes[tname] = hashes
+
+        changed_lookups = False
+        for op_spec in add_lookups_ops:
+            for tname, _ in REG_OFF_LOOKUPS:
+                additions = op_spec.get(tname)
+                if additions is None:
+                    continue
+                if not isinstance(additions, list):
+                    raise ScenarioPatchError(f"add_lookups.{tname} must be a list")
+                for raw_name in additions:
+                    if not isinstance(raw_name, str) or not raw_name.strip():
+                        raise ScenarioPatchError(f"invalid lookup entry {raw_name!r}")
+                    h = _token_to_u32(raw_name)
+                    if h not in table_hashes[tname]:
+                        table_hashes[tname].append(h)
+                        lookups[tname].append(raw_name.strip())
+                        changed_lookups = True
+
+        if changed_lookups:
+            packed = bytearray()
+            for tname, reg_rel in REG_OFF_LOOKUPS:
+                rel_off = len(packed)
+                hashes = table_hashes[tname]
+                packed.extend(struct.pack(f"<{len(hashes)}I", *hashes))
+                new_lookup_layout.append((reg_rel, rel_off, len(hashes)))
+            new_lookup_bytes = bytes(packed)
+
+    # Step 2: Build appended 64-byte CScenarioPoint records & sort all Region.MyPoints by AccelGrid cell
+    new_points_bytes: bytes | None = None
+    new_point_count = mp_cnt
+    new_grid_u16: list[int] | None = None
+    if append_specs:
+        existing_records: list[bytes] = [
+            bytes(data[mp_blk["offset"] + i * POINT_SIZE : mp_blk["offset"] + (i + 1) * POINT_SIZE])
+            for i in range(mp_cnt)
+        ]
+
+        appended_records: list[bytes] = []
+        for idx, pt in enumerate(append_specs):
+            if not isinstance(pt, dict):
+                raise ScenarioPatchError(f"append_points[{idx}] must be an object")
+            tp_name = pt.get("type")
+            if not isinstance(tp_name, str) or not tp_name.strip():
+                raise ScenarioPatchError(f"append_points[{idx}] missing 'type'")
+            tp_idx = _resolve_lookup_index(lookups["TypeNames"], "TypeNames", tp_name)
+
+            ped_ms = pt.get("ped_modelset")
+            veh_ms = pt.get("vehicle_modelset")
+            if ped_ms is not None and veh_ms is not None:
+                raise ScenarioPatchError(
+                    f"append_points[{idx}] cannot set both ped_modelset and vehicle_modelset"
+                )
+            if ped_ms is not None:
+                ms_idx = _resolve_lookup_index(
+                    lookups["PedModelSetNames"], "PedModelSetNames", str(ped_ms)
+                )
+            elif veh_ms is not None:
+                ms_idx = _resolve_lookup_index(
+                    lookups["VehicleModelSetNames"], "VehicleModelSetNames", str(veh_ms)
+                )
+            else:
+                ms_idx = 0
+
+            start_h = int(pt.get("start", 0))
+            end_h = int(pt.get("end", 24))
+            if not (0 <= start_h <= 24 and 0 <= end_h <= 24):
+                raise ScenarioPatchError(
+                    f"append_points[{idx}] invalid time window {start_h}..{end_h}"
+                )
+
+            pos = pt.get("pos")
+            if not isinstance(pos, list) or len(pos) != 4:
+                raise ScenarioPatchError(
+                    f"append_points[{idx}] 'pos' must be [x, y, z, heading_rad]"
+                )
+            x, y, z, w = (float(v) for v in pos)
+            gx = math.floor(x / cdim_x)
+            gy = math.floor(y / cdim_y)
+            if not (cmin_x <= gx <= cmax_x and cmin_y <= gy <= cmax_y):
+                raise ScenarioPatchError(
+                    f"append_points[{idx}] ({x:.2f}, {y:.2f}) -> cell ({gx}, {gy}) "
+                    f"is outside AccelGrid X=[{cmin_x}..{cmax_x}] Y=[{cmin_y}..{cmax_y}]"
+                )
+
+            flags_val = 0
+            if "flags" in pt and pt["flags"]:
+                flags_val = _flags_mask(pt["flags"], f"append_points[{idx}].flags")
+
+            rec = bytearray(POINT_SIZE)
+            rec[0x15] = tp_idx
+            rec[0x16] = ms_idx
+            rec[0x1B] = start_h
+            rec[0x1C] = end_h
+            struct.pack_into("<I", rec, 0x24, flags_val)
+            struct.pack_into("<ffff", rec, 0x30, x, y, z, w)
+            appended_records.append(bytes(rec))
+
+        all_recs = existing_records + appended_records
+        by_cell: list[list[bytes]] = [[] for _ in range(total_cells)]
+        for rec in all_recs:
+            rx, ry = struct.unpack_from("<ff", rec, 0x30)
+            gx = math.floor(rx / cdim_x)
+            gy = math.floor(ry / cdim_y)
+            if not (cmin_x <= gx <= cmax_x and cmin_y <= gy <= cmax_y):
+                raise ScenarioPatchError(
+                    f"point ({rx:.2f}, {ry:.2f}) -> cell ({gx}, {gy}) outside AccelGrid"
+                )
+            cell = (gy - cmin_y) * nx + (gx - cmin_x)
+            by_cell[cell].append(rec)
+
+        sorted_buf = bytearray()
+        grid_u16: list[int] = []
+        running = 0
+        ext_bit = SCENARIO_FLAG_BITS["ExtendedRange"]
+        for cell in range(total_cells):
+            recs = by_cell[cell]
+            has_ext = False
+            for rec in recs:
+                sorted_buf.extend(rec)
+                if struct.unpack_from("<I", rec, 0x24)[0] & ext_bit:
+                    has_ext = True
+            running += len(recs)
+            if running >= 0x8000:
+                raise ScenarioPatchError(f"point count {running} overflows 15-bit AccelGrid index")
+            grid_u16.append(running | (0x8000 if has_ext else 0))
+
+        new_points_bytes = bytes(sorted_buf)
+        new_point_count = running
+        new_grid_u16 = grid_u16
+
+    if new_points_bytes is None and new_lookup_bytes is None:
+        return header, data
+
+    # Step 3: Allocate relocated tail inside a single contiguous power-of-2 RSC7 virtual page
+    cursor = _align16(len(data))
+    mp_new_off: int | None = None
+    lk_new_off: int | None = None
+
+    if new_points_bytes is not None:
+        mp_new_off = cursor
+        cursor = _align16(cursor + len(new_points_bytes))
+    if new_lookup_bytes is not None:
+        lk_new_off = cursor
+        cursor = _align16(cursor + len(new_lookup_bytes))
+
+    new_sys_flags, new_page_size = _single_page_rsc7_flags(cursor)
+    new_data = bytearray(new_page_size)
+    new_data[: len(data)] = data
+
+    # Update pgBase::m_BlockMap virtual page count -> 1
+    bm_off = meta["bm_off"]
+    if bm_off + 12 > len(data):
+        raise ScenarioPatchError(f"invalid pgBase::m_BlockMap offset 0x{bm_off:X}")
+    struct.pack_into("<I", new_data, bm_off + 0x08, 1)
+
+    if new_points_bytes is not None and mp_new_off is not None:
+        # Zero old blk[3] region cleanly, write relocated blk[3]
+        new_data[mp_blk["offset"] : mp_blk["offset"] + mp_blk["length"]] = bytes(mp_blk["length"])
+        new_data[mp_new_off : mp_new_off + len(new_points_bytes)] = new_points_bytes
+        # Update DataBlocks[mp_blk]
+        struct.pack_into(
+            "<IIQ",
+            new_data,
+            mp_blk["entry_off"],
+            mp_blk["struct_hash"],
+            len(new_points_bytes),
+            0x50000000 | mp_new_off,
+        )
+        # Update CScenarioPointRegion.Points.MyPoints Count & Capacity
+        struct.pack_into("<HH", new_data, reg_off + REG_OFF_MYPOINTS + 8, new_point_count, new_point_count)
+        # Update hash_E529D603 in place inside blk[9]
+        assert new_grid_u16 is not None
+        struct.pack_into(
+            f"<{len(new_grid_u16)}H",
+            new_data,
+            gi_blk["offset"] + gi_blk_rel,
+            *new_grid_u16,
+        )
+
+    if new_lookup_bytes is not None and lk_new_off is not None and lookup_blk is not None:
+        new_data[lookup_blk["offset"] : lookup_blk["offset"] + lookup_blk["length"]] = bytes(
+            lookup_blk["length"]
+        )
+        new_data[lk_new_off : lk_new_off + len(new_lookup_bytes)] = new_lookup_bytes
+        struct.pack_into(
+            "<IIQ",
+            new_data,
+            lookup_blk["entry_off"],
+            lookup_blk["struct_hash"],
+            len(new_lookup_bytes),
+            0x50000000 | lk_new_off,
+        )
+        for reg_rel, rel_off, cnt in new_lookup_layout:
+            meta_ptr = (rel_off << 12) | (lookup_blk["index"] & 0xFFF)
+            struct.pack_into("<IIHH", new_data, reg_off + reg_rel, meta_ptr, 0, cnt, cnt)
+
+    # Update RSC7 header sys_flags
+    magic, version, _old_sf, gfx_flags = struct.unpack_from("<4sIII", header, 0)
+    new_header = struct.pack("<4sIII", magic, version, new_sys_flags, gfx_flags)
+    return new_header, new_data
+
+
+def _verify_relocated_output(
+    out_bytes: bytes,
+    orig_meta: dict[str, Any],
+    expected_region_points: int,
+    grid_meta: dict[str, Any],
+) -> None:
+    """Strict post-build invariant check via rage resource dump."""
+    _, body = _decompress(out_bytes)
+    new_meta = _parse_parmeta_header(body)
+    if (
+        new_meta["struct_cnt"] != orig_meta["struct_cnt"]
+        or new_meta["enum_cnt"] != orig_meta["enum_cnt"]
+        or new_meta["data_cnt"] != orig_meta["data_cnt"]
+    ):
+        raise ScenarioPatchError(
+            f"parMeta table count drift: structs={new_meta['struct_cnt']} "
+            f"enums={new_meta['enum_cnt']} blocks={new_meta['data_cnt']}"
+        )
+
+    with tempfile.TemporaryDirectory(prefix="lucidv-scen-vfy-") as td:
+        out_ymt = Path(td) / "out.ymt"
+        out_ymt.write_bytes(out_bytes)
+        dump = subprocess.run(
+            ["rage", "resource", "dump", str(out_ymt)],
+            capture_output=True,
+            text=True,
+        )
+        if dump.returncode != 0:
+            raise ScenarioPatchError(
+                f"post-build rage resource dump failed: {dump.stderr.strip()}"
+            )
+        root = ET.fromstring(dump.stdout)
+
+    reg_pts = root.findall("./Points/MyPoints/Item")
+    if len(reg_pts) != expected_region_points:
+        raise ScenarioPatchError(
+            f"post-build Region.MyPoints={len(reg_pts)}, expected {expected_region_points}"
+        )
+
+    vals = [int(x) for x in (root.findtext("hash_E529D603") or "").split()]
+    nx = grid_meta["MaxCellX"] - grid_meta["MinCellX"] + 1
+    ny = grid_meta["MaxCellY"] - grid_meta["MinCellY"] + 1
+    if len(vals) != nx * ny:
+        raise ScenarioPatchError(f"post-build hash_E529D603 len={len(vals)}, expected {nx * ny}")
+    if (vals[-1] & 0x7FFF) != expected_region_points:
+        raise ScenarioPatchError(
+            f"post-build hash_E529D603[-1]={vals[-1] & 0x7FFF}, expected {expected_region_points}"
+        )
+    for cell, rv in enumerate(vals):
+        s = 0 if cell == 0 else (vals[cell - 1] & 0x7FFF)
+        e = rv & 0x7FFF
+        if e < s:
+            raise ScenarioPatchError(f"non-monotonic hash_E529D603 at cell {cell}")
+        cy, cx = divmod(cell, nx)
+        gx, gy = grid_meta["MinCellX"] + cx, grid_meta["MinCellY"] + cy
+        has_ext = False
+        for pi in range(s, e):
+            pos = reg_pts[pi].find("vPositionAndDirection")
+            x, y = float(pos.attrib["x"]), float(pos.attrib["y"])
+            if math.floor(x / grid_meta["CellDimX"]) != gx or math.floor(y / grid_meta["CellDimY"]) != gy:
+                raise ScenarioPatchError(
+                    f"post-build AccelGrid mismatch on point #{pi} at cell {cell}"
+                )
+            if "ExtendedRange" in (reg_pts[pi].findtext("Flags") or ""):
+                has_ext = True
+        if has_ext != bool(rv & 0x8000):
+            raise ScenarioPatchError(f"post-build ExtendedRange bit15 mismatch at cell {cell}")
+
+
 def _apply_structured_rules(
     data: bytearray,
     tp_names: list[str],
@@ -208,7 +640,7 @@ def _apply_structured_rules(
     vms_names: list[str],
     points: list[dict[str, Any]],
     edits: list[dict[str, Any]],
-) -> None:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     def write_window(rec: dict[str, Any], start: int, end: int) -> None:
         if not (0 <= start <= 24 and 0 <= end <= 24):
             raise ScenarioPatchError(f"invalid time window {start}..{end}")
@@ -230,6 +662,16 @@ def _apply_structured_rules(
         data[rec["offset"] + OFF_MODEL_SET] = new_ms
         rec["model_set"] = new_ms
 
+    def write_flags(rec: dict[str, Any], set_mask: int, clear_mask: int) -> None:
+        if rec["chained"] and (clear_mask & SCENARIO_FLAG_BITS["NoSpawn"]):
+            raise ScenarioPatchError(
+                f"refusing to clear NoSpawn on ChainingGraph point #{rec['index']}"
+            )
+        off = rec["offset"] + OFF_FLAGS
+        cur = struct.unpack_from("<I", data, off)[0]
+        nxt = (cur | set_mask) & ~clear_mask
+        struct.pack_into("<I", data, off, nxt)
+
     def write_pos(rec: dict[str, Any], pos_spec: Any) -> None:
         if rec["chained"]:
             raise ScenarioPatchError(
@@ -249,6 +691,17 @@ def _apply_structured_rules(
         struct.pack_into("<ffff", data, rec["offset"] + 0x20, nx, ny, nz, nw)
         rec["x"], rec["y"], rec["z"], rec["w"] = nx, ny, nz, nw
 
+    tp_names = list(tp_names)
+    pms_names = list(pms_names)
+    vms_names = list(vms_names)
+    local_tables = {
+        "TypeNames": tp_names,
+        "PedModelSetNames": pms_names,
+        "VehicleModelSetNames": vms_names,
+    }
+    add_lookups_ops: list[dict[str, Any]] = []
+    append_specs: list[dict[str, Any]] = []
+
     for edit in edits:
         rules = edit.get("rules")
         if not isinstance(rules, list) or not rules:
@@ -257,6 +710,26 @@ def _apply_structured_rules(
             if not isinstance(rule, dict):
                 raise ScenarioPatchError(f"invalid rule: {rule!r}")
             action = rule.get("action")
+
+            if action == "add_lookups":
+                add_lookups_ops.append(rule)
+                for tname, tbl in local_tables.items():
+                    extras = rule.get(tname)
+                    if isinstance(extras, list):
+                        existing_h = {_token_to_u32(n) for n in tbl}
+                        for raw_name in extras:
+                            if isinstance(raw_name, str) and raw_name.strip():
+                                nh = _token_to_u32(raw_name)
+                                if nh not in existing_h:
+                                    tbl.append(raw_name.strip())
+                                    existing_h.add(nh)
+                continue
+            if action == "append_points":
+                pts_list = rule.get("points")
+                if not isinstance(pts_list, list) or not pts_list:
+                    raise ScenarioPatchError("append_points requires non-empty 'points'")
+                append_specs.extend(pts_list)
+                continue
 
             set_type = rule.get("set_type")
             new_type_idx = (
@@ -280,6 +753,9 @@ def _apply_structured_rules(
                     vms_names, "VehicleModelSetNames", str(set_veh_ms)
                 )
 
+            set_mask = _flags_mask(rule["set_flags"], "set_flags") if "set_flags" in rule else 0
+            clear_mask = _flags_mask(rule["clear_flags"], "clear_flags") if "clear_flags" in rule else 0
+
             if action == "patch_indices":
                 indices = rule.get("indices")
                 if not isinstance(indices, list) or not indices:
@@ -292,6 +768,8 @@ def _apply_structured_rules(
                         write_type(rec, new_type_idx)
                     if new_ms_idx is not None:
                         write_ms(rec, new_ms_idx)
+                    if set_mask or clear_mask:
+                        write_flags(rec, set_mask, clear_mask)
                     if "set_pos" in rule:
                         if len(indices) != 1:
                             raise ScenarioPatchError(
@@ -350,6 +828,8 @@ def _apply_structured_rules(
                             write_type(rec, new_type_idx)
                         if new_ms_idx is not None:
                             write_ms(rec, new_ms_idx)
+                        if set_mask or clear_mask:
+                            write_flags(rec, set_mask, clear_mask)
                         write_window(rec, int(tier["start"]), int(tier["end"]))
                 else:
                     for rec in matched:
@@ -357,14 +837,19 @@ def _apply_structured_rules(
                             write_type(rec, new_type_idx)
                         if new_ms_idx is not None:
                             write_ms(rec, new_ms_idx)
+                        if set_mask or clear_mask:
+                            write_flags(rec, set_mask, clear_mask)
                         if "start" in rule and "end" in rule:
                             write_window(rec, int(rule["start"]), int(rule["end"]))
             else:
                 raise ScenarioPatchError(f"unsupported in_place_patch action {action!r}")
 
+    return add_lookups_ops, append_specs
+
 
 def _apply_structured_in_place(base_data: bytes, edits: list[dict[str, Any]]) -> bytes:
     header, body = _decompress(base_data)
+    orig_meta = _parse_parmeta_header(body)
     with tempfile.TemporaryDirectory(prefix="lucidv-scen-dump-") as td:
         in_ymt = Path(td) / "in.ymt"
         in_ymt.write_bytes(base_data)
@@ -380,23 +865,55 @@ def _apply_structured_in_place(base_data: bytes, edits: list[dict[str, Any]]) ->
         except ET.ParseError as exc:
             raise ScenarioPatchError(f"failed to parse dumped scenario XML: {exc}") from exc
 
-    lookups = root.find("LookUps")
-    if lookups is None:
+    lookups_el = root.find("LookUps")
+    if lookups_el is None:
         raise ScenarioPatchError("scenario XML is missing <LookUps>")
-    tp_names = [(it.text or "").strip() for it in lookups.findall("TypeNames/Item")]
-    pms_names = [(it.text or "").strip() for it in lookups.findall("PedModelSetNames/Item")]
-    vms_names = [(it.text or "").strip() for it in lookups.findall("VehicleModelSetNames/Item")]
+    lookups = {
+        tag: [(it.text or "").strip() for it in lookups_el.findall(f"{tag}/Item")]
+        for tag, _ in REG_OFF_LOOKUPS
+    }
+    ag = root.find("AccelGrid")
+    if ag is None:
+        raise ScenarioPatchError("scenario XML is missing <AccelGrid>")
+    grid_meta = {
+        "MinCellX": int(ag.find("MinCellX").attrib["value"]),
+        "MaxCellX": int(ag.find("MaxCellX").attrib["value"]),
+        "MinCellY": int(ag.find("MinCellY").attrib["value"]),
+        "MaxCellY": int(ag.find("MaxCellY").attrib["value"]),
+        "CellDimX": float(ag.find("CellDimX").attrib["value"]),
+        "CellDimY": float(ag.find("CellDimY").attrib["value"]),
+    }
+    orig_region_pts = len(root.findall("./Points/MyPoints/Item"))
 
     points = _map_xml_points_to_offsets(root, body)
     data = bytearray(body)
-    _apply_structured_rules(data, tp_names, pms_names, vms_names, points, edits)
+    add_lookups_ops, append_specs = _apply_structured_rules(
+        data,
+        lookups["TypeNames"],
+        lookups["PedModelSetNames"],
+        lookups["VehicleModelSetNames"],
+        points,
+        edits,
+    )
+
+    relocated = False
+    if add_lookups_ops or append_specs:
+        header, data = _rebuild_lookups_and_append_points(
+            header, data, lookups, add_lookups_ops, append_specs, grid_meta
+        )
+        relocated = True
 
     patched_body = bytes(data)
-    if len(patched_body) != len(body):
+    if not relocated and len(patched_body) != len(body):
         raise ScenarioPatchError("patched RSC7 body size changed unexpectedly")
     out = _compress(header, patched_body)
     if zlib.decompress(out[HEADER_SIZE:], -15) != patched_body:
         raise ScenarioPatchError("recompressed body does not round-trip")
+
+    if relocated:
+        _verify_relocated_output(
+            out, orig_meta, orig_region_pts + len(append_specs), grid_meta
+        )
     return out
 
 

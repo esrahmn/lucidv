@@ -1,0 +1,124 @@
+{
+  "id": "iter-131",
+  "description": "Restore vanilla inter-gang neutrality in relationships.dat (remove forced mutual Hate across all 13 gang factions so conflicts erupt organically from triggers rather than shoot-on-sight), grant PLAYER Respect across all 13 gang factions alongside civilians, and complete mutual Respect across CIVMALE and CIVFEMALE.",
+  "edits": [
+    {
+      "file": "common/data/relationships.dat",
+      "op": "remove_mutual_acquaintance",
+      "relation": "Hate",
+      "groups": [
+        "GANG_1",
+        "GANG_2",
+        "GANG_9",
+        "GANG_10",
+        "AMBIENT_GANG_LOST",
+        "AMBIENT_GANG_MEXICAN",
+        "AMBIENT_GANG_FAMILY",
+        "AMBIENT_GANG_BALLAS",
+        "AMBIENT_GANG_MARABUNTE",
+        "AMBIENT_GANG_CULT",
+        "AMBIENT_GANG_SALVA",
+        "AMBIENT_GANG_WEICHENG",
+        "AMBIENT_GANG_HILLBILLY"
+      ]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "CIVMALE",
+      "relation": "Respect",
+      "targets": ["CIVMALE"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "CIVFEMALE",
+      "relation": "Respect",
+      "targets": ["CIVFEMALE"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "GANG_1",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "GANG_2",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "GANG_9",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "GANG_10",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_LOST",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_MEXICAN",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_BALLAS",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_MARABUNTE",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_CULT",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_SALVA",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_WEICHENG",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    },
+    {
+      "file": "common/data/relationships.dat",
+      "op": "add_acquaintance",
+      "group": "AMBIENT_GANG_HILLBILLY",
+      "relation": "Respect",
+      "targets": ["PLAYER"]
+    }
+  ]
+}

@@ -313,48 +313,14 @@ def _add_relationships_acquaintance(
         lines.insert(last_active_idx + 1, new_line)
 
 
-def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
-    """Edit acquaintance relationships in relationships.dat.
-
-    Supported ops:
-    - ``remove_acquaintance``: remove listed ``targets`` from ``group``'s
-      ``relation`` lines (deleting empty relation lines); set
-      ``allow_missing_remove: true`` to tolerate absent legacy entries.
-    - ``add_acquaintance``: add ``targets`` under ``group``'s ``relation``.
-    - ``add_mutual_acquaintance``: add symmetric ``relation`` between every
-      distinct pair in ``groups``.
-    """
-    op = edit.get("op", "remove_acquaintance")
-    relation = edit.get("relation")
-    if relation not in _VALID_RELATIONS:
-        raise LucidVError(f"relationships: invalid 'relation': {relation!r}")
-
-    if op == "add_mutual_acquaintance":
-        groups = _validate_group_list(edit.get("groups"), "groups")
-        if len(groups) < 2:
-            raise LucidVError(
-                "relationships: 'add_mutual_acquaintance' requires at least 2 groups"
-            )
-        for group in groups:
-            others = [other for other in groups if other != group]
-            _add_relationships_acquaintance(lines, group, relation, others)
-        return
-
-    if op not in ("remove_acquaintance", "add_acquaintance"):
-        raise LucidVError(f"relationships: unsupported op {op!r}")
-
-    group = edit.get("group")
-    if not isinstance(group, str) or not _GROUP_NAME_RE.fullmatch(group):
-        raise LucidVError(f"relationships: invalid 'group': {group!r}")
-    normalized_targets = _validate_group_list(edit.get("targets"), "targets")
-
-    if op == "add_acquaintance":
-        _add_relationships_acquaintance(lines, group, relation, normalized_targets)
-        return
-
-    allow_missing_remove = bool(edit.get("allow_missing_remove", False))
+def _remove_relationships_acquaintance(
+    lines: list[str],
+    group: str,
+    relation: str,
+    targets: list[str],
+    allow_missing_remove: bool = False,
+) -> None:
     group_i, end = _find_relationships_group_span(lines, group)
-
     matched: list[dict[str, Any]] = []
     for j in range(group_i + 1, end):
         body, ending = split_ending(lines[j])
@@ -371,7 +337,7 @@ def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
         if allow_missing_remove:
             return
         raise LucidVError(f"relationships: group {group!r} has no {relation} line")
-    for target in normalized_targets:
+    for target in targets:
         for rec in matched:
             if target in rec["tokens"][1:]:
                 rec["tokens"].remove(target)
@@ -389,3 +355,59 @@ def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
     for rec in sorted(matched, key=lambda item: item["index"], reverse=True):
         if len(rec["tokens"]) == 1:
             del lines[rec["index"]]
+
+
+def apply_relationships_edit(lines: list[str], edit: dict[str, Any]) -> None:
+    """Edit acquaintance relationships in relationships.dat.
+
+    Supported ops:
+    - ``remove_acquaintance``: remove listed ``targets`` from ``group``'s
+      ``relation`` lines (deleting empty relation lines); set
+      ``allow_missing_remove: true`` to tolerate absent legacy entries.
+    - ``remove_mutual_acquaintance``: remove symmetric ``relation`` between
+      every distinct pair in ``groups``.
+    - ``add_acquaintance``: add ``targets`` under ``group``'s ``relation``.
+    - ``add_mutual_acquaintance``: add symmetric ``relation`` between every
+      distinct pair in ``groups``.
+    """
+    op = edit.get("op", "remove_acquaintance")
+    relation = edit.get("relation")
+    if relation not in _VALID_RELATIONS:
+        raise LucidVError(f"relationships: invalid 'relation': {relation!r}")
+
+    if op in ("add_mutual_acquaintance", "remove_mutual_acquaintance"):
+        groups = _validate_group_list(edit.get("groups"), "groups")
+        if len(groups) < 2:
+            raise LucidVError(
+                f"relationships: '{op}' requires at least 2 groups"
+            )
+        allow_missing_remove = bool(edit.get("allow_missing_remove", False))
+        for group in groups:
+            others = [other for other in groups if other != group]
+            if op == "add_mutual_acquaintance":
+                _add_relationships_acquaintance(lines, group, relation, others)
+            else:
+                _remove_relationships_acquaintance(
+                    lines, group, relation, others, allow_missing_remove
+                )
+        return
+
+    if op not in ("remove_acquaintance", "add_acquaintance"):
+        raise LucidVError(f"relationships: unsupported op {op!r}")
+
+    group = edit.get("group")
+    if not isinstance(group, str) or not _GROUP_NAME_RE.fullmatch(group):
+        raise LucidVError(f"relationships: invalid 'group': {group!r}")
+    normalized_targets = _validate_group_list(edit.get("targets"), "targets")
+
+    if op == "add_acquaintance":
+        _add_relationships_acquaintance(lines, group, relation, normalized_targets)
+        return
+
+    _remove_relationships_acquaintance(
+        lines,
+        group,
+        relation,
+        normalized_targets,
+        bool(edit.get("allow_missing_remove", False)),
+    )

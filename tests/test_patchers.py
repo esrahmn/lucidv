@@ -1048,6 +1048,89 @@ class TestPatchOrderingAndXmlValidation(unittest.TestCase):
                 },
             )
 
+    def test_scenario_ymt_flags_and_relocated_append_on_vanilla(self) -> None:
+        van_ch = lib.VANILLA / "x64a.rpf" / "levels/gta5/scenario/chamberlain_hills.ymt"
+        van_st = lib.VANILLA / "update.rpf" / "x64/levels/gta5/scenario/strawberry.ymt"
+        if not van_ch.exists() or not van_st.exists():
+            self.skipTest("vanilla scenario YMTs not extracted")
+
+        # 1. Chamberlain: set_flags + append_points (must pass built-in rage dump & AccelGrid verification)
+        out_ch = scenario_ymt.apply_edits(
+            van_ch.read_bytes(),
+            [
+                {
+                    "op": "in_place_patch",
+                    "rules": [
+                        {
+                            "action": "patch_indices",
+                            "indices": [227],
+                            "set_flags": [
+                                "IgnoreMaxInRange",
+                                "NoVehicleSpawnMaxDistance",
+                                "HighPriority",
+                            ],
+                        },
+                        {
+                            "action": "append_points",
+                            "points": [
+                                {
+                                    "type": "WORLD_VEHICLE_EMPTY",
+                                    "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                                    "pos": [-178.80, -1623.00, 32.65, 0.01],
+                                    "start": 6,
+                                    "end": 2,
+                                    "flags": [
+                                        "IgnoreMaxInRange",
+                                        "NoVehicleSpawnMaxDistance",
+                                        "HighPriority",
+                                    ],
+                                }
+                            ],
+                        },
+                    ],
+                }
+            ],
+        )
+        _, body_ch = scenario_ymt._decompress(out_ch)
+        meta_ch = scenario_ymt._parse_parmeta_header(body_ch)
+        self.assertEqual((meta_ch["struct_cnt"], meta_ch["enum_cnt"], meta_ch["data_cnt"]), (13, 5, 11))
+
+        # 2. Strawberry: add_lookups + append_points referencing the newly added VehicleModelSet
+        out_st = scenario_ymt.apply_edits(
+            van_st.read_bytes(),
+            [
+                {
+                    "op": "in_place_patch",
+                    "rules": [
+                        {
+                            "action": "add_lookups",
+                            "VehicleModelSetNames": ["LOWRIDERS_MODDED_FAMILY"],
+                        },
+                        {
+                            "action": "append_points",
+                            "points": [
+                                {
+                                    "type": "WORLD_VEHICLE_EMPTY",
+                                    "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                                    "pos": [-95.86, -1455.30, 32.75, -0.69],
+                                    "start": 6,
+                                    "end": 2,
+                                    "flags": [
+                                        "IgnoreMaxInRange",
+                                        "NoVehicleSpawnMaxDistance",
+                                        "HighPriority",
+                                    ],
+                                }
+                            ],
+                        },
+                    ],
+                }
+            ],
+        )
+        _, body_st = scenario_ymt._decompress(out_st)
+        meta_st = scenario_ymt._parse_parmeta_header(body_st)
+        self.assertEqual((meta_st["struct_cnt"], meta_st["enum_cnt"], meta_st["data_cnt"]), (13, 5, 11))
+
 
 if __name__ == "__main__":
     unittest.main()

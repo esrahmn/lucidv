@@ -19,7 +19,8 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 | `update/update.rpf` | `common/data/ai/vehiclemodelsets.meta` | `modelsets_meta` | `vanilla` | `activities`, `traffic` |
 | `update/update.rpf` | `common/data/ai/ambientpedmodelsets.meta` | `modelsets_meta` | `vanilla` | `activities`, `npc` |
 | `update/update.rpf` | `common/data/ai/scenarios.meta` | `scenarios_meta` | `vanilla` | `activities`, `npc` |
-| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/XML) | `vanilla` (`x64a.rpf`) | `activities` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/parMeta) | `vanilla` (`x64a.rpf`) | `activities` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/strawberry.ymt` | `scenario_ymt` (RSC7/parMeta) | `vanilla` | `activities` |
 | `update/update.rpf` | `x64/levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 | `x64a.rpf` | `levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` | `activities` |
 
@@ -37,6 +38,7 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 - Natural-realistic agitation triggers & social escalation pacing (`iter-118`, `iter-120`): **`VERIFIED`** *(confirmed in-game 2026-12-27; built from vanilla)*
 - Balanced Cinematic Realism firearm feel across 13 core weapons (`iter-119`): **`VERIFIED`** *(confirmed in-game 2026-12-27; built from vanilla)*
 - Tactical advance, peek tempo, accuracy `0.50`, `SeeingRange=95m`, restored `CAgitatedActionFight` (`iter-110`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
-- Law/emergency neutrality toward gangs (`iter-096..097`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
+- Law/emergency neutrality toward gangs (`iter-096..097`, `iter-121`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
+- Vanilla inter-gang neutrality + mutual civilian & faction `PLAYER` respect (`iter-131`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
 - 24-hour Davis Ballas scenario points (`iter-040`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
 - Ambient gang reaction to dead bodies without active combat trigger (`iter-043`, `046`): **`RESEARCH`** *(confirmed not solvable with `BF_WillScanForDeadPeds` + perception metadata alone)*

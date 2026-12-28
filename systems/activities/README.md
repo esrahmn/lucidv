@@ -11,7 +11,8 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 | `update/update.rpf` | `common/data/ai/vehiclemodelsets.meta` | `modelsets_meta` | `vanilla` | `gangs`, `traffic` |
 | `update/update.rpf` | `common/data/ai/ambientpedmodelsets.meta` | `modelsets_meta` | `vanilla` | `gangs`, `npc` |
 | `update/update.rpf` | `common/data/ai/scenarios.meta` | `scenarios_meta` | `vanilla` | `gangs`, `npc` |
-| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/XML) | `vanilla` (`x64a.rpf`) | `gangs` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/chamberlain_hills.ymt` | `scenario_ymt` (RSC7/parMeta) | `vanilla` (`x64a.rpf`) | `gangs` |
+| `update/update.rpf` | `x64/levels/gta5/scenario/strawberry.ymt` | `scenario_ymt` (RSC7/parMeta) | `vanilla` | `gangs` |
 | `update/update.rpf` | `x64/levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` *(local hold)* | `gangs` |
 | `x64a.rpf` | `levels/gta5/scenario/davis.ymt` | `scenario_ymt` (RSC7) | `overlay` *(local hold)* | `gangs` |
 
@@ -30,11 +31,13 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 ## Engine Boundaries & Phased Roadmap
 
 - **Data-driven limits:** Scenario points spawn vehicles independently; coordinated multi-car leader-follower convoys require runtime scripting (`RESEARCH`) and are intentionally deferred until data-driven zone coverage is verified.
-- **Phase B (`RESEARCH` → `IMPLEMENTATION`):** Verify `rage resource build` RSC7 roundtrip on vanilla `davis.ymt` in-game so `davis.ymt` can migrate off local overlay onto `vanilla/`.
-- **Phase C (`RESEARCH`):** Expand vanilla-based adaptive gang & city scenario coverage to Chamberlain Hills, Strawberry, Rancho, East Vinewood, Slab City, Little Seoul, La Puerta, El Burro Heights, and light urban spots (Downtown Vinewood, Vespucci Beach South, Del Perro).
+- **Phase B (`iter-125`, `iter-126`, `iter-129`, `iter-130`, `iter-133`):** Pure in-place + single-page RSC7 relocated-block binary patching (`scripts/scenario_ymt.py`, preserving all 5 native `parMeta` enums without `rage resource build`) applied to vanilla `chamberlain_hills.ymt` (15 active parked Families lowriders + 5 converted civilian vehicle park/drive points + BMX + 3-shift adaptive `06:00–14:00` / `13:00–21:00` / `19:00–02:00` `GANG_FAMILY` hangout pacing) and vanilla `strawberry.ymt` (`LOWRIDERS_MODDED_FAMILY` lookup + 22 parked Families lowriders across all 4 Strawberry hubs including the corner-store brick-wall lot + 7 converted civilian turf vehicle park/drive points including `#461/#573` + 44 active `GANG_FAMILY` hangouts: 26 extended + 12 upgraded + 6 appended, all parked lowriders flagged `IgnoreMaxInRange | NoVehicleSpawnMaxDistance | HighPriority`, plus `NoSpawn` on all 4 red-kiosk pillar-clipping vanilla points `#301/#302/#309/#311`).
+- **Phase C (`RESEARCH`):** Expand vanilla-based adaptive gang & city scenario coverage to Davis (migrating off local overlay), Rancho, East Vinewood, Slab City, Little Seoul, La Puerta, El Burro Heights, and light urban spots (Downtown Vinewood, Vespucci Beach South, Del Perro).
 
 ## Current Feature Status
 
-- Vanilla-based gang vehicle/ped model sets and scenario catalog (`iter-124`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
-- `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase B)*
+- Vanilla-based gang vehicle/ped model sets and scenario catalog (`iter-124`): **`VERIFIED`**
+- Chamberlain Hills & Strawberry native Families parked lowriders + turf activity (`iter-125`, `iter-126`, `iter-129`, `iter-130`): **`VERIFIED`** *(in-game verified: Forum Drive HQ & Strawberry corner-store lowriders, hangouts, and clean red-kiosk/alley clearances)*
+- Chamberlain Hills 3-shift adaptive `GANG_FAMILY` hangout pacing (`iter-133`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
+- `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase C)*
 - Coordinated multi-vehicle convoys: **`RESEARCH`** *(requires runtime script evaluation)*
