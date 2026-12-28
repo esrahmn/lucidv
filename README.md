@@ -2,11 +2,11 @@
 
 **An immersive, pure data-driven world overhaul mod for GTA V Legacy (`1.0.3788.0`).**
 
-![GTA V Legacy](https://img.shields.io/badge/GTA%20V%20Legacy-1.0.3788.0-2ea44f?style=flat-square)
-![Architecture](https://img.shields.io/badge/Architecture-Pure%20Data--Driven-0969da?style=flat-square)
-![Delivery](https://img.shields.io/badge/Delivery-Overlay--Only%20(mods%2F)-6f42c1?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-Automated%20Unittest-2ea44f?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+![GTA V Legacy](https://img.shields.io/badge/GTA%20V-Legacy-FCAF17?style=for-the-badge&logo=rockstargames&logoColor=FCAF17)
+![Data-Driven](https://img.shields.io/badge/Data--Driven-JSON-0969da?style=for-the-badge&logo=json&logoColor=white)
+![Overlay](https://img.shields.io/badge/Overlay-mods%2F-6f42c1?style=for-the-badge&logo=steam&logoColor=white)
+![Python 3](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B)
+![MIT License](https://img.shields.io/badge/License-MIT-2ea44f?style=for-the-badge&logo=opensourceinitiative&logoColor=white)
 
 LucidV transforms Los Santos into a more cohesive, reactive, and atmospheric city — covering 24-hour lighting, ambient gang turf life, traffic flow, NPC incident reactions, weapon feel, and driving camera framing — built **deterministically from vanilla game data patches** with **no ReShade, ENB, custom shaders, `.ymap` map hacks, or runtime script overhead**.
 
