@@ -657,6 +657,12 @@ class TestTextAndXmlPatchers(unittest.TestCase):
                 },
             )
 
+        # Unknown caps key must fail loudly instead of silently skipping
+        with self.assertRaises(lib.LucidVError):
+            lib.apply_popcycle_edit(
+                lines, {"op": "clamp_max", "caps": {"peds": 26, "nonexistent_col": 10}}
+            )
+
         lib.apply_popcycle_edit(
             lines, {"op": "clamp_max", "caps": {"peds": 26, "scenario": 62, "max_scen_peds": 10}}
         )

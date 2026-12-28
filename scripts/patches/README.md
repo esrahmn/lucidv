@@ -107,18 +107,22 @@ Never use `rage resource build` on trailer-bearing PSO files — patchers edit `
   - Reaction timer: `reaction`, `timer`, `min` and/or `max`.
   - Set trigger: `set`, `reaction`, `fields`, optional `expected_count`.
 - **World incident reactions (`events_meta` — `common/data/events.meta`):**
-  - `op: "set_decisions"`: `response` (`CEventDecisionMakerResponse` `<Name>`) + `decisions` list of validated `Decision/Item` specs (every `task_ref` checked against defined `<TaskRef>` entries).
+  - `op: "set_decisions"`: `response` (`CEventDecisionMakerResponse` `<Name>`) + `decisions` list of validated `Decision/Item` specs. Each item requires `task` (validated against defined `<TaskRef>` names) and a non-empty `flags` list; optional fields default to `chance_player`/`chance_friend`/`chance_threat`/`chance_other` (`1.0`) and `min_dist_sq`/`max_dist_sq` (`-1.0`).
   ```json
   {
     "file": "common/data/events.meta",
     "op": "set_decisions",
-    "response": "EVENT_SHOT_FIRED",
+    "response": "DEFAULT_RESPONSE_SHOT_FIRED",
     "decisions": [
       {
-        "task_ref": "TASK_FLEE",
-        "chance": 0.85,
-        "valid_in_car": true,
-        "max_distance": 40.0
+        "task": "RESPONSE_TASK_THREAT",
+        "chance_player": 1.0,
+        "chance_friend": 0.0,
+        "chance_threat": 1.0,
+        "chance_other": 1.0,
+        "min_dist_sq": -1.0,
+        "max_dist_sq": 1600.0,
+        "flags": ["ValidInCar", "ValidInHeli", "InvalidIfFriendlyWithTarget"]
       }
     ]
   }
@@ -127,8 +131,9 @@ Never use `rage resource build` on trailer-bearing PSO files — patchers edit `
 ### Activities, Scenarios & Binary Scenario Regions
 
 - **Model sets (`modelsets_meta` — `vehiclemodelsets.meta`, `ambientpedmodelsets.meta`):**
-  - `op: "create_modelset"`: `name`, `models` list (and optional model fields) appended before `</ModelSets>`.
-  - `op: "add_models"`: `modelset`, `models` list appended before `</Models>` of an existing set.
+  - `op: "create_modelset"`: `modelset` (new unique `<Name>`) and non-empty `models` list appended before `</ModelSets>`.
+  - `op: "add_models"`: `modelset` (existing `<Name>`) and non-empty `models` list appended before `</Models>`.
+  - Each `models` entry takes `name` (required), optional `probability` (default `1.0`), and optional `variations` (`null` or object with `color1..4`, `window_tint`, `colour_combination`, `livery`, `mod_kit`, `extras`: `"Either"`/`"CantUse"`).
 - **Scenario catalog (`scenarios_meta` — `common/data/ai/scenarios.meta`):**
   - `op: "clone_scenario"`: `from`, `name`, plus optional `refs`, `fields`, `flags`, `clear_condition`.
   - `op: "set_fields"`: `scenario`, plus optional `refs`, `fields`, `flags`, `clear_condition`.

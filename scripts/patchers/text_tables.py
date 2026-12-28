@@ -199,13 +199,15 @@ def apply_popcycle_edit(
         return
     if op != "clamp_max":
         raise LucidVError(f"popcycle: unsupported op {op!r}")
-    caps = {
-        POPCYCLE_COL_MAP[k]: int(v)
-        for k, v in edit.get("caps", {}).items()
-        if k in POPCYCLE_COL_MAP
-    }
-    if not caps:
+    raw_caps = edit.get("caps")
+    if not isinstance(raw_caps, dict) or not raw_caps:
         raise LucidVError("popcycle: edit requires non-empty 'caps'")
+    unknown_caps = [k for k in raw_caps if k not in POPCYCLE_COL_MAP]
+    if unknown_caps:
+        raise LucidVError(
+            f"popcycle: unknown caps column(s): {', '.join(sorted(unknown_caps))}"
+        )
+    caps = {POPCYCLE_COL_MAP[k]: int(v) for k, v in raw_caps.items()}
     for idx, line in enumerate(lines):
         stripped = line.lstrip()
         if not stripped or stripped.startswith("/"):
