@@ -1,0 +1,25 @@
+{
+  "id": "iter-138",
+  "description": "Add the missing 4th active 24-hour (00:00-24:00) WORLD_VEHICLE_EMPTY Families lowrider bay in front of the Strawberry brick-wall ladder (-17.39376, -1405.1489, 28.273468, backed-in heading -1.5551064) with IgnoreMaxInRange + NoVehicleSpawnMaxDistance + HighPriority flags while keeping the vanilla chained PARK_PERPENDICULAR_NOSE_IN point #461 intact.",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/strawberry.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "append_points",
+          "points": [
+            {
+              "type": "WORLD_VEHICLE_EMPTY",
+              "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+              "pos": [-17.39376, -1405.1489, 28.273468, -1.5551064],
+              "start": 0,
+              "end": 24,
+              "flags": ["IgnoreMaxInRange", "NoVehicleSpawnMaxDistance", "HighPriority"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

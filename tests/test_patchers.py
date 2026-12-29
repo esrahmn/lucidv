@@ -1164,6 +1164,121 @@ class TestBinaryPatchers(unittest.TestCase):
                 ],
             )
 
+    def test_scenario_ymt_patch_appended_relocates_prior_spec(self) -> None:
+        buf = bytearray(64)
+        tp_names = ["WORLD_VEHICLE_EMPTY"]
+        pms_names = ["none"]
+        vms_names = ["none", "LOWRIDERS_MODDED_FAMILY"]
+        points = [
+            {
+                "index": 0,
+                "offset": 0,
+                "type": 0,
+                "model_set": 0,
+                "start": 0,
+                "end": 24,
+                "chained": False,
+            }
+        ]
+        _add, appended = scenario_ymt._apply_structured_rules(
+            buf,
+            tp_names,
+            pms_names,
+            vms_names,
+            points,
+            [
+                {
+                    "op": "in_place_patch",
+                    "rules": [
+                        {
+                            "action": "append_points",
+                            "points": [
+                                {
+                                    "type": "WORLD_VEHICLE_EMPTY",
+                                    "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                                    "pos": [-17.94, -1412.62, 28.35, 1.54],
+                                    "start": 6,
+                                    "end": 2,
+                                    "flags": ["HighPriority"],
+                                }
+                            ],
+                        },
+                        {
+                            "action": "patch_appended",
+                            "points": [
+                                {
+                                    "from_pos": [-17.94, -1412.62, 28.35, 1.54],
+                                    "pos": [-17.27637, -1412.6301, 28.273468, -1.5551064],
+                                    "set_flags": ["ExtendedRange"],
+                                }
+                            ],
+                        },
+                        {
+                            "action": "patch_appended",
+                            "types": ["WORLD_VEHICLE_EMPTY"],
+                            "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+                            "expected_count": 1,
+                            "start": 0,
+                            "end": 24,
+                        },
+                        {
+                            "action": "patch_indices",
+                            "indices": [0],
+                            "set_available_in_mp_sp": 2,
+                        },
+                    ],
+                }
+            ],
+        )
+        self.assertEqual(
+            appended[0]["pos"], [-17.27637, -1412.6301, 28.273468, -1.5551064]
+        )
+        self.assertEqual((appended[0]["start"], appended[0]["end"]), (0, 24))
+        self.assertIn("ExtendedRange", appended[0]["flags"])
+        self.assertEqual(buf[scenario_ymt.OFF_AVAILABLE_IN_MPSP], 2)
+
+        with self.assertRaises(scenario_ymt.ScenarioPatchError):
+            scenario_ymt._apply_structured_rules(
+                buf,
+                tp_names,
+                pms_names,
+                vms_names,
+                points,
+                [
+                    {
+                        "op": "in_place_patch",
+                        "rules": [
+                            {"action": "patch_indices", "indices": [0], "set_available_in_mp_sp": 3}
+                        ],
+                    }
+                ],
+            )
+
+        with self.assertRaises(scenario_ymt.ScenarioPatchError):
+            scenario_ymt._apply_structured_rules(
+                buf,
+                tp_names,
+                pms_names,
+                vms_names,
+                points,
+                [
+                    {
+                        "op": "in_place_patch",
+                        "rules": [
+                            {
+                                "action": "patch_appended",
+                                "points": [
+                                    {
+                                        "from_pos": [-999.0, 0.0, 0.0, 0.0],
+                                        "pos": [-17.27637, -1412.6301, 28.273468, -1.5551064],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            )
+
 
 class TestPatchOrderingAndXmlValidation(unittest.TestCase):
     def test_load_patches_numeric_order_past_999(self) -> None:

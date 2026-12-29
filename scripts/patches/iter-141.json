@@ -1,0 +1,33 @@
+{
+  "id": "iter-141",
+  "description": "Add the ExtendedRange flag (bit 22, updating AccelGrid hash_E529D603 bit-15 automatically) to the 4 primary Strawberry brick-wall Families lowrider bays so they enter the scenario vehicle spawn queue earlier from farther away and win vehicle pool slots reliably across approach directions, while keeping all 23 Strawberry bays intact.",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/strawberry.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "patch_appended",
+          "points": [
+            {
+              "from_pos": [-17.27637, -1412.6301, 28.273468, -1.5551064],
+              "set_flags": ["ExtendedRange"]
+            },
+            {
+              "from_pos": [-17.336637, -1408.7893, 28.273468, -1.5551064],
+              "set_flags": ["ExtendedRange"]
+            },
+            {
+              "from_pos": [-17.39376, -1405.1489, 28.273468, -1.5551064],
+              "set_flags": ["ExtendedRange"]
+            },
+            {
+              "from_pos": [-17.28799, -1401.4114, 28.273468, -1.5551064],
+              "set_flags": ["ExtendedRange"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

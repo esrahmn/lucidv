@@ -1,0 +1,62 @@
+{
+  "id": "iter-140",
+  "description": "Make all Strawberry Families turf scenarios active 24 hours (00:00-24:00) across all 23 parked lowrider bays, 4 drive-in lowrider points, and 44 active GANG_FAMILY hangouts, and mark vanilla civilian traffic parking attractors #461 (brick-wall bay 3), #230 (Carson South), and #84 (South Strawberry) as MP-only (uAvailableInMpSp=2) so ambient civilian cars stop pulling nose-in and displacing parked Families lowriders in Single Player while keeping ChainingGraph intact.",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/strawberry.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "patch_indices",
+          "indices": [84, 230, 461],
+          "set_available_in_mp_sp": 2
+        },
+        {
+          "action": "patch_indices",
+          "indices": [423, 442, 470, 573],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "action": "patch_matching",
+          "types": [
+            "WORLD_HUMAN_HANG_OUT_STREET",
+            "WORLD_HUMAN_DRINKING",
+            "WORLD_HUMAN_SMOKING",
+            "WORLD_HUMAN_SMOKING_POT",
+            "WORLD_HUMAN_DRUG_DEALER",
+            "WORLD_HUMAN_DRUG_DEALER_HARD",
+            "WORLD_HUMAN_STAND_MOBILE",
+            "WORLD_HUMAN_LEANING"
+          ],
+          "ped_modelset": "GANG_FAMILY",
+          "standalone_only": true,
+          "expected_count": 38,
+          "start": 0,
+          "end": 24
+        },
+        {
+          "action": "patch_indices",
+          "indices": [435, 458],
+          "start": 0,
+          "end": 24
+        },
+        {
+          "action": "patch_appended",
+          "types": ["WORLD_VEHICLE_EMPTY"],
+          "vehicle_modelset": "LOWRIDERS_MODDED_FAMILY",
+          "expected_count": 23,
+          "start": 0,
+          "end": 24
+        },
+        {
+          "action": "patch_appended",
+          "ped_modelset": "GANG_FAMILY",
+          "expected_count": 6,
+          "start": 0,
+          "end": 24
+        }
+      ]
+    }
+  ]
+}

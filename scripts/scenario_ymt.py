@@ -8,6 +8,7 @@ little-endian ``rage::parMeta`` (``0DRP``) image containing 64-byte
 - ``+0x15`` (``off + 0x05``): ``iType`` (u8, index into ``LookUps/TypeNames``)
 - ``+0x16`` (``off + 0x06``): ``ModelSetId`` (u8, index into ``PedModelSetNames``
   or ``VehicleModelSetNames``)
+- ``+0x1a`` (``off + 0x0a``): ``uAvailableInMpSp`` (u8, 0=Both, 1=SP only, 2=MP only)
 - ``+0x1b`` (``off + 0x0b``): ``iTimeStartOverride`` (u8, hour 0..24)
 - ``+0x1c`` (``off + 0x0c``): ``iTimeEndOverride`` (u8, hour 0..24)
 - ``+0x24`` (``off + 0x14``): ``Flags`` (u32 LE bitmask)
@@ -45,6 +46,7 @@ HEADER_SIZE = 16
 POINT_SIZE = 64
 OFF_TYPE = 0x05
 OFF_MODEL_SET = 0x06
+OFF_AVAILABLE_IN_MPSP = 0x0A
 OFF_TIME_START = 0x0B
 OFF_TIME_END = 0x0C
 OFF_FLAGS = 0x14
@@ -662,6 +664,13 @@ def _apply_structured_rules(
         data[rec["offset"] + OFF_MODEL_SET] = new_ms
         rec["model_set"] = new_ms
 
+    def write_avail(rec: dict[str, Any], avail: int) -> None:
+        if isinstance(avail, bool) or not isinstance(avail, int) or not (0 <= avail <= 2):
+            raise ScenarioPatchError(
+                f"invalid set_available_in_mp_sp {avail!r} (expected 0=Both, 1=SP, 2=MP)"
+            )
+        data[rec["offset"] + OFF_AVAILABLE_IN_MPSP] = avail
+
     def write_flags(rec: dict[str, Any], set_mask: int, clear_mask: int) -> None:
         if rec["chained"] and (clear_mask & SCENARIO_FLAG_BITS["NoSpawn"]):
             raise ScenarioPatchError(
@@ -728,7 +737,131 @@ def _apply_structured_rules(
                 pts_list = rule.get("points")
                 if not isinstance(pts_list, list) or not pts_list:
                     raise ScenarioPatchError("append_points requires non-empty 'points'")
-                append_specs.extend(pts_list)
+                append_specs.extend(
+                    dict(p) if isinstance(p, dict) else p for p in pts_list
+                )
+                continue
+            if action == "patch_appended":
+                changes = rule.get("points")
+                if changes is not None:
+                    if not isinstance(changes, list) or not changes:
+                        raise ScenarioPatchError("patch_appended 'points' must be non-empty")
+                    for change in changes:
+                        if not isinstance(change, dict):
+                            raise ScenarioPatchError(f"invalid patch_appended entry: {change!r}")
+                        old_pos = change.get("from_pos")
+                        new_pos = change.get("pos")
+                        has_window = "start" in change and "end" in change
+                        add_fl = change.get("set_flags")
+                        rem_fl = change.get("clear_flags")
+                        if not isinstance(old_pos, list) or len(old_pos) != 4:
+                            raise ScenarioPatchError(
+                                "patch_appended entries require 4-value 'from_pos'"
+                            )
+                        if new_pos is None and not has_window and add_fl is None and rem_fl is None:
+                            raise ScenarioPatchError(
+                                "patch_appended entries require 'pos', 'start'/'end', 'set_flags', or 'clear_flags'"
+                            )
+                        if new_pos is not None and (
+                            not isinstance(new_pos, list) or len(new_pos) != 4
+                        ):
+                            raise ScenarioPatchError(
+                                "patch_appended 'pos' must be a 4-value list"
+                            )
+                        if add_fl is not None:
+                            _flags_mask(add_fl, "patch_appended.set_flags")
+                        if rem_fl is not None:
+                            _flags_mask(rem_fl, "patch_appended.clear_flags")
+                        old_vals = [float(v) for v in old_pos]
+                        matches = []
+                        for spec in append_specs:
+                            if not isinstance(spec, dict):
+                                continue
+                            spec_pos = spec.get("pos")
+                            if not isinstance(spec_pos, list) or len(spec_pos) != 4:
+                                continue
+                            if all(
+                                abs(float(a) - b) <= 1e-4
+                                for a, b in zip(spec_pos, old_vals)
+                            ):
+                                matches.append(spec)
+                        if len(matches) != 1:
+                            raise ScenarioPatchError(
+                                f"patch_appended matched {len(matches)} appended points for "
+                                f"from_pos={old_pos}, expected 1"
+                            )
+                        if new_pos is not None:
+                            matches[0]["pos"] = [float(v) for v in new_pos]
+                        if has_window:
+                            sh, eh = int(change["start"]), int(change["end"])
+                            if not (0 <= sh <= 24 and 0 <= eh <= 24):
+                                raise ScenarioPatchError(
+                                    f"patch_appended invalid time window {sh}..{eh}"
+                                )
+                            matches[0]["start"] = sh
+                            matches[0]["end"] = eh
+                        if add_fl is not None or rem_fl is not None:
+                            cur_flags = list(matches[0].get("flags") or [])
+                            if add_fl is not None:
+                                for fl in add_fl:
+                                    if fl not in cur_flags:
+                                        cur_flags.append(fl)
+                            if rem_fl is not None:
+                                cur_flags = [fl for fl in cur_flags if fl not in rem_fl]
+                            matches[0]["flags"] = cur_flags
+                    continue
+
+                if "start" not in rule or "end" not in rule:
+                    raise ScenarioPatchError(
+                        "patch_appended requires 'points' or bulk 'start'/'end'"
+                    )
+                sh, eh = int(rule["start"]), int(rule["end"])
+                if not (0 <= sh <= 24 and 0 <= eh <= 24):
+                    raise ScenarioPatchError(
+                        f"patch_appended invalid time window {sh}..{eh}"
+                    )
+                want_types = (
+                    {_canonical_token(str(t)) for t in rule["types"]}
+                    if rule.get("types")
+                    else None
+                )
+                want_vms = (
+                    _canonical_token(str(rule["vehicle_modelset"]))
+                    if rule.get("vehicle_modelset") is not None
+                    else None
+                )
+                want_pms = (
+                    _canonical_token(str(rule["ped_modelset"]))
+                    if rule.get("ped_modelset") is not None
+                    else None
+                )
+                matched_specs = []
+                for spec in append_specs:
+                    if not isinstance(spec, dict):
+                        continue
+                    if want_types is not None and _canonical_token(str(spec.get("type", ""))) not in want_types:
+                        continue
+                    if want_vms is not None and (
+                        spec.get("vehicle_modelset") is None
+                        or _canonical_token(str(spec["vehicle_modelset"])) != want_vms
+                    ):
+                        continue
+                    if want_pms is not None and (
+                        spec.get("ped_modelset") is None
+                        or _canonical_token(str(spec["ped_modelset"])) != want_pms
+                    ):
+                        continue
+                    matched_specs.append(spec)
+                expected = rule.get("expected_count")
+                if expected is not None and len(matched_specs) != int(expected):
+                    raise ScenarioPatchError(
+                        f"patch_appended matched {len(matched_specs)} points, expected {expected}"
+                    )
+                if not matched_specs:
+                    raise ScenarioPatchError(f"patch_appended matched 0 points: {rule}")
+                for spec in matched_specs:
+                    spec["start"] = sh
+                    spec["end"] = eh
                 continue
 
             set_type = rule.get("set_type")
@@ -755,6 +888,7 @@ def _apply_structured_rules(
 
             set_mask = _flags_mask(rule["set_flags"], "set_flags") if "set_flags" in rule else 0
             clear_mask = _flags_mask(rule["clear_flags"], "clear_flags") if "clear_flags" in rule else 0
+            set_avail = rule.get("set_available_in_mp_sp")
 
             if action == "patch_indices":
                 indices = rule.get("indices")
@@ -770,6 +904,8 @@ def _apply_structured_rules(
                         write_ms(rec, new_ms_idx)
                     if set_mask or clear_mask:
                         write_flags(rec, set_mask, clear_mask)
+                    if set_avail is not None:
+                        write_avail(rec, set_avail)
                     if "set_pos" in rule:
                         if len(indices) != 1:
                             raise ScenarioPatchError(
@@ -830,6 +966,8 @@ def _apply_structured_rules(
                             write_ms(rec, new_ms_idx)
                         if set_mask or clear_mask:
                             write_flags(rec, set_mask, clear_mask)
+                        if set_avail is not None:
+                            write_avail(rec, set_avail)
                         write_window(rec, int(tier["start"]), int(tier["end"]))
                 else:
                     for rec in matched:
@@ -839,6 +977,8 @@ def _apply_structured_rules(
                             write_ms(rec, new_ms_idx)
                         if set_mask or clear_mask:
                             write_flags(rec, set_mask, clear_mask)
+                        if set_avail is not None:
+                            write_avail(rec, set_avail)
                         if "start" in rule and "end" in rule:
                             write_window(rec, int(rule["start"]), int(rule["end"]))
             else:
