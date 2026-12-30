@@ -44,6 +44,8 @@ import cameras_pso as pso
 RSC7_MAGIC = b"RSC7"
 HEADER_SIZE = 16
 POINT_SIZE = 64
+CHAIN_NODE_SIZE = 32
+CHAIN_NODE_STRUCT_HASH = 0xC71EC7F7
 OFF_TYPE = 0x05
 OFF_MODEL_SET = 0x06
 OFF_AVAILABLE_IN_MPSP = 0x0A
@@ -185,6 +187,25 @@ def _parse_parmeta_point_blocks(body: bytes) -> list[tuple[int, int]]:
     return blocks
 
 
+def _parse_parmeta_chain_nodes_block(body: bytes, expected_count: int) -> int | None:
+    """Return the byte offset of the CScenarioChainingNode (0xc71ec7f7) block, or None."""
+    if expected_count == 0:
+        return None
+    meta = _parse_parmeta_header(body)
+    matches = [b for b in meta["blocks"] if b["struct_hash"] == CHAIN_NODE_STRUCT_HASH]
+    if len(matches) != 1:
+        raise ScenarioPatchError(
+            f"expected 1 CScenarioChainingNode block, found {len(matches)}"
+        )
+    blk = matches[0]
+    if blk["length"] != expected_count * CHAIN_NODE_SIZE:
+        raise ScenarioPatchError(
+            f"CScenarioChainingNode block length {blk['length']} != "
+            f"{expected_count} * {CHAIN_NODE_SIZE}"
+        )
+    return blk["offset"]
+
+
 def _map_xml_points_to_offsets(
     root: ET.Element, body: bytes
 ) -> list[dict[str, Any]]:
@@ -297,6 +318,7 @@ def _rebuild_lookups_and_append_points(
     add_lookups_ops: list[dict[str, Any]],
     append_specs: list[dict[str, Any]],
     grid_meta: dict[str, Any],
+    resort_points: bool = False,
 ) -> tuple[bytes, bytearray]:
     """Relocate grown LookUps and/or Region.MyPoints blocks into a single RSC7 page."""
     meta = _parse_parmeta_header(bytes(data))
@@ -395,7 +417,7 @@ def _rebuild_lookups_and_append_points(
     new_points_bytes: bytes | None = None
     new_point_count = mp_cnt
     new_grid_u16: list[int] | None = None
-    if append_specs:
+    if append_specs or resort_points:
         existing_records: list[bytes] = [
             bytes(data[mp_blk["offset"] + i * POINT_SIZE : mp_blk["offset"] + (i + 1) * POINT_SIZE])
             for i in range(mp_cnt)
@@ -497,6 +519,22 @@ def _rebuild_lookups_and_append_points(
     if new_points_bytes is None and new_lookup_bytes is None:
         return header, data
 
+    # Fast in-place path when only re-sorting existing Region.MyPoints (no growth)
+    if (
+        new_points_bytes is not None
+        and len(new_points_bytes) == mp_blk["length"]
+        and new_lookup_bytes is None
+    ):
+        assert new_grid_u16 is not None
+        data[mp_blk["offset"] : mp_blk["offset"] + mp_blk["length"]] = new_points_bytes
+        struct.pack_into(
+            f"<{len(new_grid_u16)}H",
+            data,
+            gi_blk["offset"] + gi_blk_rel,
+            *new_grid_u16,
+        )
+        return header, data
+
     # Step 3: Allocate relocated tail inside a single contiguous power-of-2 RSC7 virtual page
     cursor = _align16(len(data))
     mp_new_off: int | None = None
@@ -571,6 +609,7 @@ def _verify_relocated_output(
     orig_meta: dict[str, Any],
     expected_region_points: int,
     grid_meta: dict[str, Any],
+    moved_chain_checks: list[tuple[int, float, float, float]] | None = None,
 ) -> None:
     """Strict post-build invariant check via rage resource dump."""
     _, body = _decompress(out_bytes)
@@ -634,6 +673,31 @@ def _verify_relocated_output(
         if has_ext != bool(rv & 0x8000):
             raise ScenarioPatchError(f"post-build ExtendedRange bit15 mismatch at cell {cell}")
 
+    if moved_chain_checks:
+        xml_nodes = root.findall("./ChainingGraph/Nodes/Item")
+        pt_coords = []
+        for it in reg_pts:
+            p = it.find("vPositionAndDirection")
+            pt_coords.append((float(p.attrib["x"]), float(p.attrib["y"]), float(p.attrib["z"])))
+        for node_idx, tx, ty, tz in moved_chain_checks:
+            if not (0 <= node_idx < len(xml_nodes)):
+                raise ScenarioPatchError(f"post-build ChainingGraph node #{node_idx} out of range")
+            np = xml_nodes[node_idx].find("Position")
+            nx, ny, nz = float(np.attrib["x"]), float(np.attrib["y"]), float(np.attrib["z"])
+            if abs(nx - tx) > 1e-3 or abs(ny - ty) > 1e-3 or abs(nz - tz) > 1e-3:
+                raise ScenarioPatchError(
+                    f"post-build ChainingGraph node #{node_idx} position mismatch: "
+                    f"got ({nx}, {ny}, {nz}), expected ({tx}, {ty}, {tz})"
+                )
+            if not any(
+                abs(px - tx) <= 1e-3 and abs(py - ty) <= 1e-3 and abs(pz - tz) <= 1e-3
+                for px, py, pz in pt_coords
+            ):
+                raise ScenarioPatchError(
+                    f"post-build ChainingGraph node #{node_idx} at ({tx}, {ty}, {tz}) "
+                    f"has no matching MyPoints record"
+                )
+
 
 def _apply_structured_rules(
     data: bytearray,
@@ -642,7 +706,10 @@ def _apply_structured_rules(
     vms_names: list[str],
     points: list[dict[str, Any]],
     edits: list[dict[str, Any]],
-) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    chain_nodes_off: int | None = None,
+    chain_nodes_count: int = 0,
+    grid_meta: dict[str, Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], bool, list[tuple[int, float, float, float]]]:
     def write_window(rec: dict[str, Any], start: int, end: int) -> None:
         if not (0 <= start <= 24 and 0 <= end <= 24):
             raise ScenarioPatchError(f"invalid time window {start}..{end}")
@@ -710,6 +777,8 @@ def _apply_structured_rules(
     }
     add_lookups_ops: list[dict[str, Any]] = []
     append_specs: list[dict[str, Any]] = []
+    resort_points = False
+    moved_chain_checks: list[tuple[int, float, float, float]] = []
 
     for edit in edits:
         rules = edit.get("rules")
@@ -719,6 +788,74 @@ def _apply_structured_rules(
             if not isinstance(rule, dict):
                 raise ScenarioPatchError(f"invalid rule: {rule!r}")
             action = rule.get("action")
+
+            if action == "move_chained_nodes":
+                if chain_nodes_off is None or chain_nodes_count <= 0:
+                    raise ScenarioPatchError(
+                        "move_chained_nodes requires a ChainingGraph/Nodes block"
+                    )
+                node_moves = rule.get("nodes")
+                if not isinstance(node_moves, list) or not node_moves:
+                    raise ScenarioPatchError("move_chained_nodes requires non-empty 'nodes'")
+                for item in node_moves:
+                    if not isinstance(item, dict):
+                        raise ScenarioPatchError(f"invalid move_chained_nodes entry: {item!r}")
+                    node_idx = item.get("node_index")
+                    point_idx = item.get("point_index")
+                    pos_spec = item.get("pos")
+                    if (
+                        isinstance(node_idx, bool)
+                        or not isinstance(node_idx, int)
+                        or not (0 <= node_idx < chain_nodes_count)
+                    ):
+                        raise ScenarioPatchError(
+                            f"move_chained_nodes node_index out of range: {node_idx!r}"
+                        )
+                    if (
+                        isinstance(point_idx, bool)
+                        or not isinstance(point_idx, int)
+                        or not (0 <= point_idx < len(points))
+                    ):
+                        raise ScenarioPatchError(
+                            f"move_chained_nodes point_index out of range: {point_idx!r}"
+                        )
+                    if not isinstance(pos_spec, list) or len(pos_spec) != 4:
+                        raise ScenarioPatchError(
+                            f"move_chained_nodes pos expects [x, y, z, w], got {pos_spec!r}"
+                        )
+                    rec = points[point_idx]
+                    n_off = chain_nodes_off + node_idx * CHAIN_NODE_SIZE
+                    cx, cy, cz = struct.unpack_from("<fff", data, n_off)
+                    if (
+                        abs(cx - rec["x"]) > 0.02
+                        or abs(cy - rec["y"]) > 0.02
+                        or abs(cz - rec["z"]) > 0.02
+                    ):
+                        raise ScenarioPatchError(
+                            f"move_chained_nodes node #{node_idx} ({cx:.3f}, {cy:.3f}, {cz:.3f}) "
+                            f"does not match MyPoints #{point_idx} "
+                            f"({rec['x']:.3f}, {rec['y']:.3f}, {rec['z']:.3f})"
+                        )
+                    nx, ny, nz, nw = (float(v) for v in pos_spec)
+                    cdim_x = grid_meta["CellDimX"] if grid_meta else 32.0
+                    cdim_y = grid_meta["CellDimY"] if grid_meta else 32.0
+                    gx, gy = math.floor(nx / cdim_x), math.floor(ny / cdim_y)
+                    if grid_meta is not None and not (
+                        grid_meta["MinCellX"] <= gx <= grid_meta["MaxCellX"]
+                        and grid_meta["MinCellY"] <= gy <= grid_meta["MaxCellY"]
+                    ):
+                        raise ScenarioPatchError(
+                            f"move_chained_nodes node #{node_idx} ({nx:.2f}, {ny:.2f}) -> "
+                            f"cell ({gx}, {gy}) outside AccelGrid"
+                        )
+                    old_cell = (math.floor(rec["x"] / cdim_x), math.floor(rec["y"] / cdim_y))
+                    if old_cell != (gx, gy):
+                        resort_points = True
+                    struct.pack_into("<fff", data, n_off, nx, ny, nz)
+                    struct.pack_into("<ffff", data, rec["offset"] + 0x20, nx, ny, nz, nw)
+                    rec["x"], rec["y"], rec["z"], rec["w"] = nx, ny, nz, nw
+                    moved_chain_checks.append((node_idx, nx, ny, nz))
+                continue
 
             if action == "add_lookups":
                 add_lookups_ops.append(rule)
@@ -984,7 +1121,7 @@ def _apply_structured_rules(
             else:
                 raise ScenarioPatchError(f"unsupported in_place_patch action {action!r}")
 
-    return add_lookups_ops, append_specs
+    return add_lookups_ops, append_specs, resort_points, moved_chain_checks
 
 
 def _apply_structured_in_place(base_data: bytes, edits: list[dict[str, Any]]) -> bytes:
@@ -1024,24 +1161,35 @@ def _apply_structured_in_place(base_data: bytes, edits: list[dict[str, Any]]) ->
         "CellDimY": float(ag.find("CellDimY").attrib["value"]),
     }
     orig_region_pts = len(root.findall("./Points/MyPoints/Item"))
+    chain_nodes_count = len(root.findall("./ChainingGraph/Nodes/Item"))
+    chain_nodes_off = _parse_parmeta_chain_nodes_block(body, chain_nodes_count)
 
     points = _map_xml_points_to_offsets(root, body)
     data = bytearray(body)
-    add_lookups_ops, append_specs = _apply_structured_rules(
+    add_lookups_ops, append_specs, resort_points, moved_chain_checks = _apply_structured_rules(
         data,
         lookups["TypeNames"],
         lookups["PedModelSetNames"],
         lookups["VehicleModelSetNames"],
         points,
         edits,
+        chain_nodes_off=chain_nodes_off,
+        chain_nodes_count=chain_nodes_count,
+        grid_meta=grid_meta,
     )
 
     relocated = False
-    if add_lookups_ops or append_specs:
+    if add_lookups_ops or append_specs or resort_points:
         header, data = _rebuild_lookups_and_append_points(
-            header, data, lookups, add_lookups_ops, append_specs, grid_meta
+            header,
+            data,
+            lookups,
+            add_lookups_ops,
+            append_specs,
+            grid_meta,
+            resort_points=resort_points,
         )
-        relocated = True
+        relocated = bool(add_lookups_ops or append_specs)
 
     patched_body = bytes(data)
     if not relocated and len(patched_body) != len(body):
@@ -1050,9 +1198,13 @@ def _apply_structured_in_place(base_data: bytes, edits: list[dict[str, Any]]) ->
     if zlib.decompress(out[HEADER_SIZE:], -15) != patched_body:
         raise ScenarioPatchError("recompressed body does not round-trip")
 
-    if relocated:
+    if relocated or resort_points or moved_chain_checks:
         _verify_relocated_output(
-            out, orig_meta, orig_region_pts + len(append_specs), grid_meta
+            out,
+            orig_meta,
+            orig_region_pts + len(append_specs),
+            grid_meta,
+            moved_chain_checks=moved_chain_checks,
         )
     return out
 

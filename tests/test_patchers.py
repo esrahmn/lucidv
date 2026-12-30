@@ -1180,7 +1180,7 @@ class TestBinaryPatchers(unittest.TestCase):
                 "chained": False,
             }
         ]
-        _add, appended = scenario_ymt._apply_structured_rules(
+        _add, appended, _resort, _moved = scenario_ymt._apply_structured_rules(
             buf,
             tp_names,
             pms_names,
@@ -1525,6 +1525,54 @@ class TestPatchOrderingAndXmlValidation(unittest.TestCase):
         _, body_st = scenario_ymt._decompress(out_st)
         meta_st = scenario_ymt._parse_parmeta_header(body_st)
         self.assertEqual((meta_st["struct_cnt"], meta_st["enum_cnt"], meta_st["data_cnt"]), (13, 5, 11))
+
+        # 3. Strawberry: move_chained_nodes across AccelGrid cells (pure in-place re-sort + sync check)
+        out_move = scenario_ymt.apply_edits(
+            van_st.read_bytes(),
+            [
+                {
+                    "op": "in_place_patch",
+                    "rules": [
+                        {
+                            "action": "move_chained_nodes",
+                            "nodes": [
+                                {
+                                    "node_index": 161,
+                                    "point_index": 461,
+                                    "pos": [7.5291, -1416.026, 28.2962, -1.5071132],
+                                }
+                            ],
+                        }
+                    ],
+                }
+            ],
+        )
+        _, body_mv = scenario_ymt._decompress(out_move)
+        meta_mv = scenario_ymt._parse_parmeta_header(body_mv)
+        self.assertEqual((meta_mv["struct_cnt"], meta_mv["enum_cnt"], meta_mv["data_cnt"]), (13, 5, 11))
+
+        # Mismatched node_index / point_index pairing must fail loudly
+        with self.assertRaises(scenario_ymt.ScenarioPatchError):
+            scenario_ymt.apply_edits(
+                van_st.read_bytes(),
+                [
+                    {
+                        "op": "in_place_patch",
+                        "rules": [
+                            {
+                                "action": "move_chained_nodes",
+                                "nodes": [
+                                    {
+                                        "node_index": 161,
+                                        "point_index": 0,
+                                        "pos": [7.5291, -1416.026, 28.2962, -1.5071132],
+                                    }
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            )
 
 
 if __name__ == "__main__":

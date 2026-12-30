@@ -169,6 +169,8 @@ Never use `rage resource build` on trailer-bearing PSO files — patchers edit `
     - `patch_appended`: update points added by earlier `append_points` rules in the same target — either per-point `points` matching `from_pos` (within `1e-4`) to update `pos`, `start`/`end`, and/or `set_flags`/`clear_flags`, or bulk `start`/`end` filtered by `types`, `vehicle_modelset`, `ped_modelset` (+ optional `expected_count`).
     - `patch_matching`: filter by `types`, `ped_modelset` / `vehicle_modelset`, `standalone_only`, optional `expected_count` / `limit`, and apply `start`/`end` or round-robin `tiers: [{"start": 6, "end": 14}, ...]`, plus optional `set_flags`/`clear_flags`.
     - `append_points`: append new 64-byte `CScenarioPoint` records via Method A single-page RSC7 relocation (`type`, `vehicle_modelset` or `ped_modelset`, `pos: [x, y, z, heading_rad]`, `start`, `end`, `flags`).
+    - `patch_appended`: update appended points either per-point (`points: [{"from_pos": [...], "pos"?, "start"?, "end"?, "set_flags"?, "clear_flags"?}]`) or in bulk (`start`/`end` filtered by `types`, `vehicle_modelset`, `ped_modelset`, optional `expected_count`).
+    - `move_chained_nodes`: synchronously relocate `ChainingGraph/Nodes` (`0xC71EC7F7`, 32-byte records) and their paired `MyPoints` records (`nodes: [{"node_index": int, "point_index": int, "pos": [x, y, z, heading_rad]}]`), validating exact pre-move coordinate pairing and automatically re-sorting `AccelGrid` (`hash_E529D603`).
   - **Legacy mode** (used by `iter-040` on overlay-held `davis.ymt`): `model_set_id`, `type_ids`, `start`, `end`, `expected_count`.
   ```json
   {

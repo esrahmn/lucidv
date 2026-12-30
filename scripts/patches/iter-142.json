@@ -1,0 +1,60 @@
+{
+  "id": "iter-142",
+  "description": "Re-route the vanilla Strawberry ChainingGraph nose-in parking chain (nodes 156..161, vanilla MyPoints #467/#454/#449/#452/#460/#461) cleanly out of brick-wall bay 3 across the street (7.5291, -1416.0260) via synchronized in-place ChainingGraph.Nodes + MyPoints updates and AccelGrid rebuild, and restore #461/#573 to vanilla availability and 07:00-11:00 timing so passing civilian traffic never pulls nose-in into bay 3 while keeping ChainingGraph topology and root #573 intact.",
+  "edits": [
+    {
+      "file": "x64/levels/gta5/scenario/strawberry.ymt",
+      "op": "in_place_patch",
+      "rules": [
+        {
+          "action": "move_chained_nodes",
+          "nodes": [
+            {
+              "node_index": 156,
+              "point_index": 467,
+              "pos": [-11.230928, -1398.3303, 28.31891, -3.0186315]
+            },
+            {
+              "node_index": 157,
+              "point_index": 454,
+              "pos": [-11.038481, -1402.2424, 28.309004, -3.070147]
+            },
+            {
+              "node_index": 158,
+              "point_index": 449,
+              "pos": [-10.65401, -1405.3767, 28.228231, -2.670992]
+            },
+            {
+              "node_index": 159,
+              "point_index": 452,
+              "pos": [-8.187317, -1408.794, 28.264875, -2.3463316]
+            },
+            {
+              "node_index": 160,
+              "point_index": 460,
+              "pos": [-2.2828, -1412.933, 28.2517, -1.9258143]
+            },
+            {
+              "node_index": 161,
+              "point_index": 461,
+              "pos": [7.5291, -1416.026, 28.2962, -1.5071132]
+            }
+          ]
+        },
+        {
+          "action": "patch_indices",
+          "indices": [461],
+          "set_available_in_mp_sp": 0,
+          "start": 7,
+          "end": 11
+        },
+        {
+          "action": "patch_indices",
+          "indices": [573],
+          "start": 7,
+          "end": 11
+        }
+      ]
+    }
+  ]
+}
