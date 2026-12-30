@@ -31,9 +31,9 @@ Balances ordinary civilian threat responses, defensive self-protection loadouts,
 - **Ambient dead-body reaction:** Data-driven flags (`BF_WillScanForDeadPeds`, wider perception) did not make idle peds react to corpses without a combat trigger (`RESEARCH`).
 - **Euphoria / Ragdoll (`iter-079..094`):** Reverted from `main` and archived on branch `ragdoll-wip` (`RESEARCH`).
 
-## Current Feature Status
+## Feature Status
 
-- Natural-realistic agitation triggers & social escalation (`iter-118`, `iter-120`): **`VERIFIED`** *(confirmed in-game 2026-12-27)*
-- Balanced Cinematic Realism firearm feel (`iter-119`): **`VERIFIED`** *(confirmed in-game 2026-12-27)*
-- World-incident NPC & driver reactions (`events.meta`, `iter-128`): **`VERIFIED`** *(in-game verified by owner: calmer driver reactions and no mid-road freezing during gang fights; `HANDS_UP` rarely observed due to `SEEN_WEAPON_THREAT` / civilian bravery precedence)*
-- Civilian bravery `0.8/0.2` & `LOADOUT_CIVILIAN` bat+pistol (`iter-098`, `105`, `109`): **`IMPLEMENTATION`** *(installed; awaiting final in-game confirmation)*
+- Natural-realistic agitation triggers & social escalation (`iter-118`, `iter-120`): **`VERIFIED`**
+- Balanced Cinematic Realism firearm feel (`iter-119`): **`VERIFIED`**
+- World-incident NPC & driver reactions (`events.meta`, `iter-128`): **`VERIFIED`** — calmer driver reactions and no mid-road freezing during gang fights (`HANDS_UP` triggers selectively depending on `SEEN_WEAPON_THREAT` and civilian bravery precedence).
+- Civilian bravery `0.8/0.2` & `LOADOUT_CIVILIAN` bat+pistol (`iter-098`, `105`, `109`): **`IMPLEMENTATION`** — in testing.

@@ -35,15 +35,15 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 - **Phase B follow-up (`iter-138`, `iter-139`, `iter-140`, `iter-141`):** Completed the 4-bay backed-in east-facing Families lowrider lineup at the Strawberry brick-wall lot (`iter-138` adds bay 3 in front of the ladder, `iter-139` aligns bays 1, 2, and 4 cleanly off the brick wall), expanded all Strawberry Families parked lowriders (23 bays), drive-ins, and hangouts (44 points) to 24-hour (`00:00–24:00`) schedules (`iter-140`), marked vanilla traffic parking attractors `#461`, `#230`, and `#84` as MP-only (`uAvailableInMpSp=2`) so ambient civilian vehicles never pull nose-in and displace parked Families lowriders in Single Player while preserving `ChainingGraph`, and added `ExtendedRange` (`bit 22`, synced in `AccelGrid`) to the 4 brick-wall bays (`iter-141`) so they claim scenario vehicle pool slots reliably across loops while preserving all 23 Strawberry bays.
 - **Phase C (`RESEARCH`):** Expand vanilla-based adaptive gang & city scenario coverage to Davis (migrating off local overlay), Rancho, East Vinewood, Slab City, Little Seoul, La Puerta, El Burro Heights, and light urban spots (Downtown Vinewood, Vespucci Beach South, Del Perro).
 
-## Current Feature Status
+## Feature Status
 
 - Vanilla-based gang vehicle/ped model sets and scenario catalog (`iter-124`): **`VERIFIED`**
-- Chamberlain Hills & Strawberry native Families parked lowriders + turf activity (`iter-125`, `iter-126`, `iter-129`, `iter-130`): **`VERIFIED`** *(in-game verified: Forum Drive HQ & Strawberry corner-store lowriders, hangouts, and clean red-kiosk/alley clearances)*
-- Chamberlain Hills 3-shift adaptive `GANG_FAMILY` hangout pacing (`iter-133`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
-- Families clean classic lowrider roster (`iter-135`, `primo2` + `blade` replacing `EMPEROR` + `VOODOO2`) and probability rebalance (`iter-136`, `iter-137`): **`VERIFIED`** *(in-game verified by owner 2026-12-29)*
-- Strawberry brick-wall 4-bay east-facing lineup (`iter-138`, `iter-139`): **`VERIFIED`** *(in-game verified by owner 2026-12-29)*
-- Strawberry 24-hour Families schedules, MP-only disable on civilian traffic parking attractors `#461/#230/#84` (`iter-140`), and `ExtendedRange` priority on the 4 brick-wall bays (`iter-141`): **`VERIFIED`** *(in-game verified by owner 2026-12-29: 2–4 Families lowriders persist reliably across loops)*
-- Strawberry brick-wall bay 3 `ChainingGraph` re-route (`iter-142`, nodes `156..161` moved across the street to `(7.53, -1416.03)` while keeping root `#573` intact): **`VERIFIED`** *(in-game verified by owner 2026-12-30: zero crash, bay 3 permanently clear of nose-in civilian traffic)*
-- Strawberry `popcycle.dat` `#Cars` pool headroom tuning (`iter-143`, `80–100 → 75`) reverted and `WORLD_VEHICLE_EMPTY` `SpawnHistoryRange` restored to vanilla `150.0` (`iter-144`, all 23 Strawberry bays preserved untouched): **`VERIFIED`** *(in-game verified by owner 2026-12-30)*
-- `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase C)*
-- Coordinated multi-vehicle convoys: **`RESEARCH`** *(requires runtime script evaluation)*
+- Chamberlain Hills & Strawberry native Families parked lowriders + turf activity (`iter-125`, `iter-126`, `iter-129`, `iter-130`): **`VERIFIED`** — Forum Drive HQ & Strawberry corner-store lowriders, hangouts, and clean red-kiosk/alley clearances.
+- Chamberlain Hills 3-shift adaptive `GANG_FAMILY` hangout pacing (`iter-133`): **`VERIFIED`**
+- Families clean classic lowrider roster (`iter-135`, `primo2` + `blade` replacing `EMPEROR` + `VOODOO2`) and probability rebalance (`iter-136`, `iter-137`): **`VERIFIED`**
+- Strawberry brick-wall 4-bay east-facing lineup (`iter-138`, `iter-139`): **`VERIFIED`**
+- Strawberry 24-hour Families schedules (`iter-140`) and `ExtendedRange` priority on the 4 brick-wall bays (`iter-141`): **`VERIFIED`** — 2–4 Families lowriders persist reliably across loops.
+- Strawberry brick-wall bay 3 `ChainingGraph` re-route (`iter-142`, nodes `156..161` moved across the street to `(7.53, -1416.03)` while keeping root `#573` intact): **`VERIFIED`** — bay 3 stays clear of nose-in ambient traffic.
+- `WORLD_VEHICLE_EMPTY` `SpawnHistoryRange` restored to vanilla `150.0` and Strawberry `#Cars` restored to vanilla (`iter-144`, keeping all 23 Strawberry bays intact): **`VERIFIED`**
+- `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** — currently on local overlay hold until Phase C vanilla migration.
+- Coordinated multi-vehicle convoys: **`RESEARCH`** — requires runtime script evaluation.

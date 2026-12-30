@@ -32,13 +32,13 @@ Shapes gang firearm discipline, tactical combat pacing, faction hostility bounda
 4. **Anti-brawl invariants (`iter-109`):** Preserve `TakedownProbability=0.0`, no `BF_INTERVENE_ON_MELEE_ACTION`, `Keep=0/MatchTarget=0/EquipBest=1/DrawWhenLosing=1.0`, direct `WEAPON_MICROSMG` with `EquipThisWeapon InfiniteAmmo`, no `BF_CanCharge`/`BF_Aggressive`/`BF_CanFightArmedPedsWhenNotArmed` on `GANG`, and charge timers `10.0/20.0`.
 5. **Pre-existing overlay files not managed here:** `weaponanimations.meta`, `pedaccuracy.meta`, `crimeinformation.meta`.
 
-## Current Feature Status
+## Feature Status
 
-- Anti-brawl firearm loadouts & wiring (`iter-099..109`): **`VERIFIED`** *(confirmed in-game 2026-12-23)*
-- Natural-realistic agitation triggers & social escalation pacing (`iter-118`, `iter-120`): **`VERIFIED`** *(confirmed in-game 2026-12-27; built from vanilla)*
-- Balanced Cinematic Realism firearm feel across 13 core weapons (`iter-119`): **`VERIFIED`** *(confirmed in-game 2026-12-27; built from vanilla)*
-- Tactical advance, peek tempo, accuracy `0.50`, `SeeingRange=95m`, restored `CAgitatedActionFight` (`iter-110`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
-- Law/emergency neutrality toward gangs (`iter-096..097`, `iter-121`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
-- Vanilla inter-gang neutrality + mutual civilian & faction `PLAYER` respect (`iter-131`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
-- 24-hour Davis Ballas scenario points (`iter-040`): **`IMPLEMENTATION`** *(installed; awaiting in-game check)*
-- Ambient gang reaction to dead bodies without active combat trigger (`iter-043`, `046`): **`RESEARCH`** *(confirmed not solvable with `BF_WillScanForDeadPeds` + perception metadata alone)*
+- Anti-brawl firearm loadouts & wiring (`iter-099..109`): **`VERIFIED`**
+- Natural-realistic agitation triggers & social escalation pacing (`iter-118`, `iter-120`): **`VERIFIED`** — built cleanly from vanilla.
+- Balanced Cinematic Realism firearm feel across 13 core weapons (`iter-119`): **`VERIFIED`** — built cleanly from vanilla.
+- Vanilla inter-gang neutrality + mutual civilian & faction `PLAYER` respect (`iter-131`): **`VERIFIED`**
+- Tactical advance, peek tempo, accuracy `0.50`, `SeeingRange=95m`, restored `CAgitatedActionFight` (`iter-110`): **`IMPLEMENTATION`** — in testing.
+- Law/emergency neutrality toward gangs (`iter-096..097`, `iter-121`): **`IMPLEMENTATION`** — in testing.
+- 24-hour Davis Ballas scenario points (`iter-040`): **`IMPLEMENTATION`** — on local overlay hold until vanilla migration.
+- Ambient gang reaction to dead bodies without active combat trigger (`iter-043`, `046`): **`RESEARCH`** — not solvable with `BF_WillScanForDeadPeds` + perception metadata alone.

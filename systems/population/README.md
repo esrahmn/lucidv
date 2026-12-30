@@ -27,8 +27,8 @@ Changes to `popcycle.dat` therefore affect **Population**, **Gangs**, **Traffic*
 - `iter-127` expanded adaptive 24-hour density and sports/supercar-forward vehicle-mix pacing across 32 Los Santos urban, nightlife, upscale, coastal, airport, freeway, and gang zones (eliminating `VEH_POOR` while keeping `iter-122`/`iter-126` gang ped schedules and `SLAB` untouched).
 - **Open research:** Finding a middle ground between dense streets and *Population Manager* despawn pressure (and measuring 1% low FPS impact on iGPU via MangoHud) remains in **`RESEARCH`**.
 
-## Current Feature Status
+## Feature Status
 
-- `popcycle.dat` vanilla-based 11-zone gang schedules (`iter-122`): **`VERIFIED`** *(in-game verified with zero semantic drift)*
-- `popcycle.dat` 24-hour Los Santos urban/freeway/gang vehicle mix & rhythm (`iter-127`): **`VERIFIED`** *(in-game verified by owner)*
-- Chamberlain Hills & Strawberry parked-car budget override (`parked=0`, `low_parked=0`, `max_pre_assigned_parked=0`, `max_scen_vehs=16`) (`iter-132`): **`VERIFIED`** *(in-game verified by owner 2026-12-28)*
+- `popcycle.dat` vanilla-based 11-zone gang schedules (`iter-122`): **`VERIFIED`** — built cleanly from vanilla with zero semantic drift.
+- `popcycle.dat` 24-hour Los Santos urban/freeway/gang vehicle mix & rhythm (`iter-127`): **`VERIFIED`**
+- Chamberlain Hills & Strawberry parked-car budget override (`parked=0`, `low_parked=0`, `max_pre_assigned_parked=0`, `max_scen_vehs=16`) (`iter-132`): **`VERIFIED`**

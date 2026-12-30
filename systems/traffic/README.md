@@ -26,7 +26,7 @@ Shapes ambient traffic flow, vehicle class distribution, and AI driving smoothne
 
 - Hardcoded C++ traffic lane-switching and intersection bias (`GTA5.exe`) cannot be eliminated purely via XML/text metadata; data-driven tuning focuses on smoother cornering/braking curves, realistic time-of-day density, and vehicle composition.
 
-## Current Feature Status
+## Feature Status
 
-- Smooth AI braking/cornering (`vehicleaihandlinginfo.meta`, `iter-127`): **`VERIFIED`** *(in-game verified by owner)*
-- Adaptive 24-hour Los Santos traffic & sports/supercar-forward vehicle mix (`popcycle.dat`, `iter-127`): **`VERIFIED`** *(in-game verified by owner)*
+- Smooth AI braking/cornering (`vehicleaihandlinginfo.meta`, `iter-127`): **`VERIFIED`**
+- Adaptive 24-hour Los Santos traffic & sports/supercar-forward vehicle mix (`popcycle.dat`, `iter-127`): **`VERIFIED`**
