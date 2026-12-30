@@ -44,6 +44,6 @@ Shapes faction-specific ambient activities across Los Santos under **Cinematic R
 - Strawberry brick-wall 4-bay east-facing lineup (`iter-138`, `iter-139`): **`VERIFIED`** *(in-game verified by owner 2026-12-29)*
 - Strawberry 24-hour Families schedules, MP-only disable on civilian traffic parking attractors `#461/#230/#84` (`iter-140`), and `ExtendedRange` priority on the 4 brick-wall bays (`iter-141`): **`VERIFIED`** *(in-game verified by owner 2026-12-29: 2–4 Families lowriders persist reliably across loops)*
 - Strawberry brick-wall bay 3 `ChainingGraph` re-route (`iter-142`, nodes `156..161` moved across the street to `(7.53, -1416.03)` while keeping root `#573` intact): **`VERIFIED`** *(in-game verified by owner 2026-12-30: zero crash, bay 3 permanently clear of nose-in civilian traffic)*
-- Strawberry `popcycle.dat` `#Cars` pool headroom tuning (`iter-143`, `80–100 → 75` across active slots, dawn slot `2` kept at `60`): **`IMPLEMENTATION`** *(installed, awaiting in-game check)*
+- Strawberry `popcycle.dat` `#Cars` pool headroom tuning (`iter-143`, `80–100 → 75`) reverted and `WORLD_VEHICLE_EMPTY` `SpawnHistoryRange` restored to vanilla `150.0` (`iter-144`, all 23 Strawberry bays preserved untouched): **`VERIFIED`** *(in-game verified by owner 2026-12-30)*
 - `davis.ymt` 24-hour Ballas points (`iter-040`): **`IMPLEMENTATION`** *(local overlay hold until Phase C)*
 - Coordinated multi-vehicle convoys: **`RESEARCH`** *(requires runtime script evaluation)*

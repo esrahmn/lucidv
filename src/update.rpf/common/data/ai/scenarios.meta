@@ -31871,7 +31871,7 @@
       <BlockedModels ref="NULL" />
       <SpawnProbability value="1.000000" />
       <SpawnInterval value="0" />
-      <SpawnHistoryRange value="55.000000" />
+      <SpawnHistoryRange value="150.000000" />
       <MaxNoInRange value="0" />
       <PropEndOfLifeTimeoutMS value="60000" />
       <Range value="0.000000" />
